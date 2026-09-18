@@ -1,0 +1,25 @@
+<!-- @dsCard group="Forms" height=320 subtitle="Recessed glass. Click one to see the focus ring." -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300..900&family=Geist:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
+<style>
+  .demo { padding: 40px; display: flex; flex-direction: column; gap: 20px; max-width: 520px; }
+  .cap { font-family: var(--font-ui); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-fg-muted); }
+</style>
+<div class="demo">
+  <div class="cap">sizes sm, md, lg</div>
+  <span class="glass-field-shell">
+    <input name="d1" placeholder="Small, for a filter field" class="glass-input glass-input--sm">
+  </span>
+  <span class="glass-field-shell">
+    <input name="d2" placeholder="Medium, the default at 16px" class="glass-input glass-input--md">
+  </span>
+  <span class="glass-field-shell">
+    <input name="d3" placeholder="Large" class="glass-input glass-input--lg">
+  </span>
+  <div class="cap">error, and disabled</div>
+  <span class="glass-field-shell">
+    <input name="d4" value="not-an-address" aria-invalid="true" class="glass-input glass-input--md glass-input--error">
+  </span>
+  <span class="glass-field-shell">
+    <input name="d5" value="Locked value" disabled class="glass-input glass-input--md">
+  </span>
+</div>

@@ -1,0 +1,89 @@
+<!-- @dsCard height=320 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300..900&family=Geist:wght@400..700&display=swap">
+<style>
+  .cover {
+    position: relative;
+    width: 960px;
+    height: 320px;
+    background: var(--bg-1);
+    overflow: hidden;
+  }
+  .cover svg { position: absolute; inset: 0; }
+  .cover-text {
+    position: absolute;
+    left: 64px;
+    bottom: 44px;
+    max-width: 440px;
+  }
+  .cover-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 120px;
+    line-height: 0.9;
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-fg-primary);
+    margin: 0;
+  }
+  .cover-tagline {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--color-fg-muted);
+    margin: 12px 0 0;
+  }
+
+  /* Every fill and radius below is bound to a token. */
+  .b-brand  { fill: var(--accent-royal); }
+  .b-accent { fill: var(--accent-emerald); }
+  .b-ink    { fill: var(--color-fg-primary); }
+  .b-tint   { fill: var(--accent-royal-bright); }
+  .cut      { fill: var(--bg-1); }
+  .dot-a    { fill: var(--accent-royal-bright); }
+  .dot-b    { fill: var(--accent-emerald); }
+</style>
+
+<div class="cover">
+  <!--
+    Blocks: accent-royal 176x256 slab at radius-3xl; accent-emerald and
+      color-fg-primary 128x80 satellites at radius-xl; accent-royal-bright
+      112x80 at radius-xl, bleeding off the right edge.
+    Arrangement: one tall slab with a stacked pair of satellites to its
+      right and a fourth block running off the edge, all right of x=480.
+    Pattern: discs and pills from the radius scale. Chosen because this
+      system's two signature shapes are literally a disc and a pill: the
+      brand mark is an orb, and the nav bar, every chip and every badge are
+      radius-full. A generic system would not land on both.
+    Scales: x and y on multiples of space-xl 32 and space-2xl 48; radii
+      radius-3xl 56, radius-xl 36, radius-full for the pills and discs.
+  -->
+  <svg viewBox="0 0 960 320" width="960" height="320" aria-hidden="true">
+    <rect class="b-brand"  x="512" y="32"  width="176" height="192" rx="56" />
+    <rect class="b-accent" x="720" y="32"  width="128" height="80"  rx="36" />
+    <rect class="b-ink"    x="720" y="144" width="128" height="80"  rx="36" />
+    <rect class="b-tint"   x="880" y="88"  width="112" height="80"  rx="36" />
+
+    <rect class="cut" x="544" y="72"  width="112" height="24" rx="12" />
+    <rect class="cut" x="544" y="112" width="72"  height="24" rx="12" />
+    <rect class="cut" x="544" y="152" width="112" height="24" rx="12" />
+
+    <circle class="dot-a" cx="524" cy="256" r="12" />
+    <circle class="dot-b" cx="556" cy="256" r="12" />
+    <circle class="dot-a" cx="588" cy="256" r="12" />
+    <circle class="dot-b" cx="620" cy="256" r="12" />
+    <circle class="dot-a" cx="652" cy="256" r="12" />
+    <circle class="dot-b" cx="684" cy="256" r="12" />
+    <circle class="dot-a" cx="716" cy="256" r="12" />
+    <circle class="dot-b" cx="748" cy="256" r="12" />
+    <circle class="dot-a" cx="780" cy="256" r="12" />
+    <circle class="dot-b" cx="812" cy="256" r="12" />
+    <circle class="dot-a" cx="844" cy="256" r="12" />
+    <circle class="dot-b" cx="876" cy="256" r="12" />
+    <circle class="dot-a" cx="908" cy="256" r="12" />
+    <circle class="dot-b" cx="940" cy="256" r="12" />
+  </svg>
+
+  <div class="cover-text">
+    <p class="cover-name">Prism</p>
+    <p class="cover-tagline">Glass, tokenised, in four themes.</p>
+  </div>
+</div>

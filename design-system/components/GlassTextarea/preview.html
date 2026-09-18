@@ -1,0 +1,23 @@
+<!-- @dsCard group="Forms" height=300 subtitle="Multi-line, vertical resize, 120px floor" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300..900&family=Geist:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
+<style>
+  .demo { padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 760px; }
+</style>
+<div class="demo">
+  <div class="glass-field">
+    <label for="p-msg" class="glass-field-label">Message</label>
+    <div class="glass-field-input">
+      <textarea id="p-msg" name="p-msg" rows="4" placeholder="What are you building?"
+                class="glass-textarea glass-textarea--resize-vertical"></textarea>
+    </div>
+    <div class="glass-field-helper">Drag the corner to grow it</div>
+  </div>
+  <div class="glass-field glass-field--error">
+    <label for="p-msg2" class="glass-field-label">Message</label>
+    <div class="glass-field-input">
+      <textarea id="p-msg2" name="p-msg2" rows="4" aria-invalid="true"
+                class="glass-textarea glass-textarea--resize-vertical glass-textarea--error">Hi</textarea>
+    </div>
+    <div class="glass-field-helper" role="alert">Please give us a little more detail</div>
+  </div>
+</div>
