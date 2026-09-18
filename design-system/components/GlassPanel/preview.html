@@ -1,0 +1,44 @@
+<!-- @dsCard group="Surfaces" height=400 subtitle="The universal surface, at three sizes plus framed" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300..900&family=Geist:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
+<style>
+  .demo { padding: 44px 40px 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px 32px; align-items: start; }
+  .demo h4 { margin: 0 0 10px; color: var(--color-fg-primary); }
+  .demo p { margin: 0; color: var(--color-fg-secondary); font-size: 15px; line-height: 1.6; }
+  .cap { font-family: var(--font-ui); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-fg-muted); margin-bottom: 10px; }
+</style>
+<div class="demo">
+  <div>
+    <div class="cap">size sm</div>
+    <div class="glass-panel glass-panel--sm glass-panel--padded">
+      <h4>Radius 16px</h4>
+      <p>Padding space-md. The tightest surface in the system.</p>
+    </div>
+  </div>
+  <div>
+    <div class="cap">size md</div>
+    <div class="glass-panel glass-panel--md glass-panel--padded">
+      <h4>Radius 24px</h4>
+      <p>Padding space-lg. The working size for a facts or sidebar panel.</p>
+    </div>
+  </div>
+  <div>
+    <div class="cap">size lg, the default</div>
+    <div class="glass-panel glass-panel--lg glass-panel--padded">
+      <h4>Radius 48px</h4>
+      <p>Padding space-xl. Large corners are what make a surface read as an object rather than as a page region.</p>
+    </div>
+  </div>
+  <div>
+    <div class="cap">framed</div>
+    <div class="glass-panel-framed glass-panel-framed--md">
+      <div class="glass-panel glass-panel--md glass-panel--framed-inner glass-panel--framed-inner--md glass-panel--padded">
+        <h4>Feature panel</h4>
+        <p>A thin bright metallic ring and four chrome screws. One per page.</p>
+      </div>
+      <div class="glass-panel-screw glass-panel-screw--tl" aria-hidden="true"></div>
+      <div class="glass-panel-screw glass-panel-screw--tr" aria-hidden="true"></div>
+      <div class="glass-panel-screw glass-panel-screw--bl" aria-hidden="true"></div>
+      <div class="glass-panel-screw glass-panel-screw--br" aria-hidden="true"></div>
+    </div>
+  </div>
+</div>

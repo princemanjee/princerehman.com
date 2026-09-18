@@ -1,0 +1,40 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": { "v": 1, "at": "2026-09-18T18:29:16Z" },
+  "title": "Prism",
+  "namespace": "Prism",
+  "libraries": [],
+  "sections": {},
+  "groups": ["Brand"],
+  "assetGroups": {
+    "Brand": {
+      "name": "Brand",
+      "tile": "m",
+      "order": [
+        "prism-orb.svg",
+        "favicon-32.png",
+        "favicon-96.png",
+        "apple-touch-icon.png",
+        "app-icon-512.png",
+        "social-card.png"
+      ],
+      "files": {
+        "prism-orb.svg": { "name": "prism-orb.svg", "blob": "59006650f870baf8116318ba3e65eef8", "size": 2299, "type": "image/svg+xml" },
+        "favicon-32.png": { "name": "favicon-32.png", "blob": "32fbb376abbaeba82361a64ffe60c100", "size": 2909, "type": "image/png" },
+        "favicon-96.png": { "name": "favicon-96.png", "blob": "bc358c22e5e09f949287a187735d9893", "size": 15343, "type": "image/png" },
+        "apple-touch-icon.png": { "name": "apple-touch-icon.png", "blob": "29d814081c7412612abde4ad086b983c", "size": 42530, "type": "image/png" },
+        "app-icon-512.png": { "name": "app-icon-512.png", "blob": "6f0ad142a80a8363674f55692ac618cc", "size": 204482, "type": "image/png" },
+        "social-card.png": { "name": "social-card.png", "blob": "380ba9c85a71092f8428db9578763945", "size": 570137, "type": "image/png" }
+      }
+    }
+  },
+  "blobs": {},
+  "docs": { "sections": [] },
+  "lastChange": {
+    "by": "P. R. Manjee",
+    "at": "2026-09-18T18:29:16Z",
+    "via": "Claude Code, GitHub princemanjee/princerehman.com@398689e",
+    "note": "First extraction from the site source: 30 colour tokens across 4 themes, 30 type styles, 16 components, 6 brand assets."
+  }
+}

@@ -1,0 +1,1509 @@
+/* ===========================================================================
+ * Prism component stylesheet.
+ *
+ * A flat transcription of the styles that ship scoped inside the .astro
+ * components and globally in src/styles/global.css on princerehman.com. The
+ * selectors are the authored ones (Astro adds a scope hash at build time
+ * which is dropped here); the declarations are unchanged.
+ *
+ * Load order: tokens.css, then this file. Every colour, space, radius and
+ * curve below resolves to a token, so a theme switch on <html data-theme>
+ * re-skins the whole sheet with no other change.
+ *
+ * Contents
+ *   1  Page ground
+ *   2  Surface finish (gloss in glass themes, grit in neomorphic)
+ *   3  GlassPanel
+ *   4  GlassButton
+ *   5  tech-tag
+ *   6  Form controls
+ *   7  Layout primitives
+ *   8  Brand
+ *   9  Patterns
+ *   10 Utilities
+ * ======================================================================== */
+
+
+/* == 0. Variables and base elements carried from the source ==============
+ * Two kinds of value live here rather than in tokens.json:
+ *
+ *   --glass-blur / --glass-saturate  vary per theme, and the token file's
+ *       non-colour families hold one value per token, not one per theme.
+ *       They are the frosting strength, so they are reproduced here exactly
+ *       as src/styles/tokens.css declares them, keyed the same way.
+ *
+ *   --text-*  are the raw type-scale steps. The token file carries them as
+ *       named type styles (which compile to .text-xs classes); consuming
+ *       code in the source reads them as custom properties, so both forms
+ *       are provided.
+ *
+ * Base element rules come from src/styles/typography.css.
+ * ==================================================================== */
+
+:root {
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-md:   1.125rem;
+  --text-lg:   1.25rem;
+  --text-xl:   1.5rem;
+  --text-2xl:  2rem;
+  --text-3xl:  2.5rem;
+  --text-4xl:  3.5rem;
+  --text-5xl:  4.5rem;
+  --text-6xl:  6rem;
+
+  /* Popover surface: the active theme's bg-2 at near-full opacity, so a
+   * floating menu occludes the content behind it instead of letting it
+   * bleed through. Resolves lazily, so it follows every theme. */
+  --surface-popover: color-mix(in oklch, var(--bg-2) 95%, transparent);
+}
+
+:root,
+:root[data-theme="dark"] { --glass-blur: 8px;  --glass-saturate: 140%; }
+:root[data-theme="light"] { --glass-blur: 12px; --glass-saturate: 160%; }
+:root[data-theme="hybrid"] { --glass-blur: 10px; --glass-saturate: 150%; }
+:root[data-theme="neomorphic"] { --glass-blur: 0px;  --glass-saturate: 100%; }
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] { --glass-blur: 12px; --glass-saturate: 160%; }
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] { --glass-blur: 8px; --glass-saturate: 140%; }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { min-height: 100vh; }
+
+html {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+h2 { font-size: clamp(var(--text-2xl), 3vw + 1rem, var(--text-3xl)); font-weight: 600; }
+h3 { font-size: var(--text-xl); font-weight: 600; }
+h4 { font-size: var(--text-lg); font-weight: 600; }
+
+p { color: inherit; }
+
+code, pre, kbd, samp {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+main {
+  max-width: var(--content-width-xl);
+  margin: 0 auto;
+  padding: var(--space-2xl) var(--space-lg) var(--space-4xl);
+}
+
+
+/* == 1. Page ground ====================================================== */
+
+body {
+  background: var(--bg-gradient,
+    radial-gradient(ellipse at 20% 0%, var(--bg-overlay-1) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, var(--bg-overlay-2) 0%, transparent 55%),
+    linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 35%, var(--bg-3) 70%, var(--bg-4) 100%));
+  background-attachment: fixed;
+  color: var(--color-fg-primary);
+  font-family: var(--font-body);
+  transition: background-color var(--duration-base) var(--easing-out),
+              color var(--duration-base) var(--easing-out);
+}
+
+a {
+  color: var(--accent-royal-bright);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--duration-fast) var(--easing-out),
+              color var(--duration-fast) var(--easing-out);
+}
+
+a:hover {
+  color: var(--color-fg-primary);
+  border-bottom-color: var(--color-fg-primary);
+}
+
+::selection {
+  background: var(--accent-royal);
+  color: var(--color-fg-primary);
+}
+
+
+/* == 2. Surface finish ===================================================
+ * Glass themes get a high-polish sheen: a diagonal reflection streak plus a
+ * top gloss. Neomorphic gets no gloss and no blur at all, but a dry coarse
+ * sandpaper grain. The grain is the cue that separates neomorphic from the
+ * light glass theme, which otherwise share a pale ground.
+ *
+ * The finish is an ::after that inherits border-radius, so it never spills
+ * past a rounded corner and needs no overflow clip that would cut the
+ * ambient drop shadow.
+ * ===================================================================== */
+
+.glass-panel,
+.case-study-card,
+.mobile-nav-trigger {
+  position: relative;
+}
+
+.glass-panel::after,
+.case-study-card::after,
+.nav-bar::after,
+.nav-dropdown-menu::after,
+.mobile-nav-panel::after,
+.prism-panel::after,
+.glass-btn::after,
+.prism-trigger::after,
+.mobile-nav-trigger::after,
+.glass-field-shell::after,
+.tech-tag::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-panel > *,
+.case-study-card > *,
+.nav-bar > *,
+.nav-dropdown-menu > *,
+.mobile-nav-panel > *,
+.prism-panel > *,
+.tech-tag > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Large surfaces: diagonal reflection + top gloss. */
+:root:not([data-theme="neomorphic"]) .glass-panel::after,
+:root:not([data-theme="neomorphic"]) .case-study-card::after,
+:root:not([data-theme="neomorphic"]) .nav-bar::after,
+:root:not([data-theme="neomorphic"]) .nav-dropdown-menu::after,
+:root:not([data-theme="neomorphic"]) .mobile-nav-panel::after,
+:root:not([data-theme="neomorphic"]) .prism-panel::after {
+  background:
+    linear-gradient(125deg,
+      oklch(1 0 0 / 0.16) 0%,
+      oklch(1 0 0 / 0.06) 13%,
+      transparent 33%),
+    linear-gradient(180deg,
+      oklch(1 0 0 / 0.10) 0%,
+      oklch(1 0 0 / 0.03) 11%,
+      transparent 28%);
+}
+
+/* Buttons, chips and field shells: a softer top sheen only, so bare-text
+ * labels sit in the transparent zone and stay crisp. */
+:root:not([data-theme="neomorphic"]) .glass-btn::after,
+:root:not([data-theme="neomorphic"]) .prism-trigger::after,
+:root:not([data-theme="neomorphic"]) .mobile-nav-trigger::after,
+:root:not([data-theme="neomorphic"]) .glass-field-shell::after {
+  background: linear-gradient(180deg,
+    oklch(1 0 0 / 0.16) 0%,
+    oklch(1 0 0 / 0.05) 38%,
+    transparent 70%);
+}
+
+:root:not([data-theme="neomorphic"]) .tech-tag::after {
+  background:
+    linear-gradient(125deg,
+      oklch(1 0 0 / 0.22) 0%,
+      oklch(1 0 0 / 0.08) 16%,
+      transparent 40%),
+    linear-gradient(180deg,
+      oklch(1 0 0 / 0.16) 0%,
+      oklch(1 0 0 / 0.05) 14%,
+      transparent 36%);
+}
+
+/* Neomorphic matte: kill backdrop blur on every glass surface, form
+ * controls included. Nothing reads as frosted glass in neomorphic. */
+:root[data-theme="neomorphic"] .glass-panel,
+:root[data-theme="neomorphic"] .case-study-card,
+:root[data-theme="neomorphic"] .nav-bar,
+:root[data-theme="neomorphic"] .nav-dropdown-menu,
+:root[data-theme="neomorphic"] .mobile-nav-panel,
+:root[data-theme="neomorphic"] .prism-panel,
+:root[data-theme="neomorphic"] .prism-trigger,
+:root[data-theme="neomorphic"] .mobile-nav-trigger,
+:root[data-theme="neomorphic"] .glass-btn,
+:root[data-theme="neomorphic"] .glass-input,
+:root[data-theme="neomorphic"] .glass-textarea,
+:root[data-theme="neomorphic"] .glass-select {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Neomorphic: soft matte dual-shadow extrusion on the panel families. */
+:root[data-theme="neomorphic"] .glass-panel,
+:root[data-theme="neomorphic"] .case-study-card {
+  border-color: transparent;
+  box-shadow:
+    7px 7px 16px var(--neo-shadow-dark, oklch(0.40 0.04 80 / 0.20)),
+    -7px -7px 16px var(--neo-shadow-light, oklch(1 0 0 / 0.85)),
+    inset 0 1px 1px var(--neo-shadow-light, oklch(1 0 0 / 0.85));
+}
+
+/* Neomorphic: coarse sandpaper grain. Two layers, a larger cloudy tooth and
+ * a finer speckle, raw with no blend mode so the dry grit reads at full
+ * strength. Not applied to buttons, whose labels must stay crisp. */
+:root[data-theme="neomorphic"] .glass-panel::after,
+:root[data-theme="neomorphic"] .case-study-card::after,
+:root[data-theme="neomorphic"] .nav-bar::after,
+:root[data-theme="neomorphic"] .nav-dropdown-menu::after,
+:root[data-theme="neomorphic"] .mobile-nav-panel::after,
+:root[data-theme="neomorphic"] .prism-panel::after {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  background-size: 120px 120px, 80px 80px;
+  opacity: 0.32;
+}
+
+:root[data-theme="neomorphic"] .tech-tag::after,
+:root[data-theme="neomorphic"] .glass-field-shell::after {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  background-size: 120px 120px;
+  opacity: 0.3;
+}
+
+
+/* == 3. GlassPanel ======================================================
+ * The universal surface. Thick frosted glass: a curved bevel top and
+ * bottom, side shading for thickness, and a three-layer ambient shadow
+ * that grounds it above the page gradient.
+ * ==================================================================== */
+
+.glass-panel {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 2px 1px var(--highlight-top),
+    inset 0 4px 8px var(--highlight-top-soft),
+    inset 0 -2px 1px var(--highlight-bottom),
+    inset 0 -4px 8px var(--highlight-bottom-soft),
+    inset 3px 0 8px var(--shadow-side),
+    inset -3px 0 8px var(--shadow-side),
+    0 8px 24px oklch(0 0 0 / 0.35),
+    0 24px 64px oklch(0 0 0 / 0.45),
+    0 48px 120px oklch(0 0 0 / 0.25);
+}
+
+.glass-panel--sm { border-radius: var(--radius-md); }
+.glass-panel--md { border-radius: var(--radius-lg); }
+.glass-panel--lg { border-radius: var(--radius-2xl); }
+.glass-panel--xl { border-radius: var(--radius-3xl); }
+
+.glass-panel--padded.glass-panel--sm { padding: var(--space-md); }
+.glass-panel--padded.glass-panel--md { padding: var(--space-lg); }
+.glass-panel--padded.glass-panel--lg { padding: var(--space-xl); }
+.glass-panel--padded.glass-panel--xl { padding: var(--space-2xl); }
+
+/* Framed variant: a thin bright metallic ring plus four chrome screws.
+ * The brightness gives it presence, not the thickness. */
+.glass-panel-framed {
+  position: relative;
+  display: block;
+}
+
+.glass-panel-framed--sm { margin: 8px; }
+.glass-panel-framed--md { margin: 10px; }
+.glass-panel-framed--lg { margin: 12px; }
+.glass-panel-framed--xl { margin: 14px; }
+
+.glass-panel--framed-inner {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Edge-only shine: corner glints and a top rim light that fade out long
+ * before the middle, so content stays clean. */
+.glass-panel--framed-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 32% 24% at 0% 0%,
+      oklch(1 0 0 / 0.22) 0%, oklch(1 0 0 / 0.10) 28%, oklch(1 0 0 / 0.03) 55%, transparent 78%),
+    radial-gradient(ellipse 26% 20% at 100% 100%,
+      oklch(1 0 0 / 0.10) 0%, oklch(1 0 0 / 0.04) 30%, oklch(1 0 0 / 0.01) 55%, transparent 78%),
+    linear-gradient(180deg,
+      oklch(1 0 0 / 0.07) 0%, oklch(1 0 0 / 0.02) 8%, transparent 14%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-panel--framed-inner > * {
+  position: relative;
+  z-index: 1;
+}
+
+.glass-panel--framed-inner--md {
+  box-shadow:
+    inset 0 2px 1px var(--highlight-top),
+    inset 0 4px 8px var(--highlight-top-soft),
+    inset 0 -2px 1px var(--highlight-bottom),
+    inset 0 -4px 8px var(--highlight-bottom-soft),
+    inset 3px 0 8px var(--shadow-side),
+    inset -3px 0 8px var(--shadow-side),
+    0 0 0 1px rgba(255, 255, 255, 0.85),
+    0 0 0 3px #d8dce2,
+    0 0 0 5px #909498,
+    0 0 0 6px rgba(0, 0, 0, 0.60),
+    0 0 0 7px rgba(255, 255, 255, 0.20),
+    0 12px 28px oklch(0 0 0 / 0.45),
+    0 28px 64px oklch(0 0 0 / 0.50);
+}
+
+.glass-panel--framed-inner--lg {
+  box-shadow:
+    inset 0 2px 1px var(--highlight-top),
+    inset 0 4px 8px var(--highlight-top-soft),
+    inset 0 -2px 1px var(--highlight-bottom),
+    inset 0 -4px 8px var(--highlight-bottom-soft),
+    inset 3px 0 8px var(--shadow-side),
+    inset -3px 0 8px var(--shadow-side),
+    0 0 0 1px rgba(255, 255, 255, 0.85),
+    0 0 0 3px #d8dce2,
+    0 0 0 6px #909498,
+    0 0 0 7px rgba(0, 0, 0, 0.60),
+    0 0 0 8px rgba(255, 255, 255, 0.20),
+    0 14px 32px oklch(0 0 0 / 0.50),
+    0 36px 80px oklch(0 0 0 / 0.55);
+}
+
+/* Chrome screw: a tiny intense hotspot over a seven-stop chrome gradient,
+ * inset bevels for the dome, three drop shadows to lift it off the glass. */
+.glass-panel-screw {
+  position: absolute;
+  z-index: 3;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 25%,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0.60) 8%,
+      rgba(255, 255, 255, 0.20) 18%,
+      transparent 28%),
+    radial-gradient(circle at 32% 30%,
+      #ffffff 0%, #f5f7fa 6%, #d8dce2 18%, #a8acb2 35%,
+      #6e7278 60%, #3c3f44 85%, #1c1e22 100%);
+  box-shadow:
+    inset 2px 2px 2px rgba(255, 255, 255, 0.95),
+    inset -2px -2px 2px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+    0 1px 2px rgba(0, 0, 0, 0.70),
+    0 3px 6px rgba(0, 0, 0, 0.50),
+    0 6px 12px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+.glass-panel-framed--md .glass-panel-screw { width: 18px; height: 18px; }
+.glass-panel-framed--lg .glass-panel-screw { width: 22px; height: 22px; }
+
+.glass-panel-framed--md .glass-panel-screw--tl { top: 22px; left: 28px; }
+.glass-panel-framed--md .glass-panel-screw--tr { top: 22px; right: 28px; }
+.glass-panel-framed--md .glass-panel-screw--bl { bottom: 22px; left: 28px; }
+.glass-panel-framed--md .glass-panel-screw--br { bottom: 22px; right: 28px; }
+
+.glass-panel-framed--lg .glass-panel-screw--tl { top: 26px; left: 34px; }
+.glass-panel-framed--lg .glass-panel-screw--tr { top: 26px; right: 34px; }
+.glass-panel-framed--lg .glass-panel-screw--bl { bottom: 26px; left: 34px; }
+.glass-panel-framed--lg .glass-panel-screw--br { bottom: 26px; right: 34px; }
+
+
+/* == 4. GlassButton ====================================================
+ * Skeuomorphic: the button rises and grows on hover, then snaps smaller
+ * than its resting size on press. The press transition is 100ms so the
+ * click feels physical.
+ * =================================================================== */
+
+.glass-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  color: var(--color-fg-primary);
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--glass-border);
+  transform: translateY(0);
+  transition:
+    transform var(--duration-slow) var(--easing-out),
+    background var(--duration-slow) var(--easing-out),
+    box-shadow var(--duration-slow) var(--easing-out);
+}
+
+.glass-btn--sm { font-size: 13px; padding: 12px 22px; border-radius: 18px; }
+.glass-btn--md { font-size: 15px; padding: 18px 36px; border-radius: 24px; }
+.glass-btn--lg { font-size: 17px; padding: 22px 44px; border-radius: 28px; }
+
+.glass-btn:active { transition-duration: 100ms; }
+
+.glass-btn:hover { border-bottom-color: var(--glass-border); }
+
+/* Secondary: polished glass, lit on hover. The supporting action. */
+.glass-btn--secondary {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow:
+    inset 0 2px 1px var(--highlight-top),
+    inset 0 4px 6px var(--highlight-top-soft),
+    inset 0 -2px 1px var(--highlight-bottom),
+    inset 0 -4px 6px var(--highlight-bottom-soft),
+    inset 3px 0 6px var(--shadow-side),
+    inset -3px 0 6px var(--shadow-side),
+    0 4px 10px oklch(0 0 0 / 0.18),
+    0 16px 38px oklch(0 0 0 / 0.24),
+    0 0 60px var(--brand-glow);
+}
+
+.glass-btn--secondary:hover {
+  transform: translateY(-4px) scale(1.06);
+  background: var(--glass-bg-hover);
+  color: var(--color-fg-primary);
+  box-shadow:
+    inset 0 2px 1px var(--highlight-top),
+    inset 0 4px 6px var(--highlight-top-soft),
+    inset 0 -2px 1px var(--highlight-bottom),
+    inset 0 -4px 6px var(--highlight-bottom-soft),
+    inset 3px 0 6px var(--shadow-side),
+    inset -3px 0 6px var(--shadow-side),
+    0 6px 18px oklch(0 0 0 / 0.40),
+    0 20px 48px oklch(0 0 0 / 0.45),
+    0 0 100px var(--brand-glow),
+    0 0 200px var(--brand-glow);
+}
+
+/* Primary: royal blue, always lit, so it draws the eye continuously. */
+.glass-btn--primary {
+  background: linear-gradient(180deg,
+    var(--accent-royal-bright) 0%,
+    var(--accent-royal) 50%,
+    var(--accent-royal-deep) 100%);
+  border: 1px solid color-mix(in oklch, var(--accent-royal-bright) 55%, transparent);
+  color: white;
+  text-shadow: 0 1px 2px oklch(0 0 0 / 0.40);
+  box-shadow:
+    inset 0 2px 1px var(--highlight-top),
+    inset 0 4px 6px var(--highlight-top-soft),
+    inset 0 -2px 1px var(--highlight-top-soft),
+    inset 0 -4px 6px oklch(0 0 0 / 0.15),
+    inset 3px 0 6px var(--shadow-side),
+    inset -3px 0 6px var(--shadow-side),
+    0 4px 10px oklch(0 0 0 / 0.20),
+    0 16px 38px color-mix(in oklch, var(--accent-royal-deep) 32%, transparent),
+    0 0 80px color-mix(in oklch, var(--accent-royal-bright) 55%, transparent),
+    0 0 160px color-mix(in oklch, var(--accent-royal-bright) 30%, transparent);
+}
+
+.glass-btn--primary:hover {
+  transform: translateY(-4px) scale(1.06);
+  color: white;
+  box-shadow:
+    inset 0 2px 1px var(--highlight-top),
+    inset 0 4px 6px var(--highlight-top-soft),
+    inset 0 -2px 1px var(--highlight-top-soft),
+    inset 0 -4px 6px oklch(0 0 0 / 0.15),
+    inset 3px 0 6px var(--shadow-side),
+    inset -3px 0 6px var(--shadow-side),
+    0 6px 18px color-mix(in oklch, var(--accent-royal-deep) 50%, transparent),
+    0 20px 48px color-mix(in oklch, var(--accent-royal-deep) 55%, transparent),
+    0 0 130px color-mix(in oklch, var(--accent-royal-bright) 80%, transparent),
+    0 0 240px color-mix(in oklch, var(--accent-royal-bright) 45%, transparent);
+}
+
+/* Emerald: the active theme's own secondary accent, so it shifts per theme. */
+.glass-btn--emerald {
+  background: linear-gradient(180deg,
+    var(--accent-emerald-bright) 0%,
+    var(--accent-emerald) 50%,
+    var(--accent-emerald-deep) 100%);
+  border: 1px solid color-mix(in oklch, var(--accent-emerald-bright) 55%, transparent);
+  color: white;
+  text-shadow: 0 1px 2px oklch(0 0 0 / 0.50);
+  box-shadow:
+    inset 0 2px 1px var(--highlight-top),
+    inset 0 4px 6px var(--highlight-top-soft),
+    inset 0 -2px 1px var(--highlight-top-soft),
+    inset 0 -4px 6px oklch(0 0 0 / 0.20),
+    inset 3px 0 6px var(--shadow-side),
+    inset -3px 0 6px var(--shadow-side),
+    0 4px 10px oklch(0 0 0 / 0.20),
+    0 16px 38px color-mix(in oklch, var(--accent-emerald-deep) 34%, transparent),
+    0 0 80px color-mix(in oklch, var(--accent-emerald) 55%, transparent),
+    0 0 160px color-mix(in oklch, var(--accent-emerald) 30%, transparent);
+}
+
+.glass-btn--emerald:hover {
+  transform: translateY(-4px) scale(1.06);
+  color: white;
+  box-shadow:
+    inset 0 2px 1px var(--highlight-top),
+    inset 0 4px 6px var(--highlight-top-soft),
+    inset 0 -2px 1px var(--highlight-top-soft),
+    inset 0 -4px 6px oklch(0 0 0 / 0.20),
+    inset 3px 0 6px var(--shadow-side),
+    inset -3px 0 6px var(--shadow-side),
+    0 6px 18px color-mix(in oklch, var(--accent-emerald-deep) 55%, transparent),
+    0 20px 48px color-mix(in oklch, var(--accent-emerald-deep) 60%, transparent),
+    0 0 130px color-mix(in oklch, var(--accent-emerald) 80%, transparent),
+    0 0 240px color-mix(in oklch, var(--accent-emerald) 45%, transparent);
+}
+
+/* Oz: the universal alternate. Emerald in every theme, switching to ruby
+ * when the active base hue lands in the green band, so the alternate is
+ * always distinct from the palette. Driven by --oz-color at runtime. */
+.glass-btn--oz {
+  --ozc: var(--oz-color, oklch(0.58 0.15 152));
+  --ozc-bright: color-mix(in oklch, var(--ozc) 80%, white 20%);
+  --ozc-deep: color-mix(in oklch, var(--ozc) 76%, black 24%);
+  background: linear-gradient(180deg,
+    var(--ozc-bright) 0%, var(--ozc) 50%, var(--ozc-deep) 100%);
+  border: 1px solid color-mix(in oklch, var(--ozc-bright) 60%, transparent);
+  color: white;
+  text-shadow: 0 1px 2px oklch(0 0 0 / 0.50);
+  box-shadow:
+    inset 0 2px 1px var(--highlight-top),
+    inset 0 4px 6px var(--highlight-top-soft),
+    inset 0 -2px 1px var(--highlight-top-soft),
+    inset 0 -4px 6px oklch(0 0 0 / 0.20),
+    inset 3px 0 6px var(--shadow-side),
+    inset -3px 0 6px var(--shadow-side),
+    0 4px 10px oklch(0 0 0 / 0.20),
+    0 16px 38px color-mix(in oklch, var(--ozc-deep) 34%, transparent),
+    0 0 80px color-mix(in oklch, var(--ozc) 55%, transparent),
+    0 0 160px color-mix(in oklch, var(--ozc) 30%, transparent);
+}
+
+.glass-btn--oz:hover {
+  transform: translateY(-4px) scale(1.06);
+  color: white;
+  box-shadow:
+    inset 0 2px 1px var(--highlight-top),
+    inset 0 4px 6px var(--highlight-top-soft),
+    inset 0 -2px 1px var(--highlight-top-soft),
+    inset 0 -4px 6px oklch(0 0 0 / 0.20),
+    inset 3px 0 6px var(--shadow-side),
+    inset -3px 0 6px var(--shadow-side),
+    0 6px 18px color-mix(in oklch, var(--ozc-deep) 55%, transparent),
+    0 20px 48px color-mix(in oklch, var(--ozc-deep) 60%, transparent),
+    0 0 130px color-mix(in oklch, var(--ozc) 80%, transparent),
+    0 0 240px color-mix(in oklch, var(--ozc) 45%, transparent);
+}
+
+/* Press wins over hover: the element is both while the pointer is down. */
+.glass-btn:active { transform: scale(0.92); }
+
+/* The lift and press are core to the button, so they stay under reduced
+ * motion; only the transition is shortened to near-instant. */
+@media (prefers-reduced-motion: reduce) {
+  .glass-btn { transition-duration: 60ms; }
+}
+
+
+/* == 5. tech-tag =======================================================
+ * The universal non-interactive display pill. Bevel plus gloss in glass
+ * themes, gritty matte in neomorphic.
+ * =================================================================== */
+
+.tech-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-fg-secondary);
+  background: var(--glass-bg-hover);
+  border: 1px solid var(--glass-border);
+}
+
+.tech-tag--accent {
+  color: var(--color-fg-primary);
+  background: color-mix(in oklch, var(--accent-royal) 18%, transparent);
+  border-color: color-mix(in oklch, var(--accent-royal) 40%, var(--glass-border));
+}
+
+:root:not([data-theme="neomorphic"]) .tech-tag {
+  box-shadow:
+    inset 0 1px 1px var(--highlight-top),
+    inset 0 2px 4px var(--highlight-top-soft),
+    inset 0 -1px 1px var(--highlight-bottom),
+    0 2px 6px oklch(0 0 0 / 0.20);
+}
+
+
+/* == 6. Form controls ==================================================
+ * Inverse language from the button: where a button is raised, a control is
+ * recessed. A dark inset at the top says the surface is pressed in.
+ * =================================================================== */
+
+.glass-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.glass-field-label {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-fg-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-widest);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.glass-field-required {
+  color: rgba(220, 170, 90, 0.95);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.glass-field-helper {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-fg-muted);
+}
+
+.glass-field--error .glass-field-helper {
+  color: rgba(255, 140, 130, 0.95);
+}
+
+.glass-field-input { position: relative; }
+
+/* The shell exists so the field can host a gloss ::after; an <input>
+ * cannot carry a pseudo-element itself. */
+.glass-field-shell {
+  display: block;
+  position: relative;
+  border-radius: 14px;
+}
+
+.glass-input,
+.glass-textarea,
+.glass-select {
+  display: block;
+  width: 100%;
+  font-family: var(--font-body);
+  color: var(--color-fg-primary);
+  background: oklch(0 0 0 / 0.20);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  box-shadow:
+    inset 0 1px 2px oklch(0 0 0 / 0.30),
+    inset 0 -1px 0 var(--highlight-bottom-soft);
+  transition:
+    border-color var(--duration-base) var(--easing-out),
+    background var(--duration-base) var(--easing-out),
+    box-shadow var(--duration-base) var(--easing-out);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.glass-input--sm { padding: 10px 14px; font-size: 14px; border-radius: 12px; }
+/* md uses 16px: below that, iOS Safari auto-zooms on focus. */
+.glass-input--md { padding: 14px 18px; font-size: 16px; border-radius: 14px; }
+.glass-input--lg { padding: 18px 22px; font-size: 17px; border-radius: 16px; }
+
+.glass-textarea {
+  padding: 14px 18px;
+  font-size: 16px;
+  line-height: 1.5;
+  box-sizing: border-box;
+  min-height: 120px;
+}
+
+.glass-textarea--resize-none { resize: none; }
+.glass-textarea--resize-vertical { resize: vertical; }
+.glass-textarea--resize-horizontal { resize: horizontal; }
+.glass-textarea--resize-both { resize: both; }
+
+.glass-select-wrapper { position: relative; width: 100%; }
+
+.glass-select { cursor: pointer; -moz-appearance: none; }
+
+.glass-select--sm { padding: 10px 38px 10px 14px; font-size: 14px; border-radius: 12px; }
+.glass-select--md { padding: 14px 44px 14px 18px; font-size: 16px; border-radius: 14px; }
+.glass-select--lg { padding: 18px 50px 18px 22px; font-size: 17px; border-radius: 16px; }
+
+.glass-select option {
+  background: var(--bg-2);
+  color: var(--color-fg-primary);
+  padding: 8px;
+}
+
+.glass-select option:disabled { color: var(--color-fg-muted); }
+
+.glass-select--placeholder-shown { color: var(--color-fg-muted); }
+
+.glass-select-caret {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 8px;
+  color: var(--color-fg-muted);
+  pointer-events: none;
+  transition: color var(--duration-base) var(--easing-out);
+}
+
+.glass-select--sm ~ .glass-select-caret { right: 14px; }
+.glass-select--lg ~ .glass-select-caret { right: 22px; }
+
+.glass-input::placeholder,
+.glass-textarea::placeholder {
+  color: var(--color-fg-muted);
+  opacity: 0.6;
+}
+
+/* Focus: royal border, a 3px ring and an outer glow. Three layers so the
+ * active control is unmistakable without being loud. */
+.glass-input:focus,
+.glass-input:focus-visible,
+.glass-textarea:focus,
+.glass-textarea:focus-visible,
+.glass-select:focus,
+.glass-select:focus-visible {
+  outline: none;
+  border-color: var(--accent-royal-bright);
+  background: oklch(0 0 0 / 0.25);
+  box-shadow:
+    inset 0 1px 2px oklch(0 0 0 / 0.30),
+    inset 0 -1px 0 var(--highlight-bottom-soft),
+    0 0 0 3px var(--accent-royal-bright),
+    0 0 24px var(--accent-royal-bright);
+}
+
+.glass-select:focus ~ .glass-select-caret,
+.glass-select:focus-visible ~ .glass-select-caret {
+  color: var(--accent-royal-bright);
+}
+
+.glass-input--error,
+.glass-textarea--error,
+.glass-select--error {
+  border-color: rgba(255, 130, 110, 0.65);
+}
+
+.glass-input--error:focus,
+.glass-input--error:focus-visible,
+.glass-textarea--error:focus,
+.glass-textarea--error:focus-visible,
+.glass-select--error:focus,
+.glass-select--error:focus-visible {
+  border-color: rgba(255, 130, 110, 0.85);
+  box-shadow:
+    inset 0 1px 2px oklch(0 0 0 / 0.30),
+    inset 0 -1px 0 var(--highlight-bottom-soft),
+    0 0 0 3px rgba(255, 130, 110, 0.18),
+    0 0 24px rgba(255, 130, 110, 0.25);
+}
+
+.glass-input:disabled,
+.glass-textarea:disabled,
+.glass-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.glass-input:read-only,
+.glass-textarea:read-only {
+  background: oklch(0 0 0 / 0.10);
+  cursor: default;
+}
+
+/* Light-surfaced themes: the 20% black recess reads muddy on a bright
+ * ground and crushes placeholder contrast, so it lightens to 5%. */
+:root[data-theme="light"] .glass-input,
+:root[data-theme="light"] .glass-textarea,
+:root[data-theme="light"] .glass-select,
+:root[data-theme="neomorphic"] .glass-input,
+:root[data-theme="neomorphic"] .glass-textarea,
+:root[data-theme="neomorphic"] .glass-select {
+  background: oklch(0 0 0 / 0.05);
+}
+
+:root[data-theme="light"] .glass-input:focus,
+:root[data-theme="light"] .glass-textarea:focus,
+:root[data-theme="light"] .glass-select:focus,
+:root[data-theme="neomorphic"] .glass-input:focus,
+:root[data-theme="neomorphic"] .glass-textarea:focus,
+:root[data-theme="neomorphic"] .glass-select:focus {
+  background: oklch(0 0 0 / 0.08);
+}
+
+:root[data-theme="light"] .glass-input:read-only,
+:root[data-theme="light"] .glass-textarea:read-only,
+:root[data-theme="neomorphic"] .glass-input:read-only,
+:root[data-theme="neomorphic"] .glass-textarea:read-only {
+  background: oklch(0 0 0 / 0.03);
+}
+
+/* Chrome forces a yellow ground on autofill. A 1000px inset shadow
+ * overrides it; the 5000s transition keeps the flash from showing. */
+.glass-input:-webkit-autofill,
+.glass-input:-webkit-autofill:hover,
+.glass-input:-webkit-autofill:focus,
+.glass-textarea:-webkit-autofill {
+  -webkit-box-shadow:
+    0 0 0 1000px var(--bg-2) inset,
+    inset 0 1px 2px oklch(0 0 0 / 0.30),
+    inset 0 -1px 0 var(--highlight-bottom-soft) !important;
+  -webkit-text-fill-color: var(--color-fg-primary) !important;
+  caret-color: var(--color-fg-primary) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.glass-input[type="number"]::-webkit-inner-spin-button,
+.glass-input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.glass-input[type="number"] { -moz-appearance: textfield; }
+
+.glass-input[type="search"]::-webkit-search-decoration,
+.glass-input[type="search"]::-webkit-search-cancel-button,
+.glass-input[type="search"]::-webkit-search-results-button,
+.glass-input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-input,
+  .glass-textarea,
+  .glass-select,
+  .glass-select-caret { transition: none; }
+}
+
+
+/* == 7. Layout primitives ============================================== */
+
+.container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--space-lg);
+}
+
+.container--sm  { max-width: var(--content-width-sm); }
+.container--md  { max-width: var(--content-width-md); }
+.container--lg  { max-width: var(--content-width-lg); }
+.container--xl  { max-width: var(--content-width-xl); }
+.container--2xl { max-width: var(--content-width-2xl); }
+
+@media (max-width: 600px) {
+  .container { padding-inline: var(--space-md); }
+}
+
+.stack { display: flex; }
+.stack--vertical   { flex-direction: column; }
+.stack--horizontal { flex-direction: row; }
+.stack--wrap { flex-wrap: wrap; }
+
+.stack--gap-2xs { gap: var(--space-2xs); }
+.stack--gap-xs  { gap: var(--space-xs); }
+.stack--gap-sm  { gap: var(--space-sm); }
+.stack--gap-md  { gap: var(--space-md); }
+.stack--gap-lg  { gap: var(--space-lg); }
+.stack--gap-xl  { gap: var(--space-xl); }
+.stack--gap-2xl { gap: var(--space-2xl); }
+.stack--gap-3xl { gap: var(--space-3xl); }
+.stack--gap-4xl { gap: var(--space-4xl); }
+
+.stack--align-start    { align-items: flex-start; }
+.stack--align-center   { align-items: center; }
+.stack--align-end      { align-items: flex-end; }
+.stack--align-stretch  { align-items: stretch; }
+.stack--align-baseline { align-items: baseline; }
+
+.stack--justify-start   { justify-content: flex-start; }
+.stack--justify-center  { justify-content: center; }
+.stack--justify-end     { justify-content: flex-end; }
+.stack--justify-between { justify-content: space-between; }
+.stack--justify-around  { justify-content: space-around; }
+.stack--justify-evenly  { justify-content: space-evenly; }
+
+.grid { display: grid; width: 100%; }
+
+.grid--auto {
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--grid-min, 16rem), 100%), 1fr));
+}
+
+.grid--cols-1 { grid-template-columns: 1fr; }
+.grid--cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid--cols-3 { grid-template-columns: repeat(3, 1fr); }
+.grid--cols-4 { grid-template-columns: repeat(4, 1fr); }
+.grid--cols-5 { grid-template-columns: repeat(5, 1fr); }
+.grid--cols-6 { grid-template-columns: repeat(6, 1fr); }
+
+.grid--gap-2xs { gap: var(--space-2xs); }
+.grid--gap-xs  { gap: var(--space-xs); }
+.grid--gap-sm  { gap: var(--space-sm); }
+.grid--gap-md  { gap: var(--space-md); }
+.grid--gap-lg  { gap: var(--space-lg); }
+.grid--gap-xl  { gap: var(--space-xl); }
+.grid--gap-2xl { gap: var(--space-2xl); }
+.grid--gap-3xl { gap: var(--space-3xl); }
+.grid--gap-4xl { gap: var(--space-4xl); }
+
+/* Fixed-column grids collapse to one column on narrow viewports. Auto-fit
+ * grids handle their own flow and need no query. */
+@media (max-width: 768px) {
+  .grid--cols-2,
+  .grid--cols-3,
+  .grid--cols-4,
+  .grid--cols-5,
+  .grid--cols-6 { grid-template-columns: 1fr; }
+}
+
+
+/* == 8. Brand ==========================================================
+ * Protected elements. The orb and the wordmark carry !important on their
+ * identity declarations so a page style cannot recolour or re-face them.
+ * Both depend on the SVG filters in assets, which must be present in the
+ * document for the polished treatment to render.
+ * =================================================================== */
+
+.brand-mark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.20) 0%, transparent 50%),
+    rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  box-shadow:
+    inset 0 4px 2px rgba(255, 255, 255, 1),
+    inset 0 8px 16px rgba(255, 255, 255, 0.35),
+    inset 0 -4px 2px rgba(255, 255, 255, 0.65),
+    inset 0 -8px 16px rgba(255, 255, 255, 0.15),
+    inset 6px 0 14px rgba(0, 0, 0, 0.15),
+    inset -6px 0 14px rgba(0, 0, 0, 0.15),
+    0 12px 32px rgba(0, 0, 0, 0.50),
+    0 32px 80px rgba(0, 0, 0, 0.45),
+    0 0 100px var(--brand-glow);
+  flex-shrink: 0;
+  transition: transform var(--duration-slow) var(--easing-out);
+}
+
+a:hover .brand-mark,
+button:hover .brand-mark { transform: translateY(-2px); }
+
+.brand-mark-svg {
+  width: 75%;
+  height: 75%;
+  color: var(--brand-color);
+  filter:
+    url(#prism-embossed-pronounced)
+    drop-shadow(0 6px 10px oklch(0 0 0 / 0.55))
+    drop-shadow(0 12px 24px oklch(0 0 0 / 0.35))
+    drop-shadow(0 0 24px var(--brand-glow));
+}
+
+.brand-mark-chevron {
+  stroke: currentColor;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.brand-mark--sm   { width: 32px;  height: 32px; }
+.brand-mark--md   { width: 48px;  height: 48px; }
+.brand-mark--lg   { width: 96px;  height: 96px; }
+.brand-mark--xl   { width: 140px; height: 140px; }
+.brand-mark--hero { width: 280px; height: 280px; }
+
+/* Lighter shadow at tiny size, or the orb turns to mud. */
+.brand-mark--sm {
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 1px rgba(255, 255, 255, 0.55),
+    inset 3px 0 6px rgba(0, 0, 0, 0.12),
+    inset -3px 0 6px rgba(0, 0, 0, 0.12),
+    0 4px 12px rgba(0, 0, 0, 0.40),
+    0 0 30px var(--brand-glow);
+}
+
+.brand-name {
+  font-family: var(--font-display) !important;
+  font-weight: 600 !important;
+  letter-spacing: var(--tracking-tight) !important;
+  color: var(--brand-color) !important;
+  display: block;
+  line-height: 1;
+  padding-bottom: 0.2em;
+  margin: 0;
+  filter:
+    url(#prism-polished)
+    drop-shadow(0 12px 24px oklch(0 0 0 / 0.45))
+    drop-shadow(0 24px 48px oklch(0 0 0 / 0.25))
+    drop-shadow(0 0 60px var(--brand-glow))
+    drop-shadow(0 0 140px var(--brand-glow));
+}
+
+.brand-name--inline { display: inline-block; }
+
+/* xs uses a per-surface filter so dark grounds get the bright variant and
+ * pale grounds the tinted one. The theme sets --brand-filter-xs. */
+.brand-name--xs {
+  font-size: 25px;
+  filter:
+    var(--brand-filter-xs, url(#prism-polished-small))
+    drop-shadow(0 3px 6px oklch(0 0 0 / 0.50))
+    drop-shadow(0 6px 12px oklch(0 0 0 / 0.20))
+    drop-shadow(0 0 14px var(--brand-glow));
+}
+
+.brand-name--sm { font-size: 32px; }
+.brand-name--md { font-size: 56px; }
+.brand-name--lg { font-size: 76px; }
+
+.brand-name--xl {
+  font-size: clamp(64px, 8vw + 1rem, 104px);
+  letter-spacing: var(--tracking-tighter) !important;
+  filter:
+    url(#prism-polished)
+    drop-shadow(0 16px 32px oklch(0 0 0 / 0.50))
+    drop-shadow(0 32px 64px oklch(0 0 0 / 0.30))
+    drop-shadow(0 0 70px var(--brand-glow))
+    drop-shadow(0 0 180px var(--brand-glow));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark { transition: none; }
+  a:hover .brand-mark,
+  button:hover .brand-mark { transform: none; }
+}
+
+
+/* == 9. Patterns ======================================================= */
+
+.page-header {
+  margin-bottom: var(--space-3xl);
+  padding-top: var(--space-2xl);
+}
+
+.page-header-lockup {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  flex-wrap: wrap;
+}
+
+.page-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.page-header-home-link {
+  text-decoration: none;
+  color: inherit;
+  display: inline-block;
+  cursor: pointer;
+  border-bottom: 0;
+}
+
+.page-header-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-2xl, 2rem);
+  color: var(--color-fg-secondary);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.1;
+  margin-top: 4px;
+}
+
+.page-header-meta {
+  font-family: var(--font-body);
+  font-size: var(--text-md, 1.125rem);
+  color: var(--color-fg-tertiary);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-snug);
+  max-width: 56ch;
+}
+
+@media (max-width: 768px) {
+  .page-header { margin-bottom: var(--space-2xl); padding-top: var(--space-xl); }
+  .page-header-lockup { flex-direction: column; align-items: flex-start; gap: 32px; }
+}
+
+.facts-panel { padding: var(--space-xl); }
+
+.facts-panel-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-xl, 1.5rem);
+  color: var(--color-fg-primary);
+  letter-spacing: var(--tracking-tight);
+  margin: 0 0 var(--space-lg) 0;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.facts-list {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* A stacked label over value reads better than label-colon-value when the
+ * values vary in length, which they do. */
+.fact-row { display: flex; flex-direction: column; gap: 6px; }
+
+.fact-label {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: 500;
+  color: var(--color-fg-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-widest);
+  margin: 0;
+}
+
+.fact-value {
+  font-family: var(--font-body);
+  font-size: var(--text-base, 1rem);
+  font-weight: 400;
+  color: var(--color-fg-secondary);
+  line-height: var(--leading-snug);
+  margin: 0;
+}
+
+.case-study-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-2xl);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  text-decoration: none;
+  color: inherit;
+  box-shadow:
+    inset 0 2px 1px var(--highlight-top),
+    inset 0 4px 8px var(--highlight-top-soft),
+    inset 0 -2px 1px var(--highlight-bottom),
+    inset 0 -4px 8px var(--highlight-bottom-soft),
+    inset 3px 0 8px var(--shadow-side),
+    inset -3px 0 8px var(--shadow-side),
+    0 6px 16px oklch(0 0 0 / 0.30),
+    0 18px 48px oklch(0 0 0 / 0.35);
+  transition:
+    transform var(--duration-slow) var(--easing-out),
+    background var(--duration-slow) var(--easing-out),
+    box-shadow var(--duration-slow) var(--easing-out);
+}
+
+.case-study-card:hover {
+  transform: translateY(-4px);
+  background: var(--glass-bg-hover);
+  color: inherit;
+  box-shadow:
+    inset 0 2px 1px var(--highlight-top),
+    inset 0 4px 8px var(--highlight-top-soft),
+    inset 0 -2px 1px var(--highlight-bottom),
+    inset 0 -4px 8px var(--highlight-bottom-soft),
+    inset 3px 0 8px var(--shadow-side),
+    inset -3px 0 8px var(--shadow-side),
+    0 12px 28px oklch(0 0 0 / 0.40),
+    0 30px 72px oklch(0 0 0 / 0.45),
+    0 0 100px var(--brand-glow);
+}
+
+.case-study-card-header {
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.case-study-card-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-sm);
+}
+
+.case-study-card-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-2xl, 2rem);
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-fg-primary);
+  margin: 0;
+}
+
+.case-study-card-availability {
+  position: relative;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-widest);
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.case-study-card-availability--open-source {
+  color: rgba(180, 220, 200, 0.95);
+  background: rgba(80, 180, 130, 0.12);
+  border: 1px solid rgba(80, 180, 130, 0.30);
+}
+
+/* Light-surfaced themes: darken to a readable emerald. */
+:root[data-theme="light"] .case-study-card-availability--open-source,
+:root[data-theme="neomorphic"] .case-study-card-availability--open-source {
+  color: oklch(0.40 0.13 153);
+  background: oklch(0.65 0.18 150 / 0.18);
+  border-color: oklch(0.50 0.15 153 / 0.45);
+}
+
+.case-study-card-availability--commercial-preserved {
+  color: rgba(240, 210, 160, 0.95);
+  background: rgba(220, 170, 90, 0.12);
+  border: 1px solid rgba(220, 170, 90, 0.30);
+}
+
+:root[data-theme="light"] .case-study-card-availability--commercial-preserved,
+:root[data-theme="neomorphic"] .case-study-card-availability--commercial-preserved {
+  color: oklch(0.42 0.12 75);
+  background: oklch(0.75 0.14 75 / 0.22);
+  border-color: oklch(0.55 0.13 75 / 0.45);
+}
+
+.case-study-card-tagline {
+  font-family: var(--font-body);
+  font-size: var(--text-base, 1rem);
+  line-height: var(--leading-snug);
+  color: var(--color-fg-tertiary);
+  letter-spacing: var(--tracking-tight);
+  margin: 0;
+}
+
+.case-study-card-description {
+  font-family: var(--font-body);
+  font-size: var(--text-base, 1rem);
+  line-height: var(--leading-relaxed);
+  color: var(--color-fg-secondary);
+  margin: 0 0 var(--space-lg) 0;
+  flex-grow: 1;
+}
+
+.case-study-card-tech { margin-bottom: var(--space-lg); }
+
+/* The nav bar is a floating pill, not a full-width strip. */
+.nav-bar {
+  position: relative;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 2px 1px var(--highlight-top),
+    inset 0 -2px 1px var(--highlight-bottom),
+    inset 0 4px 8px var(--highlight-top-soft),
+    0 4px 16px oklch(0 0 0 / 0.30),
+    0 16px 40px oklch(0 0 0 / 0.35),
+    0 0 80px var(--brand-glow);
+}
+
+.nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 30px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-fg-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    background var(--duration-base) var(--easing-out),
+    color var(--duration-base) var(--easing-out),
+    transform var(--duration-base) var(--easing-out),
+    box-shadow var(--duration-base) var(--easing-out);
+}
+
+.nav-item:hover {
+  background: var(--glass-bg-hover);
+  color: var(--color-fg-primary);
+}
+
+/* Active reads exactly like the primary button: "you are here" and "this is
+ * the primary action" use one visual language. */
+.nav-item--active {
+  background: linear-gradient(180deg,
+    var(--accent-royal-bright) 0%,
+    var(--accent-royal) 50%,
+    var(--accent-royal-deep) 100%);
+  border: 1px solid var(--accent-royal-bright);
+  color: white;
+  text-shadow: 0 1px 2px oklch(0 0 0 / 0.40);
+  box-shadow:
+    inset 0 1px 1px var(--highlight-top),
+    inset 0 -1px 1px oklch(0 0 0 / 0.15),
+    0 2px 8px var(--accent-royal-deep),
+    0 0 30px var(--accent-royal-bright);
+}
+
+.nav-item--active:hover { color: white; }
+
+.nav-caret {
+  width: 11px;
+  height: 7px;
+  flex-shrink: 0;
+  transition: transform var(--duration-base) var(--easing-out);
+}
+
+
+.case-study-card-tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-study-card-tech-tag,
+.case-study-card-tech-more {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-fg-tertiary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.case-study-card-tech-more {
+  color: var(--color-fg-muted);
+  font-style: italic;
+}
+
+.case-study-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--glass-border);
+}
+
+.case-study-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-royal-bright);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  transition: gap var(--duration-base) var(--easing-out);
+}
+
+/* The arrow slides out as the card lifts. */
+.case-study-card:hover .case-study-card-cta { gap: 12px; }
+
+.case-study-card-cta-arrow { width: 16px; height: 12px; }
+
+@media (max-width: 1024px) {
+  .case-study-card { padding: var(--space-xl); }
+  .case-study-card-title { font-size: var(--text-xl, 1.5rem); }
+}
+
+@media (max-width: 768px) {
+  .case-study-card { padding: var(--space-lg); }
+  .case-study-card-title { font-size: var(--text-xl, 1.5rem); }
+  .case-study-card-description { font-size: var(--text-sm, 0.875rem); }
+}
+
+
+/* == 10. Utilities =====================================================
+ * Panel tints. Each sets --panel-tint from one of the four palette colours
+ * the Prism generator emits. Nesting rule: the outer panel is base glass,
+ * the first nest steps to panel-c1 at 18-22%, the second to panel-c2 at
+ * 30-36%, so each level reads as distinct from the one it sits in.
+ * =================================================================== */
+
+.panel-a { --panel-tint: var(--panel-c1, var(--accent-royal)); }
+.panel-b { --panel-tint: var(--panel-c2, var(--accent-emerald)); }
+.panel-c { --panel-tint: var(--panel-c3, var(--accent-royal)); }
+.panel-d { --panel-tint: var(--panel-c4, var(--accent-emerald)); }
+
+/* The Emerald City alternate accent: distinct from the active palette in
+ * every theme, turning ruby when the palette itself is green-keyed. */
+.oz      { color: var(--oz-color, var(--accent-emerald)); }
+.oz-bg   { background-color: var(--oz-color, var(--accent-emerald)); }
+.oz-border { border-color: var(--oz-color, var(--accent-emerald)); }
+.oz-glow { box-shadow: 0 0 24px var(--oz-color, var(--accent-emerald)); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

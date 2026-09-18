@@ -1,0 +1,61 @@
+<!-- @dsCard group="Brand" height=260 subtitle="The polished orb at four sizes" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300..900&family=Geist:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
+<svg style="position:absolute;width:0;height:0;pointer-events:none" aria-hidden="true"><defs>
+<filter id="prism-polished" x="-30%" y="-30%" width="160%" height="160%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="blur" />
+  <feSpecularLighting in="blur" surfaceScale="5" specularConstant="1.6" specularExponent="30" lighting-color="#ffffff" result="specular"><fePointLight x="-100" y="-200" z="350" /></feSpecularLighting>
+  <feComposite in="specular" in2="SourceAlpha" operator="in" result="masked" />
+  <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="masked" /></feMerge>
+</filter>
+<filter id="prism-polished-small" x="-30%" y="-30%" width="160%" height="160%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="blur" />
+  <feSpecularLighting in="blur" surfaceScale="2.5" specularConstant="0.85" specularExponent="48" lighting-color="#d8e4f4" result="specular"><fePointLight x="0" y="-40" z="320" /></feSpecularLighting>
+  <feComposite in="specular" in2="SourceAlpha" operator="in" result="masked" />
+  <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="masked" /></feMerge>
+</filter>
+<filter id="prism-polished-small-bright" x="-30%" y="-30%" width="160%" height="160%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="blur" />
+  <feSpecularLighting in="blur" surfaceScale="3.5" specularConstant="1.4" specularExponent="32" lighting-color="#ffffff" result="specular"><fePointLight x="-40" y="-80" z="300" /></feSpecularLighting>
+  <feComposite in="specular" in2="SourceAlpha" operator="in" result="masked" />
+  <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="masked" /></feMerge>
+</filter>
+<filter id="prism-embossed-pronounced" x="-40%" y="-40%" width="180%" height="180%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur" />
+  <feSpecularLighting in="blur" surfaceScale="12" specularConstant="2.5" specularExponent="20" lighting-color="#ffffff" result="specKey"><fePointLight x="-60" y="-150" z="220" /></feSpecularLighting>
+  <feComposite in="specKey" in2="SourceAlpha" operator="in" result="keyMasked" />
+  <feSpecularLighting in="blur" surfaceScale="8" specularConstant="0.9" specularExponent="30" lighting-color="#b8c8e0" result="specFill"><fePointLight x="120" y="200" z="160" /></feSpecularLighting>
+  <feComposite in="specFill" in2="SourceAlpha" operator="in" result="fillMasked" />
+  <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="fillMasked" /><feMergeNode in="keyMasked" /></feMerge>
+</filter>
+</defs></svg>
+<style>
+  .demo { padding: 44px 40px; display: flex; gap: 48px; align-items: center; flex-wrap: wrap; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .cap { font-family: var(--font-ui); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-fg-muted); }
+</style>
+<div class="demo">
+  <div class="item">
+    <span class="brand-mark brand-mark--sm" role="img" aria-label="P. R. Manjee brand mark">
+      <svg class="brand-mark-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="brand-mark-chevron" d="M 34 20 L 70 50 L 34 80" /></svg>
+    </span>
+    <span class="cap">sm 32</span>
+  </div>
+  <div class="item">
+    <span class="brand-mark brand-mark--md" role="img" aria-label="P. R. Manjee brand mark">
+      <svg class="brand-mark-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="brand-mark-chevron" d="M 34 20 L 70 50 L 34 80" /></svg>
+    </span>
+    <span class="cap">md 48</span>
+  </div>
+  <div class="item">
+    <span class="brand-mark brand-mark--lg" role="img" aria-label="P. R. Manjee brand mark">
+      <svg class="brand-mark-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="brand-mark-chevron" d="M 34 20 L 70 50 L 34 80" /></svg>
+    </span>
+    <span class="cap">lg 96</span>
+  </div>
+  <div class="item">
+    <span class="brand-mark brand-mark--xl" role="img" aria-label="P. R. Manjee brand mark">
+      <svg class="brand-mark-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="brand-mark-chevron" d="M 34 20 L 70 50 L 34 80" /></svg>
+    </span>
+    <span class="cap">xl 140</span>
+  </div>
+</div>

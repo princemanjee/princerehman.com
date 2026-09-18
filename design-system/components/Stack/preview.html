@@ -1,0 +1,33 @@
+<!-- @dsCard group="Layout" height=280 subtitle="Direction, gap steps and alignment" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300..900&family=Geist:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
+<style>
+  .demo { padding: 36px 40px 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .cell { background: color-mix(in oklch, var(--accent-royal) 26%, transparent);
+          border: 1px solid var(--glass-border); border-radius: var(--radius-sm);
+          padding: 10px 16px; font-family: var(--font-ui); font-size: 12px; color: var(--color-fg-primary); }
+  .cap { font-family: var(--font-ui); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-fg-muted); margin-bottom: 12px; }
+</style>
+<div class="demo">
+  <div>
+    <div class="cap">vertical, gap sm</div>
+    <div class="stack stack--vertical stack--gap-sm">
+      <div class="cell">space-sm</div>
+      <div class="cell">0.75rem</div>
+      <div class="cell">between siblings</div>
+    </div>
+  </div>
+  <div>
+    <div class="cap">horizontal, gap md, wrap</div>
+    <div class="stack stack--horizontal stack--gap-md stack--wrap">
+      <div class="cell">One</div>
+      <div class="cell">Two</div>
+      <div class="cell">Three</div>
+      <div class="cell">Four</div>
+    </div>
+    <div class="cap" style="margin-top:28px">horizontal, justify between</div>
+    <div class="stack stack--horizontal stack--gap-xs stack--justify-between">
+      <div class="cell">Start</div>
+      <div class="cell">End</div>
+    </div>
+  </div>
+</div>

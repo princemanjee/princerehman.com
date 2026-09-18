@@ -1,0 +1,36 @@
+<!-- @dsCard group="Forms" height=260 subtitle="Label, control, helper text, and the error state" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300..900&family=Geist:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
+<style>
+  .demo { padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+</style>
+<div class="demo">
+  <div class="glass-field">
+    <label for="p-email" class="glass-field-label">
+      Email
+      <span class="glass-field-required" aria-label="required" title="Required">*</span>
+    </label>
+    <div class="glass-field-input">
+      <span class="glass-field-shell">
+        <input id="p-email" name="p-email" type="email" required autocomplete="email"
+               aria-describedby="p-email-helper" placeholder="you@example.com"
+               class="glass-input glass-input--md">
+      </span>
+    </div>
+    <div id="p-email-helper" class="glass-field-helper">Used only for follow-up</div>
+  </div>
+
+  <div class="glass-field glass-field--error">
+    <label for="p-email2" class="glass-field-label">
+      Email
+      <span class="glass-field-required" aria-label="required" title="Required">*</span>
+    </label>
+    <div class="glass-field-input">
+      <span class="glass-field-shell">
+        <input id="p-email2" name="p-email2" type="email" required aria-invalid="true"
+               aria-describedby="p-email2-helper" value="not-an-address"
+               class="glass-input glass-input--md glass-input--error">
+      </span>
+    </div>
+    <div id="p-email2-helper" class="glass-field-helper" role="alert">Please enter a valid email</div>
+  </div>
+</div>

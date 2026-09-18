@@ -1,0 +1,39 @@
+<!-- @dsCard group="Forms" height=260 subtitle="Native select, custom caret, placeholder state" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300..900&family=Geist:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
+<style>
+  .demo { padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 760px; }
+</style>
+<div class="demo">
+  <div class="glass-field">
+    <label for="p-topic" class="glass-field-label">Topic</label>
+    <div class="glass-field-input">
+      <div class="glass-select-wrapper">
+        <select id="p-topic" name="p-topic" class="glass-select glass-select--md glass-select--placeholder-shown">
+          <option value="" disabled selected>Choose a topic</option>
+          <option value="arch">Solution architecture</option>
+          <option value="m365">Microsoft 365</option>
+          <option value="other">Something else</option>
+        </select>
+        <svg class="glass-select-caret" viewBox="0 0 12 8" aria-hidden="true">
+          <path d="M1 1 L6 6 L11 1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+    <div class="glass-field-helper">Placeholder shown, text dimmed</div>
+  </div>
+  <div class="glass-field">
+    <label for="p-topic2" class="glass-field-label">Topic</label>
+    <div class="glass-field-input">
+      <div class="glass-select-wrapper">
+        <select id="p-topic2" name="p-topic2" class="glass-select glass-select--md">
+          <option value="arch" selected>Solution architecture</option>
+          <option value="m365">Microsoft 365</option>
+        </select>
+        <svg class="glass-select-caret" viewBox="0 0 12 8" aria-hidden="true">
+          <path d="M1 1 L6 6 L11 1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+    <div class="glass-field-helper">A value chosen</div>
+  </div>
+</div>

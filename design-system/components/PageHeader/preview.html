@@ -1,0 +1,38 @@
+<!-- @dsCard group="Layout" height=440 subtitle="Orb, wordmark, page title and meta line" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300..900&family=Geist:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
+<svg style="position:absolute;width:0;height:0;pointer-events:none" aria-hidden="true"><defs>
+<filter id="prism-polished" x="-30%" y="-30%" width="160%" height="160%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="blur" />
+  <feSpecularLighting in="blur" surfaceScale="5" specularConstant="1.6" specularExponent="30" lighting-color="#ffffff" result="specular"><fePointLight x="-100" y="-200" z="350" /></feSpecularLighting>
+  <feComposite in="specular" in2="SourceAlpha" operator="in" result="masked" />
+  <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="masked" /></feMerge>
+</filter>
+<filter id="prism-embossed-pronounced" x="-40%" y="-40%" width="180%" height="180%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur" />
+  <feSpecularLighting in="blur" surfaceScale="12" specularConstant="2.5" specularExponent="20" lighting-color="#ffffff" result="specKey"><fePointLight x="-60" y="-150" z="220" /></feSpecularLighting>
+  <feComposite in="specKey" in2="SourceAlpha" operator="in" result="keyMasked" />
+  <feSpecularLighting in="blur" surfaceScale="8" specularConstant="0.9" specularExponent="30" lighting-color="#b8c8e0" result="specFill"><fePointLight x="120" y="200" z="160" /></feSpecularLighting>
+  <feComposite in="specFill" in2="SourceAlpha" operator="in" result="fillMasked" />
+  <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="fillMasked" /><feMergeNode in="keyMasked" /></feMerge>
+</filter>
+</defs></svg>
+<style>
+  .demo { padding: 8px 40px 32px; }
+  .demo .page-header { margin-bottom: 0; }
+</style>
+<div class="demo">
+  <header class="page-header">
+    <div class="page-header-lockup">
+      <span class="brand-mark brand-mark--lg" role="img" aria-label="P. R. Manjee">
+        <svg class="brand-mark-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="brand-mark-chevron" d="M 34 20 L 70 50 L 34 80" /></svg>
+      </span>
+      <div class="page-header-text">
+        <a href="#" class="page-header-home-link" aria-label="Back to home">
+          <span class="brand-name brand-name--md">P. R. Manjee</span>
+        </a>
+        <div class="page-header-title">Selected work</div>
+        <div class="page-header-meta">Systems architecture for organisations that have to keep running while they change.</div>
+      </div>
+    </div>
+  </header>
+</div>

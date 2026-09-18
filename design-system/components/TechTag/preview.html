@@ -1,0 +1,22 @@
+<!-- @dsCard group="Surfaces" height=180 subtitle="The display pill, neutral and accent" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300..900&family=Geist:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
+<style>
+  .demo { padding: 40px; display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+  .cap { font-family: var(--font-ui); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-fg-muted); }
+</style>
+<div class="demo">
+  <div class="cap">neutral</div>
+  <ul class="row">
+    <li class="tech-tag"><span>Astro</span></li>
+    <li class="tech-tag"><span>TypeScript</span></li>
+    <li class="tech-tag"><span>Microsoft 365</span></li>
+    <li class="tech-tag"><span>Cloudflare Workers</span></li>
+    <li class="tech-tag"><span>OKLCH</span></li>
+  </ul>
+  <div class="cap">accent, for a matched or active reading</div>
+  <ul class="row">
+    <li class="tech-tag tech-tag--accent"><span aria-hidden="true">&check;</span><span>Cloud Migration</span></li>
+    <li class="tech-tag tech-tag--accent"><span aria-hidden="true">&check;</span><span>Solution Architecture</span></li>
+  </ul>
+</div>
