@@ -20,6 +20,8 @@
     "test:watch": "vitest",
     "test:sync": "node --test scripts/sync-resume.test.mjs",
     "build:archive": "node scripts/build-archive.mjs",
+    "resume:pdf": "node scripts/make-resume-pdf.mjs",
+    "deploy": "node scripts/deploy-pages.mjs",
     "gateway:dev": "cd gateway && npx wrangler dev",
     "gateway:deploy": "cd gateway && npx wrangler deploy"
   },
