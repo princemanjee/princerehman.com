@@ -1,0 +1,64 @@
+/*
+ * resume-print.css: injected by scripts/make-resume-pdf.mjs into /cv/recruiter/
+ * at PDF generation time only (DC-3/DC-26). Never linked from the site, so
+ * there is no shipped print stylesheet.
+ */
+@page { size: Letter; margin: 0.6in 0.65in; }
+:root { --space-3xl: 1.6rem; --space-2xl: 1.2rem; --space-xl: 1rem; --space-lg: 0.8rem; }
+html, body { background: #ffffff !important; background-image: none !important; }
+body::before, body::after { display: none !important; }
+* {
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  box-shadow: none !important; text-shadow: none !important;
+  animation: none !important; transition: none !important;
+  color: #1a1a1a !important; -webkit-text-fill-color: #1a1a1a !important;
+  background: transparent !important; background-image: none !important;
+}
+html, body { background: #ffffff !important; }
+/* Site chrome and controls */
+.nav-bar, nav.nav, .mobile-nav, .mobile-nav-trigger, footer.footer,
+.prism, .prism-trigger, [class*="prism-"],
+.cv-header .brand-mark, .cv-header__eyebrow,
+section[aria-labelledby="audience-switcher-heading"],
+.cv-customize, a.glass-btn, button, .cv-role-card__expand-wrap,
+[data-cv-earlier-experience], .skip-link { display: none !important; }
+/* Wordmark: plain dark type, no polished filter or glow */
+html body .brand-name { color: #111111 !important; -webkit-text-fill-color: #111111 !important; filter: none !important; font-size: 40px !important; padding-bottom: 0 !important; }
+main, main > * { max-width: none !important; padding-left: 0 !important; padding-right: 0 !important; margin-top: 0 !important; }
+.cv-header { padding-top: 0 !important; gap: 0 !important; }
+/* Flatten glass panels into hairline boxes */
+.glass-panel { border: 1px solid #d0d0d0 !important; border-radius: 6px !important; padding: 10px 14px !important; filter: none !important; }
+.glass-panel::before, .glass-panel::after { display: none !important; }
+.tech-tag { border: 1px solid #c8c8c8 !important; border-radius: 4px !important; padding: 1px 6px !important; }
+.tech-tag::before, .tech-tag::after { display: none !important; }
+/* Collapsed: each role shows only its default (top) highlights. */
+.cv-role-card__highlights-extra { display: none !important; }
+.cv-line-meta, .cv-role-card__meta, .cv-header__value { color: #444444 !important; -webkit-text-fill-color: #444444 !important; }
+.cv-line-link { border-bottom: none !important; text-decoration: underline !important; }
+.cv-section-heading { font-size: 22px !important; border-bottom: 1px solid #bbbbbb !important; padding-bottom: 2px !important; }
+.cv-summary--primary { font-size: 15px !important; }
+/* Let long cards split across pages; only keep a card's header with its body. */
+.cv-role-card__header, h2, h3 { break-inside: avoid; page-break-inside: avoid; }
+html { font-size: 12.5px !important; }
+p, li, .cv-role-card__summary, .cv-role-card__highlights, .cv-line-body, .cv-summary { line-height: 1.45 !important; }
+.cv-role-card__highlights li { margin-bottom: 0.15rem !important; }
+.cv-role-card__company, .cv-line-title { font-size: 15px !important; }
+h2, h3 { break-after: avoid; page-break-after: avoid; }
+
+/* PDF cut 1: Skills as one plain comma-separated line per category.
+   Every skill still prints; only the boxed-tag layout goes. */
+section[data-cv-section="skills"] .grid,
+section[data-cv-section="skills"] .glass-panel > .stack { display: block !important; }
+section[data-cv-section="skills"] .stack--horizontal { display: inline !important; }
+section[data-cv-section="skills"] .glass-panel { border: none !important; border-radius: 0 !important; padding: 0 !important; margin: 0 0 5px 0 !important; }
+section[data-cv-section="skills"] .cv-skill-category { display: inline !important; font-size: 10px !important; }
+section[data-cv-section="skills"] .cv-skill-category::after { content: ": "; }
+section[data-cv-section="skills"] .tech-tag { display: inline !important; border: none !important; padding: 0 !important; font-size: 11.5px !important; }
+section[data-cv-section="skills"] .tech-tag:not(:last-child) > span::after { content: ","; }
+
+/* PDF cut 2: no Projects section. */
+section[data-cv-section="projects"] { display: none !important; }
+
+/* PDF cut 3: no Education. (Interests, References and Languages are not
+   rendered on /cv/recruiter/ at all, so there is nothing to hide.) */
+section[data-cv-section="education"] { display: none !important; }

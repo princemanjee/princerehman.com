@@ -4,7 +4,24 @@ import PageHeader from "../components/PageHeader.astro";
 import CaseStudyCard from "../components/CaseStudyCard.astro";
 import GlassPanel from "../components/GlassPanel.astro";
 import GlassButton from "../components/GlassButton.astro";
-import { caseStudiesByOrder } from "../data/caseStudies";
+import { caseStudiesByOrder, resolveDownloadSize } from "../data/caseStudies";
+
+/*
+ * Secondary PDF link per card (DC-37), from each case study's first
+ * download with its size read at build time. Rendered as a sibling of the
+ * card's anchor, never inside it, so there are no nested links.
+ */
+const cardDownloads = new Map(
+  await Promise.all(
+    caseStudiesByOrder.map(async (cs) => {
+      const d = cs.downloads?.[0];
+      return [
+        cs.slug,
+        d ? { ...d, fileSize: await resolveDownloadSize(d) } : undefined,
+      ] as const;
+    })
+  )
+);
 ---
 
 <BaseLayout
@@ -30,9 +47,23 @@ import { caseStudiesByOrder } from "../data/caseStudies";
       at /work/<slug>. Two-column on desktop, single column on mobile.
     */}
     <div class="work-grid">
-      {caseStudiesByOrder.map((cs) => (
-        <CaseStudyCard caseStudy={cs} />
-      ))}
+      {caseStudiesByOrder.map((cs) => {
+        const pdf = cardDownloads.get(cs.slug);
+        return (
+          <div class="work-card-cell">
+            <CaseStudyCard caseStudy={cs} />
+            {pdf && (
+              <a
+                href={pdf.url}
+                download={pdf.filename}
+                class="work-card-pdf"
+                aria-label={`Download ${pdf.label} (PDF${pdf.fileSize ? `, ${pdf.fileSize}` : ""})`}>
+                PDF{pdf.fileSize && ` (${pdf.fileSize})`}
+              </a>
+            )}
+          </div>
+        );
+      })}
     </div>
 
     {/*
@@ -141,7 +172,7 @@ import { caseStudiesByOrder } from "../data/caseStudies";
           attention it deserves.
         </p>
         <div class="engagement-actions">
-          <GlassButton href="mailto:princemanjee@gmail.com" variant="primary" size="md">
+          <GlassButton href="/contact?topic=consulting" variant="primary" size="md">
             Start a conversation
           </GlassButton>
           <GlassButton href="/about" variant="secondary" size="md">
@@ -149,11 +180,13 @@ import { caseStudiesByOrder } from "../data/caseStudies";
           </GlassButton>
         </div>
         <div class="engagement-links" aria-label="External profiles">
+          <a href="mailto:princemanjee@gmail.com">Email me</a>
+          <span aria-hidden="true">·</span>
           <a href="https://www.linkedin.com/in/princemanjee/" rel="noopener">LinkedIn</a>
           <span aria-hidden="true">·</span>
           <a href="https://github.com/princemanjee" rel="noopener">GitHub</a>
           <span aria-hidden="true">·</span>
-          <a href="https://cv.princerehman.com" rel="noopener">CV</a>
+          <a href="/cv">CV</a>
         </div>
       </GlassPanel>
     </section>
@@ -192,6 +225,40 @@ import { caseStudiesByOrder } from "../data/caseStudies";
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-xl);
     margin-bottom: var(--space-4xl);
+  }
+
+  /*
+   * Card cell: the card stretches to fill the grid row; the optional PDF
+   * link sits beneath it as a quiet sibling text link.
+   */
+  .work-card-cell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    min-width: 0;
+  }
+
+  .work-card-cell > :global(.case-study-card) {
+    flex: 1 1 auto;
+  }
+
+  .work-card-pdf {
+    align-self: flex-start;
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-fg-secondary);
+    text-decoration: none;
+    padding: 4px 2px;
+    border-bottom: 1px solid transparent;
+    transition:
+      color var(--duration-base) var(--easing-out),
+      border-color var(--duration-base) var(--easing-out);
+  }
+
+  .work-card-pdf:hover {
+    color: var(--color-fg-primary);
+    border-bottom-color: var(--color-fg-primary);
   }
 
   /* "Also building" section: lighter treatment than case studies */
@@ -363,6 +430,38 @@ import { caseStudiesByOrder } from "../data/caseStudies";
 
   .engagement-links span {
     color: var(--color-fg-muted);
+  }
+
+  /*
+   * Generated separators that are never orphaned. The literal "·" spans stay
+   * in the markup but are hidden; each link draws its own "·" in a slot to
+   * its left. The row is shifted left by one slot and clipped there, so the
+   * link that starts any line has its separator clipped away. No line can
+   * begin or end with a dot, however the row wraps.
+   */
+  .engagement-links {
+    column-gap: 0;
+    margin-left: calc(var(--space-md) * -2);
+    clip-path: inset(calc(var(--space-xs) * -1) calc(var(--space-xs) * -1) calc(var(--space-xs) * -1) calc(var(--space-md) * 2 - var(--space-xs)));
+  }
+
+  .engagement-links span {
+    display: none;
+  }
+
+  .engagement-links a {
+    position: relative;
+    margin-left: calc(var(--space-md) * 2);
+  }
+
+  .engagement-links a::before {
+    content: "·" / "";
+    position: absolute;
+    right: 100%;
+    width: calc(var(--space-md) * 2);
+    text-align: center;
+    color: var(--color-fg-muted);
+    pointer-events: none;
   }
 
   /* Tablet: two-up cards still works, also-building goes to two columns */

@@ -521,6 +521,30 @@ a:hover {
   opacity: 0.3;
 }
 
+/*
+ * TEXT HALO utilities (design rule D1). Text on an accent or gradient fill
+ * always gets the halo; tokens and rationale live in tokens.css.
+ *   .text-halo          light text on a fill (ink outline, drop, glow)
+ *   .text-halo--inverse dark text on a fill (lit outline, drop, glow)
+ *   .text-halo--auto    text coloured by --color-fg-*: ink halo in the dark
+ *                       modes (dark, hybrid, system-dark), lit halo in the
+ *                       light modes (light, neomorphic, system-light)
+ * Scoped component styles use the tokens directly:
+ *   text-shadow: var(--text-halo);
+ */
+:root[data-theme="light"],
+:root[data-theme="neomorphic"] {
+  --text-halo-auto: var(--text-halo-inverse);
+}
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] {
+    --text-halo-auto: var(--text-halo-inverse);
+  }
+}
+.text-halo          { text-shadow: var(--text-halo); }
+.text-halo--inverse { text-shadow: var(--text-halo-inverse); }
+.text-halo--auto    { text-shadow: var(--text-halo-auto); }
+
 /* Utility for visually-hidden content (still accessible to screen readers). */
 .sr-only {
   position: absolute;

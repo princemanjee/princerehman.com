@@ -87,6 +87,32 @@ specifically so Safari does not zoom the viewport on focus. The smaller size
 exists but is documented as being for controls that are not the primary
 interaction.
 
+## Rule D1: text on an accent fill always gets the halo
+
+Any text that sits on an accent or gradient fill (primary, emerald and oz
+buttons, the active nav pill, the active CV audience chip, phase tags,
+availability badges, count badges, slider bubbles, selected segments) gets
+the text halo. No exceptions, and no per-case contrast check to earn an
+exemption: the fill's contrast changes with the mode and with every
+generated palette, so the halo is what keeps the label readable everywhere.
+
+The halo is one `text-shadow` stack in three layers, all in a colour that
+contrasts with the text: a 1px outline ring in 8 directions, a tight drop
+shadow and a soft glow. The colours are derived from existing tokens, so
+nothing is added to the palette and the halo follows every mode and mixing
+model.
+
+| Text colour | Token | Utility class |
+|---|---|---|
+| Light (white on a fill) | `var(--text-halo)`, ink from `--accent-royal-deep` | `.text-halo` |
+| Dark | `var(--text-halo-inverse)`, lit from `--highlight-top` | `.text-halo--inverse` |
+| Follows `--color-fg-*` | `var(--text-halo-auto)`, ink in dark modes, lit in light modes | `.text-halo--auto` |
+
+Tokens live in `src/styles/tokens.css`; the utilities and the per-mode
+switch for `--text-halo-auto` live in `src/styles/global.css`. A new
+component that puts text on a fill uses one of these; it does not hand-roll
+its own `text-shadow`.
+
 ## Things to check when extending it
 
 - Text over a **tinted** nested panel is not covered by the table above. A

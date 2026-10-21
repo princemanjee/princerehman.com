@@ -359,6 +359,8 @@ Available for licensing, deployment engagements, and contract integration work w
         description:
           "Strategic positioning and capability overview. Shareable with prospective licensing partners and deployment customers.",
         url: "/downloads/FieldForce_Asset_Intelligence.pdf",
+        // fileSize is intentionally omitted: resolveDownloadSize() reads the
+        // committed file at build time so the label never drifts from it.
       },
     ],
   },
@@ -376,6 +378,36 @@ export const caseStudiesByOrder = [...caseStudies].sort(
  * Find a case study by slug. Used by individual case study pages
  * (e.g., src/pages/work/aiorchbuilder.astro) to look up their data.
  */
+/**
+ * Human-readable size label for a download (e.g. "2.3 MB", "553 KB").
+ *
+ * An explicit fileSize on the entry wins. Otherwise, for a site-relative
+ * url served from public/, the committed file is read at build time so the
+ * label never drifts from the file (same pattern as the CV resume button).
+ * node:fs is imported lazily inside the function so this module stays safe
+ * to import anywhere; only call it from Astro frontmatter. Returns
+ * undefined when the size cannot be determined, and callers then simply
+ * omit it from the label.
+ */
+export async function resolveDownloadSize(
+  download: DownloadInfo
+): Promise<string | undefined> {
+  if (download.fileSize) return download.fileSize;
+  if (!download.url.startsWith("/")) return undefined;
+  try {
+    const { statSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const parts = download.url.split("?")[0].split("/").filter(Boolean);
+    const bytes = statSync(join(process.cwd(), "public", ...parts)).size;
+    const mb = bytes / (1024 * 1024);
+    return mb >= 1
+      ? `${mb.toFixed(1)} MB`
+      : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  } catch {
+    return undefined;
+  }
+}
+
 export function getCaseStudy(slug: string): CaseStudyData | undefined {
   return caseStudies.find((cs) => cs.slug === slug);
 }

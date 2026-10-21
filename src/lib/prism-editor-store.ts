@@ -1,27 +1,27 @@
 /**
- * Prism Editor Store (Phase 2 — point-and-click editor)
+ * Prism Editor Store (Phase 2 point-and-click editor)
  * ---------------------------------------------------------------------------
- * Pure-TS state layer for `src/pages/styleguide/editor.astro`. It owns:
+ * Pure-TS state layer for `src/pages/styleguide/editor.astro`.
  *
- *   1. The serialised EditorState shape that survives across reloads via
- *      localStorage and round-trips through Export / Import JSON files.
- *   2. The bridge into the existing palette runtime (`prism-runtime.ts`)
- *      so that selecting a mode / hue / mixing model / contrast level
- *      still flows through the canonical OKLCH generator and applies as
- *      inline-style overrides on <html>. The runtime already does the
- *      heavy lifting (palette computation + DOM apply); this module only
- *      adds the editor's extra per-token overrides on top.
- *   3. Per-token overrides keyed by CSS custom-property name. Anything in
- *      `tokenOverrides` is applied AFTER the runtime so the user's manual
- *      pick of, say, `--bg-1` wins over the generator's value.
+ * Shared state (DC-50): the four Prism axes (mode, hue, mixing model,
+ * contrast) are NOT owned here. They live in the runtime
+ * (`prism-runtime.ts`), the same source of truth the Prism panel uses:
+ *   - reads go through `loadState()` + `resolveState()` (the effective
+ *     state, seasonal schedule included) with no side effects, so opening
+ *     the editor never changes the active palette;
+ *   - writes go through `setUserSelection()` (see `selectShared`), so a
+ *     change made in the editor persists across the site.
  *
- * Scope guards:
- *   - Never modifies `tokens.css`, `prism-palette.ts`, `prism-runtime.ts`,
- *     `prismSwatches.ts`, the styleguide index, or BaseLayout.
- *   - Pure module: no DOM access at import time; all DOM calls are guarded
- *     by `typeof document !== "undefined"`.
- *   - Persistence key is `prism-editor-state` — namespaced separately from
- *     the runtime's own `prism-*` keys so the two layers don't fight.
+ * This store owns only the editor's per-token overrides, keyed by CSS
+ * custom-property name and layered on top of the runtime palette. Those
+ * are the only thing persisted under `prism-editor-state`.
+ *
+ * Migration: older saves also stored `mode` and `generator` here. Those
+ * values are ignored on load and stripped on the next write, so they can
+ * never override the visitor's saved site selection.
+ *
+ * Pure module: no DOM access at import time; DOM calls are guarded by
+ * `typeof document !== "undefined"`.
  */
 
 import type {
@@ -33,6 +33,9 @@ import {
   applyState as runtimeApplyState,
   computePalette,
   DEFAULTS as RUNTIME_DEFAULTS,
+  loadState as runtimeLoadState,
+  resolveState as runtimeResolveState,
+  setUserSelection as runtimeSetUserSelection,
   type PrismState,
 } from "./prism-runtime";
 
@@ -44,6 +47,12 @@ export interface EditorGeneratorState {
   contrast: ContrastLevel;
 }
 
+/**
+ * The editor's view model. `mode` and `generator` mirror the shared runtime
+ * state (read via `readSharedAxes`); only `tokenOverrides` is owned and
+ * persisted by this store. Export files still carry all fields so a
+ * snapshot is self-describing.
+ */
 export interface EditorState {
   mode: ThemeMode;
   generator: EditorGeneratorState;
@@ -159,18 +168,74 @@ function removeLS(key: string): void {
   }
 }
 
-export function loadFromLocalStorage(): EditorState | null {
-  const raw = readLS(STORAGE_KEY);
-  if (!raw) return null;
-  try {
-    return parseEditorState(JSON.parse(raw));
-  } catch {
-    return null;
-  }
+/**
+ * Read the four shared axes from the runtime: the persisted selection,
+ * reconciled with today's schedule exactly as the runtime boot does. Pure
+ * read; writes nothing and touches no DOM.
+ */
+export function readSharedAxes(now: Date = new Date()): PrismState {
+  return runtimeResolveState(runtimeLoadState(), now);
 }
 
+/** Overlay the shared axes onto an editor state (overrides untouched). */
+export function withSharedAxes(state: EditorState, shared: PrismState = readSharedAxes()): EditorState {
+  return {
+    ...state,
+    mode: shared.mode,
+    generator: {
+      hue: Math.round(shared.hue),
+      model: shared.model,
+      contrast: shared.contrast,
+    },
+  };
+}
+
+/**
+ * Build the editor state: shared axes from the runtime, token overrides
+ * from `prism-editor-state`. Legacy `mode` / `generator` fields in that
+ * key are ignored (migration) and stripped from storage here.
+ */
+export function loadFromLocalStorage(): EditorState {
+  let overrides: Record<string, string> = {};
+  const raw = readLS(STORAGE_KEY);
+  if (raw) {
+    try {
+      const blob = JSON.parse(raw);
+      const parsed = parseEditorState(blob);
+      if (parsed) overrides = parsed.tokenOverrides;
+      if (isPlainObject(blob) && ("mode" in blob || "generator" in blob)) {
+        writeLS(STORAGE_KEY, JSON.stringify(toStored(overrides)));
+      }
+    } catch {
+      /* corrupt value: fall through with no overrides */
+    }
+  }
+  return withSharedAxes({ ...structuredCloneSafe(FACTORY_DEFAULT), tokenOverrides: overrides });
+}
+
+function toStored(overrides: Record<string, string>): { tokenOverrides: Record<string, string>; schemaVersion: number } {
+  return { tokenOverrides: overrides, schemaVersion: CURRENT_SCHEMA_VERSION };
+}
+
+/** Persist ONLY the token overrides. The shared axes belong to the runtime. */
 export function saveToLocalStorage(state: EditorState): void {
-  writeLS(STORAGE_KEY, JSON.stringify(state));
+  writeLS(STORAGE_KEY, JSON.stringify(toStored(state.tokenOverrides)));
+}
+
+/** Axes the editor may write through to the shared runtime state. */
+export type SharedSelection = Partial<Pick<PrismState, "mode" | "hue" | "model" | "contrast" | "swatchId">>;
+
+/**
+ * Write a shared-axis change through the runtime, the same entry point the
+ * Prism panel uses, so it persists site-wide. Re-layers the editor's token
+ * overrides afterwards (the runtime clears palette tokens on apply) and
+ * returns the refreshed editor state.
+ */
+export function selectShared(state: EditorState, partial: SharedSelection): EditorState {
+  const { state: shared } = runtimeSetUserSelection(partial);
+  const next = withSharedAxes(state, shared);
+  applyOverrides(next);
+  return next;
 }
 
 // ─── Export / Import ─────────────────────────────────────────────────────
@@ -266,13 +331,20 @@ export function importFromFile(): Promise<EditorState> {
 // ─── Reset & apply ───────────────────────────────────────────────────────
 
 /**
- * Clear persistence and return a fresh factory copy. The caller is
- * responsible for re-applying it (so the page can also trigger a UI
- * sync in the same tick).
+ * Clear the editor's token overrides (and their storage). The shared axes
+ * are left exactly as the visitor set them; reset those from the Prism
+ * panel. Re-applies the current runtime palette so the cleared overrides
+ * disappear from the page.
  */
 export function resetToFactory(): EditorState {
   removeLS(STORAGE_KEY);
-  return structuredCloneSafe(FACTORY_DEFAULT);
+  const shared = readSharedAxes();
+  const next = withSharedAxes({ ...structuredCloneSafe(FACTORY_DEFAULT), tokenOverrides: {} }, shared);
+  if (typeof document !== "undefined") {
+    runtimeApplyState(shared, computePalette(shared));
+  }
+  applyOverrides(next);
+  return next;
 }
 
 function structuredCloneSafe<T>(value: T): T {
@@ -286,38 +358,27 @@ function structuredCloneSafe<T>(value: T): T {
 }
 
 /**
- * Build the PrismState that the runtime expects from an EditorState.
- * The editor doesn't model "swatch id" (swatches are quick-select
- * shortcuts that fold into hue + model on click), so we pass through
- * the runtime default swatch id; the runtime's mono path consults
- * `hue` directly and ignores swatch metadata when computing the palette.
- */
-function toPrismState(state: EditorState): PrismState {
-  return {
-    mode: state.mode,
-    swatchId: RUNTIME_DEFAULTS.swatchId,
-    hue: state.generator.hue,
-    model: state.generator.model,
-    contrast: state.generator.contrast,
-    pickedAt: new Date().toISOString(),
-  };
-}
-
-/**
- * Apply the editor state to <html>:
- *   1. Run the existing runtime (sets data-theme + every palette token
- *      that flows out of `generatePalette`).
- *   2. Layer the editor's per-token overrides on top so anything the
- *      user explicitly picked beats the generator.
- *
- * Safe to call in non-browser contexts (no-ops).
+ * Re-apply the shared runtime palette (unchanged selection, so it is not a
+ * change to the active palette) and then the editor's overrides. Used by
+ * the editor's Generate button.
  */
 export function applyState(state: EditorState): void {
   if (typeof document === "undefined") return;
+  const shared = readSharedAxes();
+  runtimeApplyState(shared, computePalette(shared));
+  applyOverrides(state);
+}
 
-  const prism = toPrismState(state);
-  const palette = computePalette(prism);
-  runtimeApplyState(prism, palette);
+/**
+ * Layer the editor's per-token overrides on top of whatever the runtime
+ * has applied, so anything the user explicitly picked beats the generator.
+ * Never touches data-theme or the generated palette itself, so calling it
+ * with no overrides leaves the active palette exactly as it was.
+ *
+ * Safe to call in non-browser contexts (no-ops).
+ */
+export function applyOverrides(state: EditorState): void {
+  if (typeof document === "undefined") return;
 
   const root = document.documentElement;
 
@@ -340,8 +401,18 @@ export function applyState(state: EditorState): void {
 
   for (const [token, value] of Object.entries(state.tokenOverrides)) {
     if (!EDITABLE_TOKEN_SET.has(token)) continue;
+    if (root.style.getPropertyValue(token) === value) continue;
     root.style.setProperty(token, value);
   }
+}
+
+/** True when every override is currently present on <html> as written. */
+export function overridesApplied(state: EditorState): boolean {
+  if (typeof document === "undefined") return true;
+  const root = document.documentElement;
+  return Object.entries(state.tokenOverrides).every(
+    ([token, value]) => !EDITABLE_TOKEN_SET.has(token) || root.style.getPropertyValue(token) === value,
+  );
 }
 
 /** Tokens the palette generator owns. Editor overrides win at apply time,

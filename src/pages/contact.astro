@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHeader from "../components/PageHeader.astro";
+import BrandMark from "../components/BrandMark.astro";
+import BrandName from "../components/BrandName.astro";
 import GlassPanel from "../components/GlassPanel.astro";
 import GlassButton from "../components/GlassButton.astro";
 import GlassField from "../components/GlassField.astro";
@@ -107,18 +108,18 @@ const subjectOptions = [
   title="Contact — P. R. Manjee"
   description="Get in touch about consulting engagements, IT leadership roles, FieldForce licensing inquiries, or related work. P. R. Manjee, Senior Technology Consultant based in Chicago.">
   <article class="contact">
-    <PageHeader
-      pageTitle="Contact"
-      meta="For consulting engagements, leadership roles, FieldForce licensing, or anything else."
-    />
-
-    <p class="contact-lede">
-      The fastest way to reach me is by sending a brief message about what you
-      are working on and what kind of help you are looking for. I respond
-      personally to every message within two business days. Currently taking on
-      a small number of engagements per quarter to ensure each one gets the
-      attention it deserves.
-    </p>
+    {/*
+      Form-first layout (DC-15). A slim title replaces the hero-size
+      PageHeader lockup here so the first input lands above the fold. The
+      brand lockup (small orb plus BrandName wordmark) and the display lede
+      moved into the sidebar intro panel below; nothing was removed.
+    */}
+    <header class="contact-header">
+      <h1 class="contact-title">Contact</h1>
+      <p class="contact-meta">
+        For consulting engagements, leadership roles, FieldForce licensing, or anything else.
+      </p>
+    </header>
 
     <div class="contact-grid">
       {/* Left column: the form. */}
@@ -295,6 +296,20 @@ const subjectOptions = [
 
       {/* Right column: alternative contact paths */}
       <aside class="contact-alternatives">
+        <GlassPanel size="md" class="contact-alt-panel contact-intro-panel" padded={false}>
+          <a href="/" class="contact-intro-lockup" aria-label="Back to home">
+            <BrandMark size="sm" ariaLabel="P. R. Manjee" />
+            <BrandName variant="full" size="xs" />
+          </a>
+          <p class="contact-lede">
+            The fastest way to reach me is by sending a brief message about what you
+            are working on and what kind of help you are looking for. I respond
+            personally to every message within two business days. Currently taking on
+            a small number of engagements per quarter to ensure each one gets the
+            attention it deserves.
+          </p>
+        </GlassPanel>
+
         <GlassPanel size="md" class="contact-alt-panel" padded={false}>
           <h2 class="contact-alt-heading">Other ways to reach me</h2>
 
@@ -325,11 +340,11 @@ const subjectOptions = [
               class="contact-alt-link">
               GitHub
             </a>
-            <a
-              href="https://cv.princerehman.com"
-              rel="noopener"
-              class="contact-alt-link">
+            <a href="/cv" class="contact-alt-link">
               CV
+            </a>
+            <a href="/downloads/Prince-Rehman-Resume.pdf" download class="contact-alt-link">
+              Resume (PDF)
             </a>
           </div>
 
@@ -389,6 +404,27 @@ const subjectOptions = [
       },
     });
   }
+
+  /*
+   * Topic preselect. CTAs across the site link here as /contact?topic=<value>
+   * so the visitor lands with the Topic field already set to their intent.
+   * Matching is by option value only; unknown or empty values are ignored and
+   * the placeholder stays. Without JS the select simply starts unselected.
+   * Runs whether or not the form is live, since the fields render either way.
+   */
+  const topic = new URLSearchParams(window.location.search).get("topic");
+  const topicSelect = document.querySelector<HTMLSelectElement>("#subject");
+  if (topic && topicSelect) {
+    const match = Array.from(topicSelect.options).find(
+      (opt) => opt.value !== "" && opt.value === topic,
+    );
+    if (match) {
+      topicSelect.value = match.value;
+      /* GlassSelect dims the placeholder via this class; drop it once a real
+         value is chosen so the preselected topic reads at full strength. */
+      topicSelect.classList.remove("glass-select--placeholder-shown");
+    }
+  }
 </script>
 
 <style>
@@ -398,15 +434,60 @@ const subjectOptions = [
     padding: 0 var(--space-xl);
   }
 
+  /*
+   * Slim page title. Replaces the hero-size PageHeader lockup on this page
+   * only, so the form is the first thing a visitor sees.
+   */
+  .contact-header {
+    padding-top: var(--space-xl);
+    margin-bottom: var(--space-xl);
+  }
+
+  .contact-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--text-3xl);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-fg-primary);
+    margin: 0 0 var(--space-xs) 0;
+  }
+
+  .contact-meta {
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    line-height: var(--leading-snug);
+    color: var(--color-fg-tertiary);
+    max-width: 64ch;
+    margin: 0;
+  }
+
+  /*
+   * Sidebar intro panel: small orb plus wordmark (always via BrandName),
+   * then the display lede that used to sit above the form.
+   */
+  :global(.contact-intro-panel) {
+    margin-bottom: var(--space-lg);
+  }
+
+  .contact-intro-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-md);
+    text-decoration: none;
+    color: inherit;
+    margin-bottom: var(--space-md);
+  }
+
   .contact-lede {
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: var(--text-xl);
+    font-size: var(--text-lg);
     line-height: var(--leading-snug);
     letter-spacing: var(--tracking-tight);
     color: var(--color-fg-primary);
     max-width: 64ch;
-    margin: 0 0 var(--space-3xl) 0;
+    margin: 0;
   }
 
   /*
@@ -657,9 +738,15 @@ const subjectOptions = [
     .contact {
       padding: 0 var(--space-lg);
     }
-    .contact-lede {
-      font-size: var(--text-lg);
-      margin-bottom: var(--space-2xl);
+    .contact-title {
+      font-size: var(--text-2xl);
+    }
+    .contact-meta {
+      font-size: var(--text-base);
+    }
+    .contact-header {
+      padding-top: var(--space-md);
+      margin-bottom: var(--space-lg);
     }
     .contact-grid {
       grid-template-columns: 1fr;
@@ -677,6 +764,21 @@ const subjectOptions = [
     }
     :global(.contact-alt-panel) {
       padding: var(--space-lg);
+    }
+  }
+
+  /*
+   * Small phones: the layout <main> already supplies a side gutter, so the
+   * article drops its own, and the form panel trims its side padding. At
+   * 390px this gives the Topic select enough width to show its longest
+   * option ("FieldForce Tool Tracker licensing") without truncation.
+   */
+  @media (max-width: 480px) {
+    .contact {
+      padding: 0;
+    }
+    :global(.contact-form-panel) {
+      padding: var(--space-lg) var(--space-sm);
     }
   }
 </style>

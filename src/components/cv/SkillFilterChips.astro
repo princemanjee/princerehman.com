@@ -48,11 +48,11 @@ function isActive(skill: string): boolean {
       );
     })}
 
-    {active.length > 0 && (
-      <GlassButton variant="secondary" size="sm">
-        <span data-cv-skill-clear class="cv-skill-chip__inner">Clear all</span>
-      </GlassButton>
-    )}
+    {/* Always rendered, hidden when no skill is active, so a deep link or
+        a live toggle can reveal it without a rebuild. */}
+    <GlassButton variant="secondary" size="sm" hidden={active.length === 0} data-cv-skill-clear-btn>
+      <span data-cv-skill-clear class="cv-skill-chip__inner">Clear all</span>
+    </GlassButton>
   </Stack>
 
   {extras.length > 0 && (
@@ -84,6 +84,8 @@ function isActive(skill: string): boolean {
 
 <style>
   .cv-skill-chip__inner { color: inherit; font: inherit; line-height: 1; }
+  /* GlassButton sets display:inline-flex, which would beat the UA [hidden] rule. */
+  .cv-skill-filter-chips :global([data-cv-skill-clear-btn][hidden]) { display: none; }
   .cv-skill-filter-chips__more { margin-top: var(--space-xs); }
   .cv-skill-filter-chips__summary {
     display: inline-flex; align-items: center; min-height: 44px;
@@ -149,18 +151,34 @@ function isActive(skill: string): boolean {
       });
     }
 
-    onStateChange((state) => {
-      const active = new Set(state.skills);
+    function sync(skills: string[]) {
+      const active = new Set(skills);
       chips.forEach((chip) => {
         const slug = chip.getAttribute("data-cv-skill") ?? "";
         const on = active.has(slug);
         chip.setAttribute("aria-pressed", on ? "true" : "false");
+        const label = chip.getAttribute("data-cv-skill-label") ?? chip.textContent?.trim() ?? "";
+        if (on) {
+          const mark = document.createElement("span");
+          mark.setAttribute("aria-hidden", "true");
+          mark.textContent = "✓ ";
+          chip.replaceChildren(mark, label);
+        } else {
+          chip.replaceChildren(label);
+        }
         const button = chip.closest<HTMLElement>("button, a");
         if (button) {
           button.classList.toggle("glass-btn--primary", on);
           button.classList.toggle("glass-btn--secondary", !on);
         }
       });
-    });
+      const clearBtn = root!.querySelector<HTMLElement>("[data-cv-skill-clear-btn]");
+      if (clearBtn) clearBtn.hidden = active.size === 0;
+    }
+
+    onStateChange((state) => sync(state.skills));
+
+    // Self-sync once at init (DC-25) so ?skill= deep links paint on load.
+    sync(readStateFromUrl().skills);
   })();
 </script>

@@ -1,0 +1,19 @@
+---
+/**
+ * /cv/<audience>/: one pre-rendered route per non-default audience (DC-24).
+ * Each route builds its own plan, summary, description, title and role
+ * order at build time. /cv/ stays the Overview view.
+ */
+import CvPage from "../../components/cv/CvPage.astro";
+import { AUDIENCES, type Audience } from "../../data/cvAudienceTags";
+
+export function getStaticPaths() {
+  return AUDIENCES.filter((a) => a !== "default").map((audience) => ({
+    params: { audience },
+  }));
+}
+
+const audience = Astro.params.audience as Audience;
+---
+
+<CvPage audience={audience} />
