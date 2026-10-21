@@ -82,24 +82,26 @@ const otherStudies = caseStudiesByOrder.filter((cs) => cs.slug !== study.slug);
         </p>
         <div class="engagement-actions">
           <GlassButton
-            href={`mailto:princemanjee@gmail.com?subject=${encodeURIComponent("Senior consulting inquiry")}`}
+            href="/contact?topic=consulting"
             variant="primary"
             size="md">
             Start a consulting conversation
           </GlassButton>
           <GlassButton
-            href={`mailto:princemanjee@gmail.com?subject=${encodeURIComponent("FieldForce Tool Tracker — Licensing inquiry")}`}
+            href="/contact?topic=fieldforce"
             variant="secondary"
             size="md">
             Inquire about FieldForce licensing
           </GlassButton>
         </div>
         <div class="engagement-links" aria-label="External profiles">
+          <a href="mailto:princemanjee@gmail.com">Email me</a>
+          <span aria-hidden="true">·</span>
           <a href="https://www.linkedin.com/in/princemanjee/" rel="noopener">LinkedIn</a>
           <span aria-hidden="true">·</span>
           <a href="https://github.com/princemanjee" rel="noopener">GitHub</a>
           <span aria-hidden="true">·</span>
-          <a href="https://cv.princerehman.com" rel="noopener">CV</a>
+          <a href="/cv">CV</a>
         </div>
       </GlassPanel>
     </section>
@@ -263,6 +265,38 @@ const otherStudies = caseStudiesByOrder.filter((cs) => cs.slug !== study.slug);
 
   .engagement-links span {
     color: var(--color-fg-muted);
+  }
+
+  /*
+   * Generated separators that are never orphaned. The literal "·" spans stay
+   * in the markup but are hidden; each link draws its own "·" in a slot to
+   * its left. The row is shifted left by one slot and clipped there, so the
+   * link that starts any line has its separator clipped away. No line can
+   * begin or end with a dot, however the row wraps.
+   */
+  .engagement-links {
+    column-gap: 0;
+    margin-left: calc(var(--space-md) * -2);
+    clip-path: inset(calc(var(--space-xs) * -1) calc(var(--space-xs) * -1) calc(var(--space-xs) * -1) calc(var(--space-md) * 2 - var(--space-xs)));
+  }
+
+  .engagement-links span {
+    display: none;
+  }
+
+  .engagement-links a {
+    position: relative;
+    margin-left: calc(var(--space-md) * 2);
+  }
+
+  .engagement-links a::before {
+    content: "·" / "";
+    position: absolute;
+    right: 100%;
+    width: calc(var(--space-md) * 2);
+    text-align: center;
+    color: var(--color-fg-muted);
+    pointer-events: none;
   }
 
   @media (max-width: 768px) {

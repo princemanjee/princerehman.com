@@ -70,7 +70,7 @@ const themes = [
   { id: "light",      label: "Light",      hint: "Airy off-white frosted glass" },
   { id: "hybrid",     label: "Hybrid",     hint: "Mid-tone, dusk palette" },
   { id: "system",     label: "System",     hint: "Resolves to light or dark per OS" },
-  { id: "neomorphic", label: "Neomorphic", hint: "Solid surfaces, soft shadows (tokens only in Phase 1)" },
+  { id: "neomorphic", label: "Neomorphic", hint: "Solid matte surfaces, soft shadows, sandpaper grain; no gloss or blur" },
 ];
 ---
 
@@ -87,9 +87,9 @@ const themes = [
         <h1 class="page-title">Phase 1 styleguide</h1>
         <p class="lede">
           The visual language of princerehman.com. Use the Prism button at
-          the bottom-left of any page to switch theme modes and watch every
-          section adapt. Phase 2 will extend that button into the full
-          four-axis control surface.
+          the bottom-left of any page to open the four-axis control surface
+          (theme mode, mixing model, hue, contrast) plus 19 quick-select
+          swatches and presets, and watch every section adapt.
         </p>
       </Stack>
 
@@ -101,7 +101,8 @@ const themes = [
             <p class="section-lede">
               Five modes selectable from the Prism panel. Each redefines the
               full token set; components consume tokens so they adapt
-              automatically with one exception (see Neomorphic).
+              automatically. Neomorphic also swaps the surface finish from
+              glass gloss to a matte grain.
             </p>
           </Stack>
 
@@ -124,8 +125,8 @@ const themes = [
           <Stack gap="xs">
             <h2 class="section-title">Color tokens</h2>
             <p class="section-lede">
-              All chromatic values are OKLCH so the Phase 2 palette generator
-              can operate on the L, C, h axes directly. Swatches resolve from
+              All chromatic values are OKLCH so the Prism palette generator
+              operates on the L, C, h axes directly. Swatches resolve from
               the active theme. Switch themes via the Prism panel to compare.
             </p>
           </Stack>
@@ -397,15 +398,17 @@ const themes = [
           <Stack gap="xs">
             <h2 class="section-title">Phase 1 / Phase 2 scope</h2>
             <p class="section-lede">
-              The Prism panel today exposes one axis (theme mode). Phase 2
-              extends the same surface to the full four-axis control.
+              Phase 2 has shipped: the Prism panel exposes all four axes
+              (mode, mixing model, hue, contrast), quick-select swatches and
+              presets, and a seasonal schedule. The open items below are the
+              gaps still documented in the design system.
             </p>
           </Stack>
 
           <Grid columns={2} gap="md">
             <GlassPanel size="md">
               <Stack gap="sm">
-                <span class="phase-tag">Shipped — Phase 1</span>
+                <span class="phase-tag">Shipped: Phase 1</span>
                 <ul class="phase-list">
                   <li>OKLCH token system, five theme modes</li>
                   <li>Pre-paint bootstrap (no FOUC)</li>
@@ -419,14 +422,29 @@ const themes = [
 
             <GlassPanel size="md">
               <Stack gap="sm">
-                <span class="phase-tag phase-tag--next">Next — Phase 2</span>
+                <span class="phase-tag">Shipped: Phase 2</span>
                 <ul class="phase-list">
-                  <li>Dynamic palette generator (mode, model, hue, contrast) → palette</li>
-                  <li>Live preview as slider moves</li>
-                  <li>Hue slider 0-360</li>
-                  <li>Color mixing model selector</li>
+                  <li>OKLCH palette generator (mode, model, hue, contrast) → palette, applied live as CSS custom properties</li>
+                  <li>Mixing model selector: Analogous, Split-complementary, Complementary</li>
+                  <li>Hue slider 0-360 (readout tracks the drag, palette commits on release)</li>
                   <li>AA / AAA contrast toggle</li>
-                  <li>Quick-select brand swatches</li>
+                  <li>19 quick-select swatches: 12 single-hue swatches that drive the generator, 7 fixed palette presets that bypass it</li>
+                  <li>Seasonal schedule of soft and force defaults</li>
+                  <li>Selection persisted to localStorage, with reset to defaults</li>
+                  <li>Neomorphic matte finish on every glass surface</li>
+                  <li>Token editor at /styleguide/editor</li>
+                </ul>
+              </Stack>
+            </GlassPanel>
+
+            <GlassPanel size="md">
+              <Stack gap="sm">
+                <span class="phase-tag phase-tag--next">Next</span>
+                <ul class="phase-list">
+                  <li>State colour tokens: form errors and availability badges are still literals, so they ignore the generated palette</li>
+                  <li>Hybrid text contrast: secondary, tertiary, muted and link text miss 4.5:1</li>
+                  <li>Muted text below 4.5:1 on light and neomorphic</li>
+                  <li>Spacing and radius editing in the token editor (read-only today)</li>
                 </ul>
               </Stack>
             </GlassPanel>
@@ -693,6 +711,7 @@ const themes = [
       var(--accent-emerald-deep) 100%
     );
     color: oklch(1 0 0 / 0.98);
+    text-shadow: var(--text-halo); /* D1: text on accent fill */
     font-family: var(--font-ui);
     font-size: var(--text-xs);
     font-weight: 600;

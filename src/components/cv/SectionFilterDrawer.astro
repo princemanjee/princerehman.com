@@ -100,6 +100,7 @@ const hiddenCount = hiddenSections.length;
     min-width: 1.25rem; height: 1.25rem; padding: 0 0.4rem;
     border-radius: var(--radius-full); background: var(--accent-royal);
     color: var(--color-fg-primary); font-size: 11px; font-weight: 600;
+    text-shadow: var(--text-halo-auto); /* D1: text on accent fill */
   }
   .cv-section-filter-drawer__panel { margin-top: var(--space-sm); }
   .cv-section-filter-drawer__hint { margin: 0; font-family: var(--font-ui); font-size: var(--text-xs); color: var(--color-fg-tertiary); line-height: 1.4; }
@@ -148,7 +149,7 @@ const hiddenCount = hiddenSections.length;
       });
     });
 
-    onStateChange((state) => {
+    function sync(state: { hide: string[] }) {
       const hidden = new Set(state.hide.map((s) => s.toLowerCase()));
       chips.forEach((chip) => {
         const kind = chip.getAttribute("data-cv-section")?.toLowerCase();
@@ -184,6 +185,11 @@ const hiddenCount = hiddenSections.length;
       } else if (badge) {
         badge.remove();
       }
-    });
+    }
+
+    onStateChange(sync);
+
+    // Self-sync once at init (DC-25) so ?hide= deep links paint on load.
+    sync(readStateFromUrl());
   })();
 </script>

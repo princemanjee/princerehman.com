@@ -6,7 +6,7 @@
  *   - mono: single OKLCH base hue rendered with two analogous neighbors
  *     (±30°) to preview the generator output under Analogous mixing.
  *   - palette: fixed multi-color preset (Halloween, Christmas, Pride,
- *     Patriotic, Spring Pastels). Phase 2 will apply these as presets
+ *     Patriotic, Spring Pastels). The Prism panel applies these as presets
  *     that bypass the mixing-model generator.
  *
  * Curation: each card has a small checkbox top-right. The sticky toolbar
@@ -139,8 +139,8 @@ function paletteSummary(s: PaletteSwatch): string {
         <ol class="callout-list">
           <li>Lock the neomorphic sand palette (use the Prism panel on any page to switch and eyeball).</li>
           <li>Curate this grid down with checkboxes + Remove marked.</li>
-          <li>Confirm survivors so the locked starter set can be wired into the Prism panel.</li>
-          <li>Decide on the scheduled-default config (Notion has the open questions).</li>
+          <li>Done: the starter set (19 swatches and presets) is wired into the Prism panel.</li>
+          <li>Done: the scheduled-default config ships in <code>themeSchedule.ts</code>.</li>
           <li>Back up Phase 1 as a template branch, then branch Phase 2.</li>
         </ol>
       </div>
@@ -276,6 +276,7 @@ function paletteSummary(s: PaletteSwatch): string {
   .toolbar-btn:hover { background: var(--glass-bg-hover); }
   .toolbar-btn--primary {
     color: oklch(1 0 0 / 0.98);
+    text-shadow: var(--text-halo); /* D1: text on accent fill */
     background: linear-gradient(180deg,
       var(--accent-royal-bright) 0%,
       var(--accent-royal) 50%,

@@ -24,6 +24,7 @@ import type {
   ScreenshotInfo,
   DownloadInfo,
 } from "../data/caseStudies";
+import { resolveDownloadSize } from "../data/caseStudies";
 
 interface Props {
   title: string;
@@ -87,18 +88,41 @@ const approachParas = approach.split(/\n\n+/).map((p) => p.trim()).filter(Boolea
 const statusParas = status.split(/\n\n+/).map((p) => p.trim()).filter(Boolean);
 
 // CTA configuration varies by availability. Open-source case studies link
-// to GitHub; commercial-preserved case studies route to a pre-filled mailto.
-const ctaHref =
-  availability === "commercial-preserved"
-    ? `mailto:princemanjee@gmail.com?subject=${encodeURIComponent(
-        `${title} — Licensing inquiry`
-      )}`
-    : repoUrl ?? "#";
+// to GitHub; commercial-preserved case studies route to the contact form with
+// the licensing topic preselected, and keep a quieter direct-email link
+// (pre-filled subject) beside the button as a secondary path. FieldForce is
+// the only commercial-preserved study and the contact form's only licensing
+// topic, so the topic value is "fieldforce".
+const isCommercial = availability === "commercial-preserved";
+const ctaHref = isCommercial
+  ? "/contact?topic=fieldforce"
+  : repoUrl ?? "#";
+const ctaEmailHref = isCommercial
+  ? `mailto:princemanjee@gmail.com?subject=${encodeURIComponent(
+      `${title}: Licensing inquiry`
+    )}`
+  : undefined;
 
 const ctaLabel =
   availability === "commercial-preserved"
     ? "Inquire about licensing"
     : "View on GitHub";
+
+// Downloads with their size resolved at build time from the committed file.
+// The first one also drives the header "Download overview" button (DC-37),
+// so any case study with downloads gets it without per-page wiring.
+const resolvedDownloads: DownloadInfo[] | undefined = downloads
+  ? await Promise.all(
+      downloads.map(async (d) => ({ ...d, fileSize: await resolveDownloadSize(d) }))
+    )
+  : undefined;
+const headerDownload = resolvedDownloads?.[0];
+const headerDownloadExt = headerDownload
+  ? (headerDownload.filename.split(".").pop() ?? "").toUpperCase()
+  : "";
+const headerDownloadMeta = [headerDownloadExt, headerDownload?.fileSize]
+  .filter(Boolean)
+  .join(", ");
 
 const availabilityLabel =
   availability === "commercial-preserved"
@@ -119,6 +143,16 @@ const availabilityLabel =
         ]}>
         {availabilityLabel}
       </span>
+      {headerDownload && (
+        <GlassButton
+          href={headerDownload.url}
+          download={headerDownload.filename}
+          variant="secondary"
+          size="sm"
+          class="case-study-header-download">
+          Download overview{headerDownloadMeta && ` (${headerDownloadMeta})`}
+        </GlassButton>
+      )}
     </div>
     <p class="case-study-tagline">{tagline}</p>
   </header>
@@ -137,11 +171,11 @@ const availabilityLabel =
     </ul>
   </div>
 
-  {downloads && downloads.length > 0 && (
+  {resolvedDownloads && resolvedDownloads.length > 0 && (
     <div class="case-study-downloads">
       <div class="case-study-downloads-label">Available downloads</div>
       <ul class="case-study-downloads-list">
-        {downloads.map((download) => (
+        {resolvedDownloads.map((download) => (
           <li class="case-study-download">
             <a
               class="case-study-download-link"
@@ -171,6 +205,9 @@ const availabilityLabel =
     <GlassButton href={ctaHref} variant="oz" size="md">
       {ctaLabel}
     </GlassButton>
+    {ctaEmailHref && (
+      <a href={ctaEmailHref} class="case-study-footer-email">or email me</a>
+    )}
   </footer>
   </div>
 
@@ -589,6 +626,17 @@ const availabilityLabel =
    * variant uses a warmer amber accent to differentiate without being
    * loud (these are not warnings, just status indicators).
    */
+  /*
+   * Header download button (DC-37). Sits at the end of the title row,
+   * pushed right on wide layouts; on narrow layouts the row wraps and it
+   * drops to its own line, left-aligned. Never hidden at any breakpoint.
+   */
+  :global(.case-study-header-download) {
+    margin-left: auto;
+    align-self: center;
+    white-space: nowrap;
+  }
+
   .case-study-availability {
     font-family: var(--font-ui);
     font-size: 11px;
@@ -598,6 +646,7 @@ const availabilityLabel =
     padding: 5px 12px;
     border-radius: 999px;
     white-space: nowrap;
+    text-shadow: var(--text-halo-auto); /* D1: text on a tinted fill */
   }
 
   .case-study-availability--open-source {
@@ -948,6 +997,27 @@ const availabilityLabel =
     flex-wrap: wrap;
   }
 
+  /* Secondary direct-email path beside the CTA: quiet text, not a button. */
+  .case-study-footer {
+    align-items: center;
+  }
+
+  .case-study-footer-email {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    color: var(--color-fg-secondary);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition:
+      color var(--duration-base) var(--easing-out),
+      border-color var(--duration-base) var(--easing-out);
+  }
+
+  .case-study-footer-email:hover {
+    color: var(--color-fg-primary);
+    border-bottom-color: var(--color-fg-primary);
+  }
+
   /*
    * ==============================================================
    * EXTENDED CASE STUDY SECTIONS
@@ -1222,6 +1292,9 @@ const availabilityLabel =
 
   /* Mobile */
   @media (max-width: 768px) {
+    :global(.case-study-header-download) {
+      margin-left: 0;
+    }
     :global(.case-study) {
       padding: var(--space-xl);
       margin-bottom: var(--space-2xl);

@@ -86,6 +86,55 @@
    * the Phase 2 generated palette (which overrides --bg-2 inline).
    */
   --surface-popover: color-mix(in oklch, var(--bg-2) 95%, transparent);
+
+  /*
+   * TEXT HALO (design rule D1): text that sits on an accent or gradient
+   * fill always gets a halo, so it stays readable whatever the fill's
+   * contrast is in the active mode or generated palette. Three layers in
+   * one text-shadow stack, all in a colour that contrasts with the text:
+   *   1. a thin outline: a 1px ring in 8 directions
+   *   2. a tight drop shadow
+   *   3. a soft glow
+   * No new palette colours: the halo colours are derived from existing
+   * tokens and resolve lazily, so they follow every mode and every
+   * mixing model (the runtime overrides --accent-royal-deep inline).
+   *
+   *   --text-halo-ink : deep ink, the theme's own royal-deep pushed to near
+   *                     black. The halo for LIGHT text (white on a fill).
+   *   --text-halo-lit : the theme's glass highlight, lifted toward white. The halo for DARK text.
+   *
+   *   --text-halo         : stack for light text (ink halo)
+   *   --text-halo-inverse : stack for dark text (lit halo)
+   *   --text-halo-auto    : picks per mode for text that follows
+   *                         --color-fg-* (set per theme in global.css)
+   *
+   * Utilities: .text-halo, .text-halo--inverse, .text-halo--auto (global.css).
+   */
+  --text-halo-ink: color-mix(in oklch, var(--accent-royal-deep) 32%, black);
+  --text-halo-lit: color-mix(in oklch, var(--highlight-top) 40%, white);
+  --text-halo:
+    -1px -1px 0 color-mix(in oklch, var(--text-halo-ink) 55%, transparent),
+     0   -1px 0 color-mix(in oklch, var(--text-halo-ink) 55%, transparent),
+     1px -1px 0 color-mix(in oklch, var(--text-halo-ink) 55%, transparent),
+    -1px  0   0 color-mix(in oklch, var(--text-halo-ink) 55%, transparent),
+     1px  0   0 color-mix(in oklch, var(--text-halo-ink) 55%, transparent),
+    -1px  1px 0 color-mix(in oklch, var(--text-halo-ink) 55%, transparent),
+     0    1px 0 color-mix(in oklch, var(--text-halo-ink) 55%, transparent),
+     1px  1px 0 color-mix(in oklch, var(--text-halo-ink) 55%, transparent),
+     0    2px 2px color-mix(in oklch, var(--text-halo-ink) 80%, transparent),
+     0    0   8px color-mix(in oklch, var(--text-halo-ink) 65%, transparent);
+  --text-halo-inverse:
+    -1px -1px 0 color-mix(in oklch, var(--text-halo-lit) 70%, transparent),
+     0   -1px 0 color-mix(in oklch, var(--text-halo-lit) 70%, transparent),
+     1px -1px 0 color-mix(in oklch, var(--text-halo-lit) 70%, transparent),
+    -1px  0   0 color-mix(in oklch, var(--text-halo-lit) 70%, transparent),
+     1px  0   0 color-mix(in oklch, var(--text-halo-lit) 70%, transparent),
+    -1px  1px 0 color-mix(in oklch, var(--text-halo-lit) 70%, transparent),
+     0    1px 0 color-mix(in oklch, var(--text-halo-lit) 70%, transparent),
+     1px  1px 0 color-mix(in oklch, var(--text-halo-lit) 70%, transparent),
+     0    1px 2px color-mix(in oklch, var(--text-halo-lit) 85%, transparent),
+     0    0   8px color-mix(in oklch, var(--text-halo-lit) 75%, transparent);
+  --text-halo-auto: var(--text-halo);
 }
 
 /* ===============================================================

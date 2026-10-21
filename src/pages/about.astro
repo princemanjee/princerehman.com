@@ -174,19 +174,23 @@ const aboutFacts = [
           made on either side.
         </p>
         <div class="engagement-actions">
-          <GlassButton href="mailto:princemanjee@gmail.com" variant="primary" size="md">
+          <GlassButton href="/contact?topic=consulting" variant="primary" size="md">
             Start a conversation
           </GlassButton>
-          <GlassButton href="https://cv.princerehman.com" variant="secondary" size="md">
+          <GlassButton href="/cv" variant="secondary" size="md">
             View CV
           </GlassButton>
         </div>
         <div class="engagement-links" aria-label="External profiles">
+          <a href="mailto:princemanjee@gmail.com">Email me</a>
+          <span aria-hidden="true">·</span>
           <a href="https://www.linkedin.com/in/princemanjee/" rel="noopener">LinkedIn</a>
           <span aria-hidden="true">·</span>
           <a href="https://github.com/princemanjee" rel="noopener">GitHub</a>
           <span aria-hidden="true">·</span>
-          <a href="https://cv.princerehman.com" rel="noopener">CV</a>
+          <a href="/cv">CV</a>
+          <span aria-hidden="true">·</span>
+          <a href="/downloads/Prince-Rehman-Resume.pdf" download>Resume (PDF)</a>
         </div>
       </GlassPanel>
     </section>
@@ -344,6 +348,38 @@ const aboutFacts = [
 
   .engagement-links span {
     color: var(--color-fg-muted);
+  }
+
+  /*
+   * Generated separators that are never orphaned. The literal "·" spans stay
+   * in the markup but are hidden; each link draws its own "·" in a slot to
+   * its left. The row is shifted left by one slot and clipped there, so the
+   * link that starts any line has its separator clipped away. No line can
+   * begin or end with a dot, however the row wraps.
+   */
+  .engagement-links {
+    column-gap: 0;
+    margin-left: calc(var(--space-md) * -2);
+    clip-path: inset(calc(var(--space-xs) * -1) calc(var(--space-xs) * -1) calc(var(--space-xs) * -1) calc(var(--space-md) * 2 - var(--space-xs)));
+  }
+
+  .engagement-links span {
+    display: none;
+  }
+
+  .engagement-links a {
+    position: relative;
+    margin-left: calc(var(--space-md) * 2);
+  }
+
+  .engagement-links a::before {
+    content: "·" / "";
+    position: absolute;
+    right: 100%;
+    width: calc(var(--space-md) * 2);
+    text-align: center;
+    color: var(--color-fg-muted);
+    pointer-events: none;
   }
 
   /* Tablet: tighter columns */

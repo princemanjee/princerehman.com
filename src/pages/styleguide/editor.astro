@@ -147,7 +147,12 @@ const previewColorTokens = [
       </button>
 
       {/* ─── Sidebar (controls) ───────────────────────────────────────── */}
-      <aside id="editor-sidebar" class="editor-sidebar" data-editor-sidebar>
+      <aside id="editor-sidebar" class="editor-sidebar" data-editor-sidebar aria-label="Editor controls">
+        {/* Mobile bottom-sheet bar: hidden at 960px and up. */}
+        <div class="editor-sheet-bar">
+          <span class="editor-sheet-title">Editor controls</span>
+          <GlassButton variant="primary" size="sm" class="editor-sheet-done" data-editor-mobile-done>Done</GlassButton>
+        </div>
         <header class="editor-header">
           <p class="eyebrow">Prism design system</p>
           <h1 class="page-title">Editor</h1>
@@ -156,8 +161,8 @@ const previewColorTokens = [
 
         {/* Persistence row */}
         <div class="persistence-row" role="group" aria-label="Persistence">
-          <button type="button" class="persistence-btn" data-editor-reset title="Clear all overrides and restore tokens.css defaults">
-            Reset
+          <button type="button" class="persistence-btn" data-editor-reset title="Clear this editor's token overrides. Theme mode, hue, mixing model and contrast stay as set; reset those from the Prism panel.">
+            Reset overrides
           </button>
           <button type="button" class="persistence-btn" data-editor-export title="Save current state as prism-overrides.json">
             Export…
@@ -476,22 +481,84 @@ const previewColorTokens = [
 
 <script>
   import {
+    applyOverrides,
     applyState,
     exportToFile,
-    FACTORY_DEFAULT,
     importFromFile,
     loadFromLocalStorage,
+    overridesApplied,
+    readSharedAxes,
     resetToFactory,
     saveToLocalStorage,
-    setGenerator,
-    setMode,
+    selectShared,
     setOverride,
+    withSharedAxes,
     type EditorState,
+    type SharedSelection,
   } from "../../lib/prism-editor-store";
   import type { ContrastLevel, MixingModel, ThemeMode } from "../../lib/prism-palette";
 
   // ─── State ────────────────────────────────────────────────────────────
-  let state: EditorState = loadFromLocalStorage() ?? structuredClone(FACTORY_DEFAULT);
+  // Mode, hue, model and contrast come from the shared Prism runtime (the
+  // same state the Prism panel shows); only token overrides are the
+  // editor's own. Loading reads, it never re-applies the palette.
+  let state: EditorState = loadFromLocalStorage();
+
+  /**
+   * Write a shared-axis change. When the Prism panel is on the page, drive
+   * its own control so the panel's UI and the runtime update through one
+   * code path; otherwise call the runtime directly. Either way the change
+   * goes through setUserSelection and persists site-wide.
+   */
+  function shareSelection(partial: SharedSelection): void {
+    const viaPanel = (sel: string): boolean => {
+      const el = document.querySelector<HTMLElement>(sel);
+      if (!el) return false;
+      el.click();
+      return true;
+    };
+    let handled = false;
+    if (partial.mode !== undefined) handled = viaPanel(`[data-prism-mode="${partial.mode}"]`);
+    else if (partial.model !== undefined) handled = viaPanel(`[data-prism-model="${partial.model}"]`);
+    else if (partial.contrast !== undefined) handled = viaPanel(`[data-prism-contrast="${partial.contrast}"]`);
+    else if (partial.swatchId !== undefined) handled = viaPanel(`[data-prism-swatch="${partial.swatchId}"]`);
+    else if (partial.hue !== undefined) {
+      const slider = document.querySelector<HTMLInputElement>("[data-prism-hue]");
+      if (slider) {
+        slider.value = String(partial.hue);
+        slider.dispatchEvent(new Event("change"));
+        handled = true;
+      }
+    }
+    state = handled ? withSharedAxes(state) : selectShared(state, partial);
+    applyOverrides(state);
+    syncUI();
+  }
+
+  /**
+   * Follow changes made elsewhere (the Prism panel, or the editor's own
+   * writes). Every runtime apply touches <html>'s data-theme or inline
+   * style, so observe those, re-read the shared axes, and re-layer any
+   * overrides the runtime's apply cleared. applyOverrides skips values
+   * already in place, so this settles instead of looping.
+   */
+  function observeShared(): void {
+    let queued = false;
+    const observer = new MutationObserver(() => {
+      if (queued) return;
+      queued = true;
+      queueMicrotask(() => {
+        queued = false;
+        state = withSharedAxes(state, readSharedAxes());
+        if (!overridesApplied(state)) applyOverrides(state);
+        syncUI();
+      });
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme", "style", "data-prism-palette"],
+    });
+  }
 
   // ─── Persistence (debounced) ──────────────────────────────────────────
   let saveTimer: number | undefined;
@@ -611,7 +678,7 @@ const previewColorTokens = [
       btn.addEventListener("click", () => {
         const mode = btn.dataset.editorMode as ThemeMode | undefined;
         if (!mode) return;
-        commit(setMode(state, mode));
+        shareSelection({ mode });
       });
     });
   }
@@ -621,21 +688,21 @@ const previewColorTokens = [
     const hueNum = document.querySelector<HTMLInputElement>("[data-editor-hue-num]");
     function applyHue(v: number): void {
       const hue = Math.max(0, Math.min(360, Math.round(v)));
-      commit(setGenerator(state, { hue }));
+      shareSelection({ hue });
     }
     hueSlider?.addEventListener("input", () => applyHue(Number(hueSlider.value)));
     hueNum?.addEventListener("change", () => applyHue(Number(hueNum.value)));
 
     const modelSel = document.querySelector<HTMLSelectElement>("[data-editor-model]");
     modelSel?.addEventListener("change", () => {
-      commit(setGenerator(state, { model: modelSel.value as MixingModel }));
+      shareSelection({ model: modelSel.value as MixingModel });
     });
 
     document.querySelectorAll<HTMLButtonElement>("[data-editor-contrast]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const contrast = btn.dataset.editorContrast as ContrastLevel | undefined;
         if (!contrast) return;
-        commit(setGenerator(state, { contrast }));
+        shareSelection({ contrast });
       });
     });
 
@@ -651,15 +718,15 @@ const previewColorTokens = [
   function bindQuickSwatches(): void {
     document.querySelectorAll<HTMLButtonElement>("[data-editor-quick-swatch]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const hueStr = btn.dataset.editorQuickHue;
-        if (!hueStr) return;
-        const hue = Math.round(Number(hueStr));
-        if (!Number.isFinite(hue)) return;
+        const swatchId = btn.dataset.editorQuickSwatch;
+        if (!swatchId) return;
         // Clear color overrides so the swatch's generated palette is visible
-        // without manual picks fighting it.
-        const cleared: EditorState = { ...state, tokenOverrides: {} };
-        commit(setGenerator(cleared, { hue }));
-        setStatus(`Applied swatch (hue ${hue}°)`);
+        // without manual picks fighting it. Re-apply the runtime palette
+        // first so cleared palette tokens drop back to generated values.
+        state = resetToFactory();
+        saveToLocalStorage(state);
+        shareSelection({ swatchId });
+        setStatus(`Applied swatch (hue ${state.generator.hue}°)`);
       });
     });
   }
@@ -726,8 +793,9 @@ const previewColorTokens = [
 
   function bindPersistence(): void {
     document.querySelector<HTMLButtonElement>("[data-editor-reset]")?.addEventListener("click", () => {
-      commit(resetToFactory(), { skipPersist: true });
-      setStatus("Reset to factory defaults");
+      state = resetToFactory();
+      syncUI();
+      setStatus("Token overrides cleared; theme, hue, model and contrast unchanged");
     });
     document.querySelector<HTMLButtonElement>("[data-editor-export]")?.addEventListener("click", () => {
       exportToFile(state);
@@ -736,7 +804,13 @@ const previewColorTokens = [
     document.querySelector<HTMLButtonElement>("[data-editor-import]")?.addEventListener("click", async () => {
       try {
         const imported = await importFromFile();
-        commit(imported);
+        // Overrides belong to the editor; the four axes are written through
+        // the shared runtime so the import shows up site-wide too.
+        commit({ ...state, tokenOverrides: imported.tokenOverrides });
+        shareSelection({ mode: imported.mode });
+        shareSelection({ model: imported.generator.model });
+        shareSelection({ contrast: imported.generator.contrast });
+        shareSelection({ hue: imported.generator.hue });
         setStatus("Import applied");
       } catch (err) {
         setStatus(err instanceof Error ? err.message : "Import failed");
@@ -747,10 +821,29 @@ const previewColorTokens = [
   function bindMobileDrawer(): void {
     const toggle = document.querySelector<HTMLButtonElement>("[data-editor-mobile-toggle]");
     const sidebar = document.querySelector<HTMLElement>("[data-editor-sidebar]");
+    const done = document.querySelector<HTMLElement>("[data-editor-mobile-done]");
     if (!toggle || !sidebar) return;
+    const isOpen = (): boolean => sidebar.classList.contains("editor-sidebar--open");
+    const open = (): void => {
+      sidebar.classList.add("editor-sidebar--open");
+      toggle.setAttribute("aria-expanded", "true");
+      // Focus moves into the sheet so keyboard and screen reader users land
+      // on its controls; preventScroll keeps the preview where it was.
+      done?.focus({ preventScroll: true });
+    };
+    const close = (): void => {
+      if (!isOpen()) return;
+      sidebar.classList.remove("editor-sidebar--open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.focus({ preventScroll: true });
+    };
     toggle.addEventListener("click", () => {
-      const open = sidebar.classList.toggle("editor-sidebar--open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (isOpen()) close();
+      else open();
+    });
+    done?.addEventListener("click", close);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen()) close();
     });
   }
 
@@ -792,8 +885,10 @@ const previewColorTokens = [
 
   // ─── Boot ─────────────────────────────────────────────────────────────
   function boot(): void {
-    applyState(state);
+    // Overrides only: opening the editor must not change the active palette.
+    applyOverrides(state);
     syncUI();
+    observeShared();
     bindMode();
     bindGenerator();
     bindQuickSwatches();
@@ -842,18 +937,99 @@ const previewColorTokens = [
     flex-direction: column;
     gap: var(--space-md);
   }
+  /* At every width the capped sidebar scrolls (overflow: auto above); the
+     control cards keep their content height instead of being squashed. */
+  .editor-sidebar > * { flex-shrink: 0; }
+  /* Below 960px the sidebar is a bottom sheet capped at 55vh. It scrolls
+     internally, leaves the preview visible above it, and sits over the
+     Prism disc (z 200) but under the mobile nav (z 998). Closed, it is
+     visibility:hidden so its controls drop out of the tab order. */
   @media (max-width: 960px) {
     .editor-sidebar {
       position: fixed;
-      inset: 0 0 0 0;
-      top: 0;
-      max-height: 100vh;
-      border-radius: 0;
-      z-index: 50;
-      transform: translateY(-100%);
-      transition: transform var(--duration-base) ease;
+      inset: auto 0 0 0;
+      top: auto;
+      max-height: 55vh;
+      overscroll-behavior: contain;
+      padding-top: 0;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      border-bottom: none;
+      /* Opaque ground: the preview must not read through the controls. */
+      background: var(--bg-2);
+      backdrop-filter: blur(calc(var(--glass-blur) * 2)) saturate(var(--glass-saturate));
+      -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 2)) saturate(var(--glass-saturate));
+      box-shadow:
+        inset 0 2px 1px var(--highlight-top),
+        0 -8px 24px var(--shadow-side),
+        0 -24px 64px var(--shadow-side);
+      z-index: 210;
+      transform: translateY(100%);
+      visibility: hidden;
+      transition:
+        transform var(--duration-base) var(--easing-out),
+        visibility 0s linear var(--duration-base);
     }
-    .editor-sidebar--open { transform: translateY(0); }
+    /* The capped height must scroll, not squash the control cards. */
+    .editor-sidebar > * { flex-shrink: 0; }
+    /* Neomorphic is matte: no frosted blur on the sheet either. */
+    :global(:root[data-theme="neomorphic"]) .editor-sidebar {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .editor-sidebar--open {
+      transform: translateY(0);
+      visibility: visible;
+      transition:
+        transform var(--duration-base) var(--easing-out),
+        visibility 0s linear 0s;
+    }
+  }
+
+  /* At 768px and below the site's floating nav disc (MobileNav.astro:
+     64px square, fixed max(24px, safe-area) from the bottom and right,
+     z 1000) overlaps the sheet's bottom-right corner. The sheet stays
+     under the site nav; instead its bottom edge is a solid band in the
+     sheet's own ground, tall enough to clear the disc plus a small gap.
+     A border sits outside the scrollport, so no control can ever scroll
+     into the band under the disc. */
+  @media (max-width: 768px) {
+    .editor-sidebar {
+      border-bottom: calc(max(24px, env(safe-area-inset-bottom, 24px)) + 64px + var(--space-xs)) solid var(--bg-2);
+    }
+  }
+
+  /* Sheet bar: sticky header with the Done control, mobile only. */
+  .editor-sheet-bar { display: none; }
+  @media (max-width: 960px) {
+    .editor-sheet-bar {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-inline: calc(var(--space-md) * -1);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--bg-2);
+      border-bottom: 1px solid var(--glass-border);
+    }
+  }
+  .editor-sheet-title {
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: var(--tracking-wide);
+    color: var(--color-fg-primary);
+  }
+  .editor-sheet-bar :global(.editor-sheet-done) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .editor-sidebar,
+    .editor-sidebar--open { transition: none; }
   }
 
   .editor-mobile-toggle {
@@ -1044,6 +1220,7 @@ const previewColorTokens = [
   .segment--selected {
     background: var(--accent-royal);
     color: oklch(1 0 0 / 0.98);
+    text-shadow: var(--text-halo); /* D1: text on accent fill */
   }
   .segment:hover:not(.segment--selected) { background: var(--glass-bg); }
 
@@ -1053,6 +1230,7 @@ const previewColorTokens = [
     background: var(--accent-royal);
     border: 1px solid var(--glass-border-strong);
     color: oklch(1 0 0 / 0.98);
+    text-shadow: var(--text-halo); /* D1: text on accent fill */
     font-family: var(--font-ui);
     font-size: var(--text-sm);
     font-weight: 600;

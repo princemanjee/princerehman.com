@@ -132,7 +132,7 @@ const Tag = isLink ? "a" : "button";
     );
     border: 1px solid color-mix(in oklch, var(--accent-royal-bright) 55%, transparent);
     color: white;
-    text-shadow: 0 1px 2px oklch(0 0 0 / 0.40);
+    text-shadow: var(--text-halo); /* D1: text on accent fill */
     box-shadow:
       inset 0 2px 1px var(--highlight-top),
       inset 0 4px 6px var(--highlight-top-soft),
@@ -174,7 +174,7 @@ const Tag = isLink ? "a" : "button";
     );
     border: 1px solid color-mix(in oklch, var(--accent-emerald-bright) 55%, transparent);
     color: white;
-    text-shadow: 0 1px 2px oklch(0 0 0 / 0.50);
+    text-shadow: var(--text-halo); /* D1 */
     box-shadow:
       inset 0 2px 1px var(--highlight-top),
       inset 0 4px 6px var(--highlight-top-soft),
@@ -219,7 +219,7 @@ const Tag = isLink ? "a" : "button";
     );
     border: 1px solid color-mix(in oklch, var(--ozc-bright) 60%, transparent);
     color: white;
-    text-shadow: 0 1px 2px oklch(0 0 0 / 0.50);
+    text-shadow: var(--text-halo); /* D1 */
     box-shadow:
       inset 0 2px 1px var(--highlight-top),
       inset 0 4px 6px var(--highlight-top-soft),
