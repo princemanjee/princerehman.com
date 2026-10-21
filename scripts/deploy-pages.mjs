@@ -87,6 +87,8 @@ const remoteUrl = git(REPO_ROOT, "remote", "get-url", "origin");
 const work = mkdtempSync(path.join(os.tmpdir(), "princerehman-deploy-"));
 try {
   git(work, "init", "--quiet");
+  // Publish build output byte for byte; no CRLF conversion on Windows.
+  git(work, "config", "core.autocrlf", "false");
   git(work, "remote", "add", "origin", remoteUrl);
   const remoteHasBranch = git(work, "ls-remote", "--heads", "origin", BRANCH) !== "";
   if (remoteHasBranch) {
