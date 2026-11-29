@@ -1,9 +1,9 @@
 {
   "_snapshotMeta": {
     "source": "JobApplyFramework/Assets/resume.json",
-    "snapshotDate": "2026-08-08",
-    "sha256": "fe5512d7578f9a281ba01abbe185305ad9654aed1b0775de2b5f0ae702138d35",
-    "syncedAt": "2026-08-08T19:22:24.992Z"
+    "snapshotDate": "2026-11-29",
+    "sha256": "6179acf3ffc35bedf93b9bc7c9e05f77cb004d66b8ec333b94546187525f6c6d",
+    "syncedAt": "2026-11-29T03:09:52.483Z"
   },
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
@@ -13,7 +13,7 @@
     "email": "princemanjee@gmail.com",
     "phone": "312.296.9067 / 574.329.3218",
     "url": "https://cv.princerehman.com/",
-    "summary": "Digital transformation strategist with 30 years of experience guiding organizations through modernization, AI readiness, and practical technology adoption. Skilled at translating complex technical concepts into clear business value, aligning stakeholders, and improving workforce productivity through modern workplace solutions. Known for reducing transformation failure rates, improving collaboration, and helping SMB, mid-market, and mission-driven organizations adopt cloud, automation, and AI technologies in a sustainable, human-centered way.",
+    "summary": "Digital transformation strategist with 30 years of experience guiding organizations through modernization, AI readiness, and practical technology adoption. Skilled at translating complex technical concepts into clear business value, aligning stakeholders, and improving workforce productivity through modern workplace solutions. Known for reducing transformation failure rates, improving collaboration, and helping SMB, mid-market, and mission-driven organizations adopt cloud, automation, and AI technologies in a sustainable, human-centered way. Has led teams of up to 15 direct reports and supported user bases of up to 2,000 people.",
     "location": {
       "postalCode": "60605",
       "city": "Chicago",
@@ -38,6 +38,7 @@
       "name": "MMR - Modern Workplace Consultant",
       "company": "MMR - Modern Workplace Consultant",
       "position": "AI Adoption Program Lead (Software Engineering Transformation)",
+      "location": "Chicago, IL",
       "startDate": "2025-07",
       "endDate": "2026-01",
       "description": "Full-time, 6 months",
@@ -55,6 +56,7 @@
       "name": "Cognesense",
       "company": "Cognesense",
       "position": "Contract Cybersecurity Lead (Incident Response & Recovery)",
+      "location": "Cook County, IL",
       "startDate": "2025-10",
       "endDate": "2025-12",
       "description": "Contract, < 60 Days",
@@ -72,6 +74,7 @@
       "name": "DTIG",
       "company": "DTIG",
       "position": "UX Strategy & Digital Transformation Consultant",
+      "location": "Chicago, IL",
       "url": "https://www.linkedin.com/company/DTIG/",
       "startDate": "2021-05",
       "endDate": "2024-12",
@@ -90,6 +93,7 @@
       "name": "Tahoe Partners",
       "company": "Tahoe Partners",
       "position": "Information Technology Solutions Architect",
+      "location": "Chicago, IL",
       "url": "https://www.linkedin.com/company/tahoe-partners/",
       "startDate": "2019-05",
       "endDate": "2021-05",
@@ -108,6 +112,7 @@
       "name": "MICAH Legal Services Inc",
       "company": "MICAH Legal Services Inc",
       "position": "Digital Transformation Director",
+      "location": "Lexington, KY",
       "url": "https://www.linkedin.com/company/micah-legal-services-inc/",
       "startDate": "2020-05",
       "endDate": "",
@@ -125,24 +130,23 @@
       "name": "Groove Science Studios, Inc.",
       "company": "Groove Science Studios, Inc.",
       "position": "Member of the Board of Advisors",
-      "location": "Denver, Colorado",
+      "location": "Denver, CO",
       "url": "https://www.soundscapeuniverse.com/magic-mirror/",
       "startDate": "2014-06",
       "endDate": "",
-      "description": "Part-time",
-      "summary": "Advisor for Soundscape VR, supporting product development, partnerships, and strategic planning. Keywords: Product roadmaps, strategic planning, partnership development, hardware/software integration, VR development, business alignment, solution delivery",
+      "description": "Part-time, board advisory",
+      "summary": "Board advisory role for Soundscape VR, supporting strategy, partnerships, and planning at a governance level; no longer involved at a technical or operational level. Earlier involvement included product roadmaps and hardware/software alignment. Keywords: Board advisory, strategic planning, partnership development, product roadmaps, business alignment",
       "highlights": [
-        "Co-founded and served on the board",
+        "Co-founded the company and serve on the board of advisors, advising leadership on strategy, partnerships, and planning",
         "Developed partnership strategies with industry stakeholders",
-        "Owned product roadmaps and planning cycles",
-        "Aligned hardware and software initiatives with business goals",
-        "Supported solution delivery and best practices across teams"
+        "Previously owned product roadmaps and planning cycles and aligned hardware and software initiatives with business goals"
       ]
     },
     {
       "name": "Strive Consulting, LLC",
       "company": "Strive Consulting, LLC",
       "position": "Technology Solutions Architect",
+      "location": "Chicago, IL",
       "url": "https://www.linkedin.com/company/strive-consulting-llc/",
       "startDate": "2019-06",
       "endDate": "2020-01",
@@ -160,6 +164,7 @@
       "name": "Heitman",
       "company": "Heitman",
       "position": "Senior SharePoint Architect",
+      "location": "Chicago, IL",
       "url": "https://www.linkedin.com/company/heitman/",
       "startDate": "2019-07",
       "endDate": "2019-12",
@@ -177,12 +182,14 @@
       "name": "Kaufman Hall",
       "company": "Kaufman Hall",
       "position": "Senior SharePoint Architect / Office365 Administrator",
+      "location": "Chicago, IL",
       "url": "https://www.linkedin.com/company/kaufman-hall/",
       "startDate": "2015-06",
       "endDate": "2019-08",
       "description": "4 years 2 months",
-      "summary": "Supported enterprise collaboration platforms, modernized SharePoint environments, and improved digital workplace capabilities. Keywords: SharePoint development, Microsoft 365 training, platform upgrades, automation workflows, information architecture, governance, cost optimization, enterprise collaboration",
+      "summary": "Supported enterprise collaboration platforms for 2,000+ users across offices in Chicago, Skokie, Fort Collins, Portland, and Los Angeles, modernized SharePoint environments, and improved digital workplace capabilities. Keywords: Multi-office support, 2,000+ users, SharePoint development, Microsoft 365 training, platform upgrades, automation workflows, information architecture, governance, cost optimization, enterprise collaboration",
       "highlights": [
+        "Supported 2,000+ users across offices in Chicago, Skokie, Fort Collins, Portland, and Los Angeles",
         "Developed custom SharePoint solutions and integrated business applications",
         "Led training and adoption programs for Microsoft 365",
         "Managed upgrades and migrations across SharePoint environments",
@@ -196,24 +203,31 @@
       "name": "Rockit Ranch Productions",
       "company": "Rockit Ranch Productions",
       "position": "Director of Technology and Digital Strategy",
+      "location": "Chicago, IL",
       "url": "https://www.linkedin.com/company/rockit-ranch-productions/",
       "startDate": "2013-09",
       "endDate": "2015-07",
       "description": "1 year 10 months",
-      "summary": "Led modernization of business systems to support expansion from regional to national operations. Keywords: Identity management, LAMP stack, cloud migration, Microsoft 365 deployment, analytics dashboards, knowledgebase development, enterprise systems",
+      "summary": "Led modernization of business systems to support expansion from regional to national operations for a multi-unit, high-ticket, high-volume restaurant and hospitality group operating 15+ venues nationally, including Sunda Hospitality Group, and generating approximately $300M in annual sales, the substantial majority processed by credit card. Keywords: Mac and PC environments, macOS support, Adobe Creative Suite, Multi-site operations, distributed venue technology, identity management, PCI DSS compliance, payment systems, point of sale, cardholder data environment, network segmentation, LAMP stack, cloud migration, Microsoft 365 deployment, analytics dashboards, knowledgebase development, enterprise systems",
       "highlights": [
+        "Owned technology across 15+ high-volume venues nationally, including Sunda Hospitality Group, for a group generating approximately $300M in annual sales, the substantial majority processed by credit card",
+        "Maintained PCI DSS compliance across the point-of-sale, payment, and network systems at every venue, including cardholder data environment segmentation and access control at each site",
+        "Standardized and supported distributed site technology across 15+ locations, including networking, point of sale, and endpoint estate",
+        "Built and supported the AV and DMX512 lighting control installations in the group's event spaces, which hosted private and corporate functions alongside regular venue operations",
         "Implemented identity and access solutions for unified authentication",
         "Designed and deployed LAMP-based web applications",
         "Migrated on-premise systems to cloud platforms",
         "Completed enterprise Microsoft 365 deployment",
         "Developed dashboards and analytics tools",
-        "Authored over 200 knowledgebase articles for IT operations"
+        "Authored over 200 knowledgebase articles for IT operations",
+        "Supported a mixed Mac and PC environment across the group, with Macs and the Adobe suite deployed in the creative departments"
       ]
     },
     {
       "name": "4Medapproved",
       "company": "4Medapproved",
       "position": "Software Engineer and Healthcare IT Consultant",
+      "location": "Rosemont, IL",
       "url": "https://www.linkedin.com/company/emrapproved/",
       "startDate": "2013-01",
       "endDate": "2013-08",
@@ -231,6 +245,7 @@
       "name": "TheSiteKings.com",
       "company": "TheSiteKings.com",
       "position": "Web Technologies Developer/Designer",
+      "location": "Chicago, IL",
       "startDate": "2010-01",
       "endDate": "2013-07",
       "description": "3 years 6 months",
@@ -247,18 +262,22 @@
       "name": "Kehoe Designs & Floral Exhibits",
       "company": "Kehoe Designs & Floral Exhibits",
       "position": "IT Services Manager and Lead Web Developer",
+      "location": "Chicago, IL",
       "url": "https://www.linkedin.com/company/kehoe-designs/",
       "startDate": "2011-08",
       "endDate": "2012-12",
       "description": "1 year 4 months",
-      "summary": "Managed IT services, digital systems, and web development for a large creative production environment. Keywords: CMS development, server infrastructure, helpdesk management, intranet systems, disaster recovery, mixed OS environments, custom software",
+      "summary": "Managed IT services, digital systems, and event production technology for a large corporate events production company serving Fortune 500 clients, political principals, and high-profile VIPs. Keywords: Event production technology, AV production, audiovisual design, DMX512 lighting control, show-critical production support, VIP and executive events, corporate galas, CMS development, server infrastructure, helpdesk management, MobileIron, mobile device management, MDM, device enrollment, remote wipe, intranet systems, disaster recovery, mixed Mac and PC environments, macOS support, Adobe Creative Suite, custom software",
       "highlights": [
+        "Delivered AV and production technology for high-profile corporate and VIP events, including Oprah Winfrey's retirement celebration, a presidential inaugural party, a cabinet-secretary-level fundraiser at a major Chicago museum, and the Groupon corporate holiday event",
+        "Designed and deployed event AV and DMX512 lighting control installations under live, single-take conditions where there is no second attempt and the client is in the room",
         "Developed custom CMS frameworks",
         "Upgraded server infrastructure",
+        "Stood up and operated MobileIron Core on-premise as a production service, owning the appliance, upgrades, certificates, and connector, including device enrollment, policy enforcement, and remote wipe across the mobile fleet",
         "Managed helpdesk and IT operations for 500+ users",
         "Designed websites and intranet systems",
         "Implemented disaster recovery solutions",
-        "Supported mixed OS environments",
+        "Supported a mixed Mac and PC environment, with Macs and the Adobe suite deployed in the creative departments",
         "Developed custom software to meet business needs"
       ]
     },
@@ -266,6 +285,7 @@
       "name": "WiredTree",
       "company": "WiredTree",
       "position": "Data Center Engineer & Infrastructure Architect",
+      "location": "Chicago, IL",
       "url": "https://www.linkedin.com/company/wiredtree/",
       "startDate": "2009-01",
       "endDate": "2010-01",
@@ -283,21 +303,24 @@
       "name": "PriceHonest LLC",
       "company": "PriceHonest LLC",
       "position": "Lead Software Engineer and Database Administrator",
+      "location": "Henderson, NV",
       "startDate": "2007-01",
       "endDate": "2010-01",
       "description": "3 years",
-      "summary": "Developed ERP systems and web applications in partnership with academic and international stakeholders. Keywords: LAMP ERP systems, MySQL administration, ETL engineering, hybrid environments, software engineering, academic partnerships, international stakeholders",
+      "summary": "Developed ERP systems and web applications in partnership with academic and international stakeholders. Keywords: Google Workspace administration, Google Apps, LAMP ERP systems, MySQL administration, ETL engineering, hybrid environments, software engineering, academic partnerships, international stakeholders",
       "highlights": [
         "Developed LAMP-based ERP systems",
         "Administered MySQL databases",
         "Engineered ETL tools",
-        "Managed hybrid Windows/Linux environments"
+        "Managed hybrid Windows/Linux environments",
+        "Administered Google Workspace (formerly Google Apps) as the organization's productivity platform"
       ]
     },
     {
       "name": "ARM-S Electric, Inc.",
       "company": "ARM-S Electric, Inc.",
       "position": "Sales and Field Engineer",
+      "location": "Elkhart, IN",
       "startDate": "1998-06",
       "endDate": "2004-08",
       "description": "6 years 2 months",
@@ -422,9 +445,33 @@
     {
       "name": "Microsoft Certified Systems Engineer",
       "issuer": "Productivity Point"
+    },
+    {
+      "name": "IEEE - Member since 1998",
+      "issuer": "IEEE"
     }
   ],
   "skills": [
+    {
+      "name": "Audiovisual & Event Production Technology",
+      "keywords": [
+        "AV Design and Deployment",
+        "Event Production Technology",
+        "Executive and Board Room AV",
+        "DMX512 Lighting Control",
+        "Stage and Show Lighting",
+        "Live Event Production Support",
+        "Show-Critical Pre-Flight and Rehearsal",
+        "Presentation Systems",
+        "Microsoft Teams Rooms",
+        "Zoom Rooms",
+        "Interactive Smart Boards",
+        "Conference Room AV",
+        "Video Conferencing",
+        "Multi-Venue AV Standardization",
+        "VIP and Corporate Event Support"
+      ]
+    },
     {
       "name": "Modern Workplace & Technology Enablement",
       "keywords": [
@@ -436,7 +483,22 @@
         "Microsoft Copilot",
         "Viva Suite",
         "Power Platform",
+        "Power Apps",
+        "PowerApps",
         "Microsoft Intune",
+        "MobileIron",
+        "MobileIron Core (on-premise)",
+        "Ivanti Neurons for MDM",
+        "Mobile Device Management (MDM)",
+        "Unified Endpoint Management (UEM)",
+        "Exchange ActiveSync",
+        "Exchange ActiveSync Mailbox Policies",
+        "Basic Mobility and Security for Microsoft 365",
+        "Exchange Server",
+        "Device Enrollment",
+        "Remote Wipe",
+        "Conditional Access",
+        "Endpoint Compliance Policy",
         "Entra ID",
         "Azure Active Directory",
         "Hybrid Work Solutions",
@@ -444,7 +506,27 @@
         "Digital Asset Management",
         "Unified Communications",
         "Collaboration Tools",
-        "Productivity Tools"
+        "Productivity Tools",
+        "Google Workspace",
+        "Google Apps",
+        "macOS",
+        "Mac and PC Environments",
+        "Adobe Creative Cloud",
+        "Adobe Creative Suite",
+        "Viva Engage (Yammer)",
+        "Yammer",
+        "Microsoft Purview",
+        "Microsoft Defender",
+        "Microsoft Graph API",
+        "Endpoint Management",
+        "Hybrid Work",
+        "Digital Employee Experience",
+        "Digital Workplace Leadership",
+        "Microsoft Visio",
+        "Office 365 Administration",
+        "Microsoft Power Apps",
+        "Microsoft Power Automate",
+        "Windows"
       ]
     },
     {
@@ -469,7 +551,12 @@
         "CloudEndure",
         "Metalogix",
         "SPMT",
-        "Sharegate"
+        "Sharegate",
+        "Hybrid Cloud",
+        "Cloud Security",
+        "Cloud Strategy",
+        "Azure Automation",
+        "Cloud Computing"
       ]
     },
     {
@@ -503,7 +590,17 @@
         "Apache",
         "NGINX",
         "Tomcat",
-        "Websphere"
+        "Websphere",
+        "jQuery",
+        "jQuery UI",
+        "jQuery Mobile",
+        "cPanel",
+        "phpMyAdmin",
+        "Android Development",
+        "C#",
+        "GitHub",
+        "Application Development",
+        "Software Development"
       ]
     },
     {
@@ -525,7 +622,9 @@
         "T-SQL",
         "Stored Procedures",
         "Database Optimization",
-        "Data Warehousing"
+        "Data Warehousing",
+        "ETL Development",
+        "ERP Development"
       ]
     },
     {
@@ -555,7 +654,12 @@
         "Bicep",
         "CloudFormation",
         "VMware vSphere",
-        "ESXi"
+        "ESXi",
+        "VDI",
+        "KASM Desktop",
+        "Balena Cloud",
+        "IoT Management",
+        "Virtualization"
       ]
     },
     {
@@ -579,7 +683,10 @@
         "Business Process Reengineering",
         "Digital Process Automation",
         "Intelligent Automation",
-        "Hyperautomation"
+        "Hyperautomation",
+        "Root Cause Analysis",
+        "Change Management",
+        "Change Enablement"
       ]
     },
     {
@@ -607,7 +714,8 @@
         "Knowledge Management",
         "Information Governance",
         "Taxonomy Design",
-        "Metadata Management"
+        "Metadata Management",
+        "SharePoint Administration"
       ]
     },
     {
@@ -617,7 +725,9 @@
         "Scrum",
         "Waterfall",
         "CI/CD",
-        "Pipelines"
+        "Pipelines",
+        "Software Development Life Cycle (SDLC)",
+        "System Development"
       ]
     },
     {
@@ -645,13 +755,27 @@
         "Mint",
         "Red Hat / RHEL",
         "CentOS",
-        "Raspbian"
+        "Raspbian",
+        "Linux System Administration",
+        "Server Administration",
+        "Windows Server",
+        "Data Center Operations",
+        "Bare Metal Server Deployment",
+        "DNS Administration",
+        "Mail Server Administration",
+        "Linux"
       ]
     },
     {
       "name": "Regulatory & Compliance",
       "keywords": [
         "Certified HIPAA Security Professional",
+        "PCI DSS",
+        "PCI DSS Compliance",
+        "Cardholder Data Environment (CDE)",
+        "Payment Systems Security",
+        "Point of Sale (POS) Security",
+        "Network Segmentation",
         "Policy Governance",
         "Compliance",
         "Enforcement",
@@ -666,7 +790,11 @@
         "IT Governance",
         "Risk Assessment",
         "Audit Management",
-        "Regulatory Compliance"
+        "Regulatory Compliance",
+        "Team Leadership (up to 15 direct reports)",
+        "User Support at Scale (up to 2,000 users)",
+        "Disaster Recovery",
+        "HIPAA"
       ]
     },
     {
@@ -697,7 +825,16 @@
         "Anthropic",
         "Google AI",
         "Grok",
-        "Huggingface"
+        "Huggingface",
+        "Large Language Model Operations (LLMOps)",
+        "LLMOps",
+        "CrewAI",
+        "LangChain",
+        "AI Orchestration",
+        "AI Enablement Training",
+        "Developer Training",
+        "Artificial Intelligence (AI)",
+        "Agentic AI Development"
       ]
     },
     {
@@ -757,7 +894,75 @@
         "Security Compliance",
         "Risk Management",
         "Penetration Testing",
-        "Vulnerability Assessment"
+        "Vulnerability Assessment",
+        "Incident Response",
+        "Ransomware Recovery",
+        "Digital Forensics",
+        "Forensic Analysis",
+        "Network Security",
+        "SonicWall",
+        "Firewall Management",
+        "Threat Containment",
+        "Post-Incident Analysis",
+        "Incident Response Playbooks",
+        "Security Standards"
+      ]
+    },
+    {
+      "name": "Leadership, Strategy & Program Management",
+      "keywords": [
+        "Digital Transformation",
+        "IT Strategy",
+        "Enterprise IT Strategy",
+        "Strategic Planning",
+        "Technology Roadmapping",
+        "Digital Transformation Assessments",
+        "Program Management",
+        "Project & Portfolio Management",
+        "Portfolio Management Office (PMO)",
+        "Project Life Cycle",
+        "Project Milestones",
+        "Business Analysis",
+        "Requirements Translation",
+        "Stakeholder Management",
+        "Stakeholder Communication",
+        "C-Suite Communication",
+        "Cross-functional Leadership",
+        "Team Development",
+        "Team Mentorship",
+        "Vendor Governance",
+        "Conceptual Engineering",
+        "Technology Enabled Business Transformation",
+        "Strategic Leadership",
+        "Problem Solving",
+        "Solution Architecture",
+        "Management",
+        "Team Leadership",
+        "Budgets",
+        "Information Technology"
+      ]
+    },
+    {
+      "name": "IT Service & Support Operations",
+      "keywords": [
+        "Help Desk Implementation",
+        "IT Service Management (ITSM)",
+        "Technical Support",
+        "Technical Support Delivery and Management",
+        "IT Operations Management",
+        "Customer Satisfaction",
+        "IT Service Management"
+      ]
+    },
+    {
+      "name": "Electrical Engineering & Industrial Automation",
+      "keywords": [
+        "PLC Programming",
+        "Logic Controller Software",
+        "Industrial Automation",
+        "Electrical Diagnostics",
+        "High-Voltage Diagnostics",
+        "Microelectronics"
       ]
     }
   ],
@@ -834,12 +1039,21 @@
         "Performed full-system restoration and architected a hardened infrastructure to prevent recurrence.",
         "Delivered team training on incident response methodology, threat mitigation, and resilience planning."
       ],
-      "keywords": [],
+      "keywords": [
+        "Incident Response Playbooks",
+        "Disaster Recovery",
+        "Incident Response",
+        "SonicWall"
+      ],
       "startDate": "2025-10",
       "endDate": "2025-12",
-      "roles": [],
+      "roles": [
+        "Lead",
+        "Architect",
+        "Developer"
+      ],
       "entity": "FVK Solutions",
-      "type": ""
+      "type": "security"
     },
     {
       "name": "MMR AI Adoption Program Lead (Software Engineering Transformation)",
@@ -851,12 +1065,21 @@
         "Defined key performance indicators (KPIs) linking AI integration to productivity and code quality.",
         "Advised leadership on ethical AI deployment, change management, and long-term strategic adoption."
       ],
-      "keywords": [],
+      "keywords": [
+        "Prompt Engineering",
+        "Change Management",
+        "AI Adoption",
+        "Management"
+      ],
       "startDate": "2025-07",
       "endDate": "2026-01",
-      "roles": [],
+      "roles": [
+        "Lead",
+        "Developer",
+        "Builder"
+      ],
       "entity": "",
-      "type": ""
+      "type": "application"
     },
     {
       "name": "Co-Authored DTIG Automated SharePoint Migration Tool Set",
@@ -865,13 +1088,26 @@
         "Helped build a library of orchestration and automation tools using Portainer, Terraform, Balena, Ansible, Chef, Docker, and Kubernetes",
         "Drafted playbooks to facilitate cloud migrations for enterprise support systems."
       ],
-      "keywords": [],
+      "keywords": [
+        "Kubernetes",
+        "SharePoint",
+        "Terraform",
+        "Portainer",
+        "Ansible",
+        "Docker",
+        "Balena",
+        "Chef"
+      ],
       "startDate": "2021-03",
       "endDate": "2021-06",
       "url": "https://www.linkedin.com/in/princemanjee/",
-      "roles": [],
+      "roles": [
+        "Builder",
+        "Migration Engineer",
+        "Deployment Engineer"
+      ],
       "entity": "DTIG",
-      "type": ""
+      "type": "migration"
     },
     {
       "name": "Plan and Deploy New Information Architecture for HIMSS",
@@ -881,13 +1117,22 @@
         "Engineered and deployed information systems to provide a logical single source of truth using SharePoint and Dataverse.",
         "Measured and reported efficiency gains, demonstrating a 28% improvement in knowledge worker capacity."
       ],
-      "keywords": [],
+      "keywords": [
+        "Information Architecture",
+        "SharePoint",
+        "Management",
+        "Dataverse"
+      ],
       "startDate": "2020-12",
       "endDate": "",
       "url": "https://www.linkedin.com/in/princemanjee/",
-      "roles": [],
+      "roles": [
+        "Lead",
+        "Architect",
+        "Deployment Engineer"
+      ],
       "entity": "HIMSS",
-      "type": ""
+      "type": "information-architecture"
     },
     {
       "name": "Assist and Advise on SharePoint Migration for Reyes Holdings",
@@ -896,13 +1141,21 @@
         "Defined requirements for migration automation workflows.",
         "Identified KPIs for the migration PMO and designed Power BI reports for real-time decision making and stakeholder communication."
       ],
-      "keywords": [],
+      "keywords": [
+        "Stakeholder Communication",
+        "SharePoint",
+        "Power BI"
+      ],
       "startDate": "2020-04",
       "endDate": "2021-02",
       "url": "https://www.linkedin.com/in/princemanjee/",
-      "roles": [],
+      "roles": [
+        "Designer",
+        "Advisor",
+        "Migration Engineer"
+      ],
       "entity": "Reyes Holdings",
-      "type": ""
+      "type": "migration"
     },
     {
       "name": "HIMSS UX Transformation",
@@ -913,13 +1166,20 @@
         "Improved performance using CDNs and code optimization.",
         "Aligned design elements with updated branding requirements."
       ],
-      "keywords": [],
+      "keywords": [
+        "SharePoint 2016",
+        "SharePoint",
+        "JavaScript",
+        "CSS"
+      ],
       "startDate": "2020-10",
       "endDate": "2021-02",
       "url": "https://www.linkedin.com/in/princemanjee/",
-      "roles": [],
+      "roles": [
+        "Designer"
+      ],
       "entity": "HIMSS",
-      "type": ""
+      "type": "ux"
     },
     {
       "name": "Information Architecture Redesign and SharePoint Server Farm Migration for University of Chicago Medicine",
@@ -928,13 +1188,21 @@
         "Redesigned information architecture for multiple SharePoint farms.",
         "Performed a seamless, no-downtime migration of 5 server farms with zero interruption to emergency care operations."
       ],
-      "keywords": [],
+      "keywords": [
+        "Information Architecture",
+        "SharePoint Server",
+        "SharePoint"
+      ],
       "startDate": "2020-04",
       "endDate": "2021-02",
       "url": "https://www.linkedin.com/in/princemanjee/",
-      "roles": [],
+      "roles": [
+        "Architect",
+        "Designer",
+        "Migration Engineer"
+      ],
       "entity": "University of Chicago Medicine",
-      "type": ""
+      "type": "information-architecture"
     },
     {
       "name": "HEITMAN Financial SharePoint Upgrade, Migration and Deployment",
@@ -944,13 +1212,25 @@
         "Installed, designed, and deployed LiveTiles skin for the SharePoint intranet site.",
         "Created standard and executive dashboards backed by Power BI using data from Salesforce.com."
       ],
-      "keywords": [],
+      "keywords": [
+        "SharePoint Online",
+        "SharePoint 2016",
+        "SharePoint 2013",
+        "SharePoint",
+        "Salesforce",
+        "LiveTiles",
+        "Power BI"
+      ],
       "startDate": "2019-07",
       "endDate": "2019-12",
       "url": "https://www.linkedin.com/in/princemanjee/",
-      "roles": [],
+      "roles": [
+        "Lead",
+        "Designer",
+        "Migration Engineer"
+      ],
       "entity": "Heitman",
-      "type": ""
+      "type": "migration"
     },
     {
       "name": "SharePoint Migration 2013 to 2016",
@@ -960,25 +1240,43 @@
         "Installed, designed, and deployed LiveTiles skin for the SharePoint intranet site.",
         "Created standard and executive dashboards backed by Power BI using data from AXIOM ERP and other LOB tools."
       ],
-      "keywords": [],
+      "keywords": [
+        "SharePoint Online",
+        "SharePoint 2016",
+        "SharePoint 2013",
+        "SharePoint",
+        "LiveTiles",
+        "Power BI",
+        "AXIOM"
+      ],
       "startDate": "2017-08",
       "endDate": "2017-10",
       "url": "https://www.linkedin.com/in/princemanjee/",
-      "roles": [],
+      "roles": [
+        "Lead",
+        "Architect",
+        "Designer"
+      ],
       "entity": "Kaufman Hall",
-      "type": ""
+      "type": "migration"
     },
     {
       "name": "SharePoint 2010 to SharePoint 2016 Migration",
       "description": "Used a multistage migration path to consolidate SharePoint data from M&A activities.",
       "highlights": [],
-      "keywords": [],
+      "keywords": [
+        "SharePoint 2016",
+        "SharePoint 2010",
+        "SharePoint"
+      ],
       "startDate": "2017-02",
       "endDate": "2017-04",
       "url": "https://www.linkedin.com/in/princemanjee/",
-      "roles": [],
+      "roles": [
+        "Migration Engineer"
+      ],
       "entity": "Kaufman Hall",
-      "type": ""
+      "type": "migration"
     },
     {
       "name": "Kaufman Hall - SharePoint 2013 to SharePoint 2016 Migration",
@@ -986,25 +1284,40 @@
       "highlights": [
         "Planned and migrated all site collections from SharePoint 2013 farm to SharePoint 2016 farm."
       ],
-      "keywords": [],
+      "keywords": [
+        "SharePoint 2016",
+        "SharePoint 2013",
+        "SharePoint"
+      ],
       "startDate": "2016-08",
       "endDate": "2016-10",
       "url": "https://www.linkedin.com/in/princemanjee/",
-      "roles": [],
+      "roles": [
+        "Architect",
+        "Migration Engineer"
+      ],
       "entity": "Kaufman Hall",
-      "type": ""
+      "type": "migration"
     },
     {
       "name": "AD and File Server Migration - Rockit Bar & Grill and Rockit Burger Bar",
       "description": "Migrated on-premise file and Windows Active Directory servers to SharePoint and Azure AD.",
       "highlights": [],
-      "keywords": [],
+      "keywords": [
+        "Active Directory",
+        "SharePoint",
+        "Azure AD",
+        "Windows",
+        "Azure"
+      ],
       "startDate": "2014-11",
       "endDate": "2014-11",
       "url": "https://www.linkedin.com/in/princemanjee/",
-      "roles": [],
+      "roles": [
+        "Migration Engineer"
+      ],
       "entity": "Rockit Ranch Productions",
-      "type": ""
+      "type": "migration"
     },
     {
       "name": "SharePoint Deployment - RRP - Corporate",
@@ -1012,13 +1325,22 @@
       "highlights": [
         "Engineered data structures and workflows to automate business process management (BPM)."
       ],
-      "keywords": [],
+      "keywords": [
+        "Business Process Management (BPM)",
+        "SharePoint Online",
+        "SharePoint",
+        "Management"
+      ],
       "startDate": "2014-07",
       "endDate": "2014-07",
       "url": "https://www.linkedin.com/in/princemanjee/",
-      "roles": [],
+      "roles": [
+        "Designer",
+        "Deployment Engineer",
+        "Engineer"
+      ],
       "entity": "Rockit Ranch Productions",
-      "type": ""
+      "type": "application"
     }
   ],
   "languages": [
