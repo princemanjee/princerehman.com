@@ -44,6 +44,7 @@
 import BrandMark from "./BrandMark.astro";
 import BrandName from "./BrandName.astro";
 import { caseStudiesByOrder } from "../data/caseStudies";
+import { workMenuGroups } from "../data/workMenu";
 
 const currentPath = Astro.url.pathname;
 
@@ -151,15 +152,37 @@ const styleguideChildren = [
               data-mobile-nav-link>
               All Work
             </a>
-            <a
-              href="/work#projects"
-              class:list={[
-                "mobile-nav-sub-item",
-                isActiveSection("/work/projects") && "mobile-nav-sub-item--active",
-              ]}
-              data-mobile-nav-link>
-              Recent Projects
-            </a>
+            {workMenuGroups.map((g) => (
+              <>
+                {g.headingHref ? (
+                  <a
+                    href={g.headingHref}
+                    class="mobile-nav-sub-heading mobile-nav-sub-heading--link"
+                    data-mobile-nav-link>
+                    {g.heading}
+                  </a>
+                ) : (
+                  <span class="mobile-nav-sub-heading">{g.heading}</span>
+                )}
+                {g.links.map((link) => {
+                  const active = !link.external && isActive(link.href);
+                  return (
+                    <a
+                      href={link.href}
+                      class:list={[
+                        "mobile-nav-sub-item",
+                        active && "mobile-nav-sub-item--active",
+                      ]}
+                      rel={link.external ? "noopener" : undefined}
+                      aria-current={active ? "page" : undefined}
+                      data-mobile-nav-link>
+                      {link.label}
+                    </a>
+                  );
+                })}
+              </>
+            ))}
+            <span class="mobile-nav-sub-heading">Case studies</span>
             {caseStudiesByOrder.map((cs) => {
               const path = `/work/${cs.slug}`;
               const active = isActive(path);
@@ -642,6 +665,18 @@ const styleguideChildren = [
     display: flex;
     flex-direction: column;
     gap: 2px;
+  }
+
+  .mobile-nav-sub-heading {
+    display: block;
+    padding: 12px 16px 4px;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-widest);
+    color: var(--color-fg-muted);
+    text-decoration: none;
   }
 
   .mobile-nav-sub-item {

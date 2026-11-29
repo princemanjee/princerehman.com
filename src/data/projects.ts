@@ -184,6 +184,16 @@ The hard part is choosing selectors that still match on the next visit. Numbered
     },
     order: 4,
   },
+  {
+    slug: "takedown",
+    name: "TakeDown",
+    kind: "Content protection tool",
+    description:
+      "A free, private kit for getting leaked, stolen or non-consensual content taken down. Pick what happened, answer a few questions, and it writes the exact notice to send, as a PDF or as text: DMCA notices to the site and its host, TAKE IT DOWN Act removal requests with their 48-hour clock, Google Search removal text, consent withdrawal, impersonation and account deletion requests. It then lists where to send each one, in order. Everything runs in the browser, so nothing typed into it is sent anywhere.",
+    repoUrl: "https://github.com/princemanjee/TakeDown",
+    homepageUrl: "https://cv.princerehman.com/TakeDown/",
+    order: 5,
+  },
 ];
 
 export const projectsByOrder = [...projects].sort((a, b) => a.order - b.order);
