@@ -151,6 +151,15 @@ const styleguideChildren = [
               data-mobile-nav-link>
               All Work
             </a>
+            <a
+              href="/work#projects"
+              class:list={[
+                "mobile-nav-sub-item",
+                isActiveSection("/work/projects") && "mobile-nav-sub-item--active",
+              ]}
+              data-mobile-nav-link>
+              Recent Projects
+            </a>
             {caseStudiesByOrder.map((cs) => {
               const path = `/work/${cs.slug}`;
               const active = isActive(path);

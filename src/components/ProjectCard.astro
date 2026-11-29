@@ -1,0 +1,194 @@
+---
+/**
+ * ProjectCard: one card in the "Recent projects" section of /work.
+ *
+ * Shows the project's kind, name and one-paragraph description, then a
+ * row of links: the project's own homepage when it has one, its page on
+ * this site when it has one, and its GitHub repository only when the
+ * repository is public (projects.ts omits repoUrl for private repos).
+ *
+ * The card holds several destinations, so it is a plain container with
+ * explicit links rather than one card-wide anchor (nested anchors are
+ * invalid HTML). The title links to the primary destination: the page on
+ * this site if there is one, otherwise the homepage.
+ */
+
+import type { Project } from "../data/projects";
+import { projectPagePath } from "../data/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const pagePath = projectPagePath(project);
+const primary = pagePath ?? project.homepageUrl;
+const primaryIsExternal = !pagePath;
+---
+
+<article class="project-card">
+  <span class="project-card-kind">{project.kind}</span>
+  <h3 class="project-card-title">
+    {primary ? (
+      <a
+        href={primary}
+        class="project-card-title-link"
+        rel={primaryIsExternal ? "noopener" : undefined}>
+        {project.name}
+      </a>
+    ) : (
+      project.name
+    )}
+  </h3>
+  <p class="project-card-body">{project.description}</p>
+
+  <ul class="project-card-links" aria-label={`${project.name} links`}>
+    {pagePath && (
+      <li>
+        <a href={pagePath} class="project-card-link project-card-link--primary">
+          Project page
+        </a>
+      </li>
+    )}
+    {project.homepageUrl && (
+      <li>
+        <a
+          href={project.homepageUrl}
+          class:list={["project-card-link", !pagePath && "project-card-link--primary"]}
+          rel="noopener">
+          Homepage
+        </a>
+      </li>
+    )}
+    {project.repoUrl && (
+      <li>
+        <a href={project.repoUrl} class="project-card-link" rel="noopener">
+          GitHub
+        </a>
+      </li>
+    )}
+    {!project.repoUrl && (
+      <li class="project-card-private">Private repository</li>
+    )}
+  </ul>
+</article>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: var(--space-xl);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 -2px 1px var(--highlight-bottom),
+      0 4px 12px oklch(0 0 0 / 0.25),
+      0 12px 32px oklch(0 0 0 / 0.30);
+    transition:
+      background var(--duration-slow) var(--easing-out),
+      box-shadow var(--duration-slow) var(--easing-out);
+  }
+
+  .project-card:hover,
+  .project-card:focus-within {
+    background: var(--glass-bg-hover);
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 -2px 1px var(--highlight-bottom),
+      0 8px 20px oklch(0 0 0 / 0.35),
+      0 20px 48px oklch(0 0 0 / 0.40),
+      0 0 80px var(--brand-glow);
+  }
+
+  .project-card-kind {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--color-fg-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-widest);
+    margin-bottom: var(--space-xs);
+  }
+
+  .project-card-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-xl);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-fg-primary);
+    margin: 0 0 var(--space-sm) 0;
+  }
+
+  .project-card-title-link {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--duration-base) var(--easing-out);
+  }
+
+  .project-card-title-link:hover {
+    border-bottom-color: currentColor;
+  }
+
+  .project-card-body {
+    flex: 1 1 auto;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--leading-snug);
+    color: var(--color-fg-tertiary);
+    margin: 0 0 var(--space-lg) 0;
+  }
+
+  .project-card-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm) var(--space-lg);
+    list-style: none;
+    margin: 0;
+    padding: var(--space-md) 0 0 0;
+    border-top: 1px solid var(--glass-border);
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .project-card-link {
+    display: inline-block;
+    padding: 4px 0;
+    color: var(--color-fg-secondary);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition:
+      color var(--duration-base) var(--easing-out),
+      border-color var(--duration-base) var(--easing-out);
+  }
+
+  .project-card-link--primary {
+    color: var(--accent-royal-bright);
+  }
+
+  .project-card-link:hover {
+    color: var(--color-fg-primary);
+    border-bottom-color: currentColor;
+  }
+
+  .project-card-link--primary:hover {
+    color: var(--accent-royal-bright);
+  }
+
+  .project-card-private {
+    color: var(--color-fg-muted);
+    font-weight: 400;
+  }
+
+  @media (max-width: 768px) {
+    .project-card {
+      padding: var(--space-lg);
+    }
+  }
+</style>
