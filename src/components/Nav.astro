@@ -94,6 +94,14 @@ const styleguideChildren = [
           <span class="nav-sub-item-meta">Overview of selected case studies</span>
         </a>
 
+        <a
+          href="/work#projects"
+          class:list={["nav-sub-item", isActiveSection("/work/projects") && "nav-sub-item--active"]}
+          role="menuitem">
+          <span class="nav-sub-item-label">Recent Projects</span>
+          <span class="nav-sub-item-meta">ApexNull Racing, FleetCommand, Design Systems and more</span>
+        </a>
+
         {caseStudiesByOrder.map((cs) => {
           const path = `/work/${cs.slug}`;
           const active = isActive(path);

@@ -1,0 +1,394 @@
+---
+/**
+ * Project page: /work/projects/<slug>, one per project in
+ * src/data/projects.ts that carries a `page` block (projects with no
+ * homepage of their own). Lives under /work so the Work nav item stays
+ * lit on these pages.
+ */
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PageHeader from "../../../components/PageHeader.astro";
+import GlassPanel from "../../../components/GlassPanel.astro";
+import GlassButton from "../../../components/GlassButton.astro";
+import {
+  projectsWithPages,
+  projectsByOrder,
+  projectPagePath,
+  type Project,
+} from "../../../data/projects";
+
+export function getStaticPaths() {
+  return projectsWithPages.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const page = project.page!;
+const paragraphs = (body: string) =>
+  body
+    .split(/\r?\n\s*\r?\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+const others = projectsByOrder.filter((p) => p.slug !== project.slug);
+---
+
+<BaseLayout
+  title={`${project.name} — Projects — P. R. Manjee`}
+  description={`${project.name}: ${page.tagline}`}>
+  <article class="project-page">
+    <PageHeader pageTitle={project.name} meta={`Project · ${project.kind}`} />
+
+    <p class="project-page-lede">{page.tagline}</p>
+
+    <div class="project-page-actions">
+      {project.homepageUrl && (
+        <GlassButton href={project.homepageUrl} variant="primary" size="md">
+          Visit homepage
+        </GlassButton>
+      )}
+      {project.repoUrl ? (
+        <GlassButton
+          href={project.repoUrl}
+          variant={project.homepageUrl ? "secondary" : "primary"}
+          size="md">
+          View on GitHub
+        </GlassButton>
+      ) : (
+        <span class="project-page-private">
+          The source repository is private.
+        </span>
+      )}
+    </div>
+
+    {page.screenshots && page.screenshots.length > 0 && (
+      <section class="project-page-shots" aria-label="Screenshots">
+        {page.screenshots.map((shot, i) => (
+          <figure class:list={["project-shot", i === 0 && "project-shot--lead"]}>
+            <img
+              src={shot.src}
+              alt={shot.alt}
+              loading={i === 0 ? "eager" : "lazy"}
+              decoding="async" />
+            {shot.caption && <figcaption>{shot.caption}</figcaption>}
+          </figure>
+        ))}
+      </section>
+    )}
+
+    <div class="project-page-body">
+      <div class="project-page-prose">
+        {page.sections.map((section) => (
+          <section class="project-section">
+            <h2 class="project-section-heading">{section.heading}</h2>
+            {paragraphs(section.body).map((p) => <p>{p}</p>)}
+          </section>
+        ))}
+      </div>
+
+      <aside class="project-page-facts" aria-label="Project facts">
+        <GlassPanel size="md">
+          {page.highlights && page.highlights.length > 0 && (
+            <div class="facts-block">
+              <h2 class="facts-heading">Highlights</h2>
+              <ul class="facts-list">
+                {page.highlights.map((h) => <li>{h}</li>)}
+              </ul>
+            </div>
+          )}
+          <div class="facts-block">
+            <h2 class="facts-heading">Status</h2>
+            <p class="facts-text">{page.status}</p>
+          </div>
+          <div class="facts-block">
+            <h2 class="facts-heading">Built with</h2>
+            <ul class="facts-tags">
+              {page.techStack.map((t) => <li>{t}</li>)}
+            </ul>
+          </div>
+        </GlassPanel>
+      </aside>
+    </div>
+
+    {others.length > 0 && (
+      <section class="project-continue">
+        <h2 class="continue-heading">More recent projects</h2>
+        <div class="continue-grid">
+          {others.map((other) => {
+            const href = projectPagePath(other) ?? other.homepageUrl;
+            const external = !projectPagePath(other);
+            return (
+              <a href={href} class="continue-card" rel={external ? "noopener" : undefined}>
+                <span class="continue-label">{other.kind}</span>
+                <span class="continue-title">{other.name}</span>
+              </a>
+            );
+          })}
+          <a href="/work#projects" class="continue-card continue-card--overview">
+            <span class="continue-label">Index</span>
+            <span class="continue-title">All work</span>
+          </a>
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .project-page {
+    max-width: var(--content-width-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-xl);
+  }
+
+  .project-page-lede {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-fg-primary);
+    max-width: 64ch;
+    margin: 0 0 var(--space-xl) 0;
+  }
+
+  .project-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-3xl);
+  }
+
+  .project-page-private {
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    color: var(--color-fg-tertiary);
+  }
+
+  /* Screenshots: lead image full width, the rest two-up beneath it */
+  .project-page-shots {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+    margin-bottom: var(--space-3xl);
+  }
+
+  .project-shot {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .project-shot--lead {
+    grid-column: 1 / -1;
+  }
+
+  .project-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      0 6px 16px oklch(0 0 0 / 0.30),
+      0 18px 48px oklch(0 0 0 / 0.35);
+  }
+
+  .project-shot figcaption {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+    color: var(--color-fg-tertiary);
+    margin-top: var(--space-sm);
+  }
+
+  /* Body: prose left, facts panel right; stacks on narrow screens */
+  .project-page-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+    gap: var(--space-2xl);
+    align-items: start;
+    margin-bottom: var(--space-4xl);
+  }
+
+  .project-section + .project-section {
+    margin-top: var(--space-2xl);
+  }
+
+  .project-section-heading {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-2xl);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-fg-primary);
+    margin: 0 0 var(--space-md) 0;
+  }
+
+  .project-section p {
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    line-height: var(--leading-relaxed);
+    color: var(--color-fg-secondary);
+    max-width: 68ch;
+    margin: 0 0 var(--space-md) 0;
+  }
+
+  .project-page-facts {
+    position: sticky;
+    top: 96px;
+  }
+
+  .facts-block + .facts-block {
+    margin-top: var(--space-xl);
+  }
+
+  .facts-heading {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--color-fg-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-widest);
+    margin: 0 0 var(--space-sm) 0;
+  }
+
+  .facts-list {
+    margin: 0;
+    padding-left: 1.1em;
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+    color: var(--color-fg-secondary);
+  }
+
+  .facts-list li + li {
+    margin-top: var(--space-xs);
+  }
+
+  .facts-text {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+    color: var(--color-fg-secondary);
+  }
+
+  .facts-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .facts-tags li {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--color-fg-secondary);
+    padding: 3px 10px;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full, 999px);
+    background: var(--glass-bg);
+  }
+
+  /* Continue grid: same treatment as the case study pages */
+  .project-continue {
+    margin-bottom: var(--space-4xl);
+  }
+
+  .continue-heading {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-2xl);
+    color: var(--color-fg-primary);
+    letter-spacing: var(--tracking-tight);
+    margin: 0 0 var(--space-xl) 0;
+  }
+
+  .continue-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .continue-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: var(--space-xl);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: inherit;
+    transition:
+      transform var(--duration-slow) var(--easing-out),
+      background var(--duration-slow) var(--easing-out),
+      box-shadow var(--duration-slow) var(--easing-out);
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 -2px 1px var(--highlight-bottom),
+      0 4px 12px oklch(0 0 0 / 0.25),
+      0 12px 32px oklch(0 0 0 / 0.30);
+  }
+
+  .continue-card:hover {
+    transform: translateY(-3px);
+    background: var(--glass-bg-hover);
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 -2px 1px var(--highlight-bottom),
+      0 8px 20px oklch(0 0 0 / 0.35),
+      0 20px 48px oklch(0 0 0 / 0.40),
+      0 0 80px var(--brand-glow);
+  }
+
+  .continue-label {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--color-fg-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-widest);
+  }
+
+  .continue-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-xl);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-fg-primary);
+  }
+
+  @media (max-width: 1024px) {
+    .project-page-body {
+      grid-template-columns: 1fr;
+    }
+    .project-page-facts {
+      position: static;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .project-page {
+      padding: 0 var(--space-lg);
+    }
+    .project-page-lede {
+      font-size: var(--text-lg);
+    }
+    .project-page-shots,
+    .continue-grid {
+      grid-template-columns: 1fr;
+    }
+    .continue-card {
+      padding: var(--space-lg);
+    }
+  }
+</style>
