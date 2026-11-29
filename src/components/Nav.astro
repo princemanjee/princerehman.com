@@ -22,6 +22,14 @@
  */
 
 import { caseStudiesByOrder } from "../data/caseStudies";
+import { workMenuGroups } from "../data/workMenu";
+
+// Work menu in two columns: overview, case studies and papers on the
+// left; recent projects and libraries on the right.
+const menuColumns = [
+  workMenuGroups.filter((g) => g.heading === "Papers"),
+  workMenuGroups.filter((g) => g.heading !== "Papers"),
+];
 
 const currentPath = Astro.url.pathname;
 
@@ -84,38 +92,65 @@ const styleguideChildren = [
         </svg>
       </a>
 
-      <div class="nav-dropdown-menu" role="menu">
-        <a
-          href="/work"
-          class:list={["nav-sub-item", isActive("/work") && "nav-sub-item--active"]}
-          role="menuitem"
-          aria-current={isActive("/work") ? "page" : undefined}>
-          <span class="nav-sub-item-label">All Work</span>
-          <span class="nav-sub-item-meta">Overview of selected case studies</span>
-        </a>
+      <div class="nav-dropdown-menu nav-dropdown-menu--work" role="menu">
+        {menuColumns.map((groups, col) => (
+        <div class="nav-menu-col">
+          {col === 0 && (
+          <>
+          <a
+            href="/work"
+            class:list={["nav-sub-item", isActive("/work") && "nav-sub-item--active"]}
+            role="menuitem"
+            aria-current={isActive("/work") ? "page" : undefined}>
+            <span class="nav-sub-item-label">All Work</span>
+            <span class="nav-sub-item-meta">Overview of selected case studies</span>
+          </a>
 
-        <a
-          href="/work#projects"
-          class:list={["nav-sub-item", isActiveSection("/work/projects") && "nav-sub-item--active"]}
-          role="menuitem">
-          <span class="nav-sub-item-label">Recent Projects</span>
-          <span class="nav-sub-item-meta">ApexNull Racing, FleetCommand, Design Systems and more</span>
-        </a>
+          <span class="nav-sub-heading">Case studies</span>
+          {caseStudiesByOrder.map((cs) => {
+            const path = `/work/${cs.slug}`;
+            const active = isActive(path);
+            return (
+              <a
+                href={path}
+                class:list={["nav-sub-item", active && "nav-sub-item--active"]}
+                role="menuitem"
+                aria-current={active ? "page" : undefined}>
+                <span class="nav-sub-item-label">{cs.title}</span>
+                <span class="nav-sub-item-meta">Case study</span>
+              </a>
+            );
+          })}
+          </>
+          )}
 
-        {caseStudiesByOrder.map((cs) => {
-          const path = `/work/${cs.slug}`;
-          const active = isActive(path);
-          return (
-            <a
-              href={path}
-              class:list={["nav-sub-item", active && "nav-sub-item--active"]}
-              role="menuitem"
-              aria-current={active ? "page" : undefined}>
-              <span class="nav-sub-item-label">{cs.title}</span>
-              <span class="nav-sub-item-meta">Case study</span>
-            </a>
-          );
-        })}
+          {groups.map((g) => (
+            <>
+              {g.headingHref ? (
+                <a href={g.headingHref} class="nav-sub-heading nav-sub-heading--link" role="menuitem">
+                  {g.heading}
+                </a>
+              ) : (
+                <span class="nav-sub-heading">{g.heading}</span>
+              )}
+              {g.links.map((link) => {
+                const active = !link.external && isActive(link.href);
+                return (
+                  <a
+                    href={link.href}
+                    class:list={["nav-sub-item", active && "nav-sub-item--active"]}
+                    role="menuitem"
+                    rel={link.external ? "noopener" : undefined}
+                    aria-current={active ? "page" : undefined}>
+                    <span class="nav-sub-item-label">{link.label}</span>
+                    <span class="nav-sub-item-meta">{link.meta}</span>
+                  </a>
+                );
+              })}
+            </>
+          ))}
+        </div>
+        ))}
       </div>
     </div>
 
@@ -397,6 +432,41 @@ const styleguideChildren = [
     font-size: 14px;
     font-weight: 500;
     line-height: 1.2;
+  }
+
+  /*
+   * Work menu: two columns side by side, so the full list of projects,
+   * libraries and papers fits without a very tall single column.
+   */
+  .nav-dropdown-menu--work {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 580px;
+  }
+
+  .nav-menu-col {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .nav-sub-heading {
+    display: block;
+    padding: 10px 16px 4px;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-widest);
+    color: var(--color-fg-muted);
+    text-decoration: none;
+  }
+
+  .nav-sub-heading--link:hover {
+    color: var(--color-fg-primary);
   }
 
   .nav-sub-item-meta {
