@@ -23,7 +23,11 @@ Output goes to `dist/`. Preview with `npm run preview`.
 
 ## Deploy
 
-Auto-deploys to GitHub Pages on every push to `main` via the workflow in `.github/workflows/deploy.yml`. No manual deploy step required after the first-time setup.
+Built locally and published to the `gh-pages` branch with `npm run deploy` (no GitHub Actions). Details in [docs/deploy.md](docs/deploy.md).
+
+## Documentation
+
+The [docs/](docs/README.md) library covers how the site is built, its content model (case studies, recent projects, CV data), and deploy.
 
 First-time setup is documented in `SETUP.md`.
 
