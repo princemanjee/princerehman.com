@@ -1,0 +1,37 @@
+import { describe, it, expect } from "vitest";
+import { projects, projectsWithPages, projectPagePath } from "./projects";
+
+describe("projects data", () => {
+  it("has unique slugs", () => {
+    const slugs = projects.map((p) => p.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it("gives every project somewhere to send the reader", () => {
+    for (const p of projects) {
+      expect(Boolean(p.homepageUrl || p.page), p.slug).toBe(true);
+    }
+  });
+
+  it("gives a project with no homepage a page on this site", () => {
+    for (const p of projects.filter((x) => !x.homepageUrl)) {
+      expect(projectPagePath(p), p.slug).toBe(`/work/projects/${p.slug}`);
+    }
+  });
+
+  it("never links the private ApexNull Racing repository", () => {
+    const apex = projects.find((p) => p.slug === "apexnull");
+    expect(apex?.repoUrl).toBeUndefined();
+    expect(JSON.stringify(apex)).not.toMatch(/github\.com/i);
+  });
+
+  it("only links GitHub repositories under princemanjee", () => {
+    for (const p of projects.filter((x) => x.repoUrl)) {
+      expect(p.repoUrl, p.slug).toMatch(/^https:\/\/github\.com\/princemanjee\//);
+    }
+  });
+
+  it("builds pages for ApexNull Racing and Element Snip", () => {
+    expect(projectsWithPages.map((p) => p.slug).sort()).toEqual(["apexnull", "element-snip"]);
+  });
+});
