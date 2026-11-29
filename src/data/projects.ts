@@ -143,7 +143,7 @@ Online play runs over UDP on the desktop and WebSockets in the browser, with del
     description:
       "A library of complete design systems, each one packaged to download and drop into a project: Prism, the system this site is built on, alongside Glass, Aurora Mesh, Neomorphic, Claymorphic, Neo Brutalist, Cyberpunk, Terminal, Dark Luxury, Soft Luxe, Organic, Hyperreal 3D, Chicago 2026 and a branded Prism example. The companion site lets you browse them side by side and download the one you want.",
     repoUrl: "https://github.com/princemanjee/Design-Systems",
-    homepageUrl: "https://princemanjee.github.io/Design-Systems/",
+    homepageUrl: "http://cv.princerehman.com/Design-Systems/",
     order: 3,
   },
   {
