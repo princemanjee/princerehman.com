@@ -19,17 +19,23 @@ const {
 
 const ogImageUrl = new URL(ogImage, Astro.url).href;
 const canonicalUrl = Astro.url.href;
+
+// Google tag (GTM-PP83SZB6). Emitted via set:html so Astro's HTML
+// compression keeps its line breaks exactly as supplied.
+const GTM_SNIPPET = `
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PP83SZB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+`;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-PP83SZB6"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-    </script>
+    <Fragment set:html={GTM_SNIPPET} />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
