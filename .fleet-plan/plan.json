@@ -1,0 +1,76 @@
+{
+ "title": "princerehman.com plan",
+ "project": "princerehman.com",
+ "labels": {
+  "epic": "Planet",
+  "feature": "Space Station",
+  "sprint": "Ship",
+  "task": "Task",
+  "item": "Target"
+ },
+ "items": [
+  {
+   "id": "P1",
+   "level": "epic",
+   "parent": null,
+   "title": "Default epic",
+   "status": "backlog",
+   "desc": "",
+   "created": "2026-11-29T02:31:03.509Z"
+  },
+  {
+   "id": "P1.SS1",
+   "level": "feature",
+   "parent": "P1",
+   "title": "Default feature",
+   "status": "backlog",
+   "desc": "",
+   "created": "2026-11-29T02:31:03.509Z"
+  },
+  {
+   "id": "P1.SS1.SH1",
+   "level": "sprint",
+   "parent": "P1.SS1",
+   "title": "Default sprint",
+   "status": "backlog",
+   "desc": "",
+   "created": "2026-11-29T02:31:03.509Z"
+  },
+  {
+   "id": "P1.SS1.SH1.T2",
+   "level": "task",
+   "parent": "P1.SS1.SH1",
+   "title": "Projects on princerehman.com: ApexNull Racing, FleetCommand, Design Systems and other recent work, with pages and links",
+   "status": "done",
+   "desc": "Owner's words: 'there is a repo here W:\\Code\\Github\\Design Systems make a read me file for it and activate pages and create a web page that allows users to explore the various design systems created and links to download them. Then update princerehman.com with the recent projects (ApexNull Racing, FleetCommand, Design Systems, etc), and links to thos Git hubs and homepages. Add Web Pages for the projects that do not have them. Also create docs librabries for each of those repos if they do not have them or update them if they have not been updated.' This Task, in the princerehman.com Astro site: add or update a Projects section with the recent projects: ApexNull Racing (game; its repo W:\\Code\\Github\\wipEout is PRIVATE: no GitHub link; give it its own project page on this site from wipEout's README.md, PROJECT_STATE.md and docs, with screenshots if the repo has any), FleetCommand (public repo https://github.com/princemanjee/FleetCommand, homepage http://cv.princerehman.com/FleetCommand/), Design Systems (repo https://github.com/princemanjee/Design-Systems, homepage https://princemanjee.github.io/Design-Systems/, both being created now), and any other repo under W:\\Code\\Github with commits in the last 30 days that is public on github.com/princemanjee (check with gh repo view; list what you included and skipped in the report). Each project: a card with name, one-paragraph description in the site's voice, GitHub link only when the repo is public, homepage link. A project page on this site for each project with no homepage of its own. Also add a docs/ library for this site (how it is built, content model, deploy) since it has none. Keep the Prism design system styling. npm run build must pass. Do not push: the First Mate pushes, which deploys the live site. Commit at each step.",
+   "created": "2026-11-29T02:31:45.406Z",
+   "ref": 1,
+   "after": [],
+   "priority": "high",
+   "started": "2026-11-29T02:31:51.101Z",
+   "accepted": {
+    "words": "Projects section (ApexNull, FleetCommand, Design Systems, Element Snip), project pages, docs library; tests and build pass",
+    "at": "2026-11-29T03:06:29.514Z"
+   },
+   "completed": "2026-11-29T03:10:36.487Z"
+  },
+  {
+   "id": "P1.SS1.SH1.T3",
+   "level": "task",
+   "parent": "P1.SS1.SH1",
+   "title": "Add the GTM-PP83SZB6 tag to every published page",
+   "status": "done",
+   "desc": "Owner 30 Nov 02:43: \"can you add this snippet to all of my sites at PrinceRehman.com including subdomains and Subfolders (ie cv.princerehman.com, PrinceRehman.com/TakeDown/, PrinceRehman.com/Poetry/ I needdddd this snippet on every page that lands\". Add exactly this, unchanged, inside <head> (as early as possible) of EVERY HTML page this repo publishes to GitHub Pages, including pages generated from layouts/templates (put it in the shared layout/head include so new pages get it too), 404 pages and any standalone .html files; once per page, never twice: <script async src=\"https://www.googletagmanager.com/gtm.js?id=GTM-PP83SZB6\"></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); </script> (keep the original line breaks: first script tag on its own line; second script block with its three statements on separate lines). Find what Pages actually serves first (gh api repos/princemanjee/<repo>/pages: branch and folder). If Pages serves built output (gh-pages branch, docs/, or a local build), change the source and rebuild locally with the repo's own build, never GitHub Actions; never add a workflow. If the site can only publish through an Actions workflow, change the source, do not trigger anything, and report it. Prove it: a script that lists every published .html file and shows the snippet count is exactly 1 in each; run the repo's own check/build if it has one. Do not change anything else. Commit with a plain message (no trailer lines). Report done with the page count and the publish step the First Mate must run (push main, push gh-pages, or the build command).",
+   "created": "2026-11-30T08:45:33.885Z",
+   "ref": 2,
+   "after": [],
+   "priority": "normal",
+   "started": "2026-11-30T08:45:52.911Z",
+   "accepted": {
+    "words": "GTM tag in BaseLayout head; 20/20 built pages have it once; tests pass",
+    "at": "2026-11-30T08:51:29.576Z"
+   },
+   "completed": "2026-11-30T08:51:39.332Z"
+  }
+ ]
+}
