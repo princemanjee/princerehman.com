@@ -1,5 +1,5 @@
 ---
-title: "The Rules of Being a Gentleman"
+title: "Conduct of a Gentleman"
 date: 2026-12-14 10:05:00 -0600
 tags: [life, etiquette]
 description: "Thirteen rules for conducting yourself as a gentleman."
