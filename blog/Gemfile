@@ -1,0 +1,18 @@
+# Blog build dependencies. Built locally (no GitHub Actions); see blog/README.md.
+source "https://rubygems.org"
+
+ruby ">= 3.1"
+
+gem "jekyll", "~> 4.4"
+
+group :jekyll_plugins do
+  gem "jekyll-feed", "~> 0.17"
+  gem "jekyll-seo-tag", "~> 2.8"
+end
+
+# Default gems that newer Rubies no longer bundle; Jekyll still loads them.
+gem "csv"
+gem "logger"
+gem "base64"
+gem "bigdecimal"
+gem "webrick"

@@ -1,0 +1,53 @@
+# Blog for princerehman.com, served at /blog alongside the Astro site.
+# Theme: "Hyperreal" (this folder's _layouts, _includes and assets), styled
+# with the Hyperreal 3D design system. See README.md.
+title: Blog
+site_name: P. R. Manjee
+description: Notes, essays and field reports from P. R. Manjee.
+author:
+  name: P. R. Manjee
+url: https://princerehman.com
+baseurl: /blog
+lang: en
+
+permalink: /:year/:month/:title/
+timezone: America/Chicago
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+  auto_ids: true
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+feed:
+  path: feed.xml
+  posts_limit: 30
+
+# Site navigation back into the Astro site. Blog is marked current.
+main_nav:
+  - { label: Home, url: / }
+  - { label: About, url: /about/ }
+  - { label: Work, url: /work/ }
+  - { label: CV, url: /cv/ }
+  - { label: Blog, url: /blog/, blog: true }
+  - { label: Contact, url: /contact/ }
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - drop/
+  - scripts/
+  - vendor/
+  - node_modules/
+  - .bundle/
+  - .jekyll-cache/

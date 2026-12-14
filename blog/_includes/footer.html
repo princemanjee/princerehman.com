@@ -1,0 +1,7 @@
+<footer class="site-footer hyp-small">
+  <p>&copy; {{ site.time | date: "%Y" }} {{ site.author.name }}. <a href="/">princerehman.com</a> &middot; <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></p>
+</footer>
+<button class="hyp-prism-trigger hyp-m-control" type="button" id="prism-trigger" aria-label="Open Prism control panel" aria-expanded="false">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.5 21 19.5H3Z"/><path d="M9.2 13.2h5.6"/><path d="M7.6 16.4h8.8" opacity=".45"/></svg>
+</button>
+<div id="prism-root" data-react="{{ '/assets/hyperreal-3d/react.production.min.js' | relative_url }}" data-react-dom="{{ '/assets/hyperreal-3d/react-dom.production.min.js' | relative_url }}" data-bundle="{{ '/assets/hyperreal-3d/bundle.js' | relative_url }}"></div>

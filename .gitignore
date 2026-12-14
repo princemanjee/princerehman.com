@@ -30,3 +30,10 @@ CLAUDE.md
 /.fleet/
 /.fleet-plan/
 /.fleet-decisions/
+
+# Blog (Jekyll): local gems and build output
+blog/vendor/
+blog/_site/
+blog/.jekyll-cache/
+blog/.jekyll-metadata
+blog/.bundle/

@@ -1,0 +1,23 @@
+<header class="site-header">
+  <a class="skip-link hyp-btn hyp-m-control hyp-label" href="#main">Skip to content</a>
+  <nav class="hyp-nav hyp-m-panel site-nav" aria-label="Primary navigation">
+    <a class="hyp-nav-brand hyp-title-3 site-brand" href="/">{{ site.site_name }}</a>
+    <button class="hyp-btn hyp-btn--secondary hyp-btn--sm hyp-m-control hyp-label nav-toggle" type="button"
+      aria-expanded="false" aria-controls="site-nav-list">Menu</button>
+    <ul class="hyp-nav-list" id="site-nav-list">
+      {%- for item in site.main_nav %}
+      <li><a class="hyp-nav-link hyp-label{% if item.blog %} is-selected{% endif %}" href="{{ item.url }}"{% if item.blog %} aria-current="{% if page.url == '/' %}page{% else %}true{% endif %}"{% endif %}>{{ item.label }}</a></li>
+      {%- endfor %}
+    </ul>
+    <div class="hyp-nav-actions">
+      <a class="hyp-btn hyp-btn--ghost hyp-btn--sm hyp-m-control hyp-label" href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </div>
+  </nav>
+  <nav class="blog-subnav" aria-label="Blog sections">
+    <ul class="hyp-tablist hyp-m-field">
+      <li><a class="hyp-tab hyp-label{% if page.url == '/' %} is-selected{% endif %}" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Latest</a></li>
+      <li><a class="hyp-tab hyp-label{% if page.url == '/archive/' %} is-selected{% endif %}" href="{{ '/archive/' | relative_url }}"{% if page.url == '/archive/' %} aria-current="page"{% endif %}>Archive</a></li>
+      <li><a class="hyp-tab hyp-label{% if page.url contains '/tags/' %} is-selected{% endif %}" href="{{ '/tags/' | relative_url }}"{% if page.url == '/tags/' %} aria-current="page"{% endif %}>Tags</a></li>
+    </ul>
+  </nav>
+</header>

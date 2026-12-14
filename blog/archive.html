@@ -1,0 +1,19 @@
+---
+layout: page
+title: Archive
+description: Every post, newest first.
+permalink: /archive/
+---
+{%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" -%}
+{%- for year in years %}
+<section class="hyp-section hyp-m-section archive-year" aria-labelledby="y-{{ year.name }}">
+  <h2 class="hyp-section-title hyp-title-2" id="y-{{ year.name }}">{{ year.name }}</h2>
+  <ul class="hyp-list archive-list">
+    {%- for p in year.items %}
+    <li><a class="hyp-row hyp-m-control" href="{{ p.url | relative_url }}">
+      <span class="hyp-row-main"><span class="hyp-row-title hyp-label">{{ p.title | escape }}</span><span class="hyp-row-meta hyp-small"><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%-d %B" }}</time></span></span>
+    </a></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}

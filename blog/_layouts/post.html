@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<article class="hyp-panel hyp-m-panel post" itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="hyp-titlebar hyp-m-titlebar post-head">
+    <div>
+      <h1 class="hyp-titlebar-title hyp-title-1" itemprop="headline">{{ page.title | escape }}</h1>
+      <p class="hyp-small post-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%-d %B %Y" }}</time>
+        &middot; {{ content | number_of_words | divided_by: 220 | plus: 1 }} min read
+      </p>
+    </div>
+  </header>
+  <div class="hyp-panel-body post-body hyp-body" itemprop="articleBody">
+{{ content }}
+  </div>
+  {%- if page.tags.size > 0 %}
+  <footer class="post-foot">
+    <ul class="tag-list" aria-label="Tags">
+      {%- for t in page.tags %}<li><a class="hyp-badge hyp-badge--primary hyp-small" href="{{ '/tags/' | relative_url }}#{{ t | slugify }}">{{ t }}</a></li>{% endfor %}
+    </ul>
+  </footer>
+  {%- endif %}
+</article>
+<nav class="post-pager" aria-label="More posts">
+  {%- if page.previous %}<a class="hyp-btn hyp-btn--secondary hyp-m-control hyp-label" href="{{ page.previous.url | relative_url }}" rel="prev"><span class="hyp-sr">Older post: </span>{{ page.previous.title | escape }}</a>{% else %}<span></span>{% endif %}
+  {%- if page.next %}<a class="hyp-btn hyp-btn--secondary hyp-m-control hyp-label" href="{{ page.next.url | relative_url }}" rel="next"><span class="hyp-sr">Newer post: </span>{{ page.next.title | escape }}</a>{% endif %}
+</nav>
