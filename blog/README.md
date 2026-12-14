@@ -51,6 +51,28 @@ Names starting with `_` or `.` are ignored, so `drop/_README.txt` and drafts cal
 
 You can also write a post directly in `blog/_posts/` as `YYYY-MM-DD-slug.md` with front matter, the usual Jekyll way. The FleetCommand, ApexNull Racing, Gambit Fighters, papers and gentleman posts are written that way. Don't date a post in the future: Jekyll skips it until that time.
 
+### Republishing articles from LinkedIn
+
+Save the public article page (or several) as HTML, then:
+
+```sh
+python3 blog/scripts/import-linkedin.py saved/*.html
+```
+
+Each becomes `_posts/<original date>-<slug>.html` with the author's text and formatting kept as published. LinkedIn's wrappers and tracking are removed, redirect links are unwrapped, and images are downloaded into `blog/media/<slug>/`. The post page says "Originally published on LinkedIn on <date>" with a link to the original (`original_url` in front matter). LinkedIn's link-preview cards only display on linkedin.com, so they become plain links.
+
+Anything added later goes in a marked box, so readers can tell it from the original:
+
+```html
+<!-- update:start -->
+<aside class="post-update" aria-label="Update, 14 December 2026"><p class="post-update-label">Update, 14 December 2026</p>
+<p>What was added, and why.</p>
+</aside>
+<!-- update:end -->
+```
+
+Re-importing a post rewrites its text but keeps its update boxes, appended at the end. The nine LinkedIn articles on the blog came in this way.
+
 ## Rich media
 
 Every kind works in a Markdown or plain text drop. **Put a link or a file name on a line of its own** and it becomes the right player. Add a caption after ` | `.
@@ -167,7 +189,8 @@ blog/
   _layouts/ _includes/    the theme's templates
   assets/                 Hyperreal 3D (vendored), blog.css, blog.js
   _plugins/rich_media.rb  links on their own line -> players, galleries
-  scripts/                convert-drop.mjs, check-blog.mjs, vendor-hyperreal.mjs, tests
+  scripts/                convert-drop.mjs, check-blog.mjs, vendor-hyperreal.mjs, import-linkedin.py,
+                          diagrams.py (the posts' diagrams), tests
   _config.yml  Gemfile  Gemfile.lock
 scripts/blog.mjs          convert / build / check / serve / publish
 scripts/deploy-pages.mjs  publishes dist/ to gh-pages (shared with the Astro site)

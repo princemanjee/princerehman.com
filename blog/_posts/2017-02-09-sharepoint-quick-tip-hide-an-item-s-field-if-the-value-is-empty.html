@@ -1,0 +1,32 @@
+---
+title: "SharePoint Quick Tip: Hide an item's field if the value is empty."
+date: 2017-02-09 16:18:40 +0000
+description: "SharePoint Quick tip: Hide an item's field if the value is empty. Does your SharePoint form get cluttered with all the data you are capturing? Well here is a quick way to eliminate the need to review empty fields in your SharePoint display view."
+image: "/media/sharepoint-quick-tip-hide-an-item-s-field-if-the-value-is-empty/cover.jpg"
+original_url: "https://www.linkedin.com/pulse/sharepoint-quick-tip-hide-items-field-value-empty-prince-manjee"
+original_site: LinkedIn
+tags: ["LinkedIn", "SharePoint"]
+---
+<p>SharePoint Quick tip: Hide an item's field if the value is empty.</p>
+<p>Does your SharePoint form get cluttered with all the data you are capturing?</p>
+<p>Well here is a quick way to eliminate the need to review empty fields in your SharePoint display view.</p>
+<ol>
+<li>Open SharePoint Designer 2013 and open the item view you want to modify.</li>
+<li>Add the following snippet to your code inside the &lt;xsl:template name="dvt_1.rowview"&gt; tag and save:</li>
+</ol>
+<pre><code>&lt;script type="text/javascript"&gt;
+  $(function() {
+    $.each($('td.ms-formbody'), function() {
+      if (!$(this).text().replace(/\xA0/,' ').trim()) {
+        $(this).closest('tr').hide();
+      }
+    });
+  });
+&lt;/script&gt;</code></pre>
+<p>That's it. You're welcome.</p>
+
+<!-- update:start -->
+<aside class="post-update" aria-label="Update, 14 December 2026"><p class="post-update-label">Update, 14 December 2026</p>
+<p>The snippet uses jQuery (<code>$</code>). If your page does not already load it, add a <code>&lt;script&gt;</code> reference to jQuery above the snippet.</p>
+</aside>
+<!-- update:end -->

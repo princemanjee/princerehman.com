@@ -1,0 +1,77 @@
+---
+title: "Using PHP & MySQL to find items near a given location"
+date: 2018-06-13 22:54:31 +0000
+description: "Recently I dug up this snippet from a past project to help me with something I was working on more recently. Applying a little bit of SQL, and a little bit of trigonometry, you can draw a circle around a specific point and net all of the data items inside that given radius for your result set."
+image: "/media/using-php-and-mysql-to-find-items-near-a-given-location/cover.jpg"
+original_url: "https://www.linkedin.com/pulse/using-php-mysql-find-items-near-given-location-prince-manjee"
+original_site: LinkedIn
+tags: ["LinkedIn", "PHP", "MySQL"]
+---
+<h2>Recently I dug up this snippet from a past project to help me with something I was working on more recently. Applying a little bit of SQL, and a little bit of trigonometry, you can draw a circle around a specific point and net all of the data items inside that given radius for your result set.</h2>
+<h3>This example shows how to query data points from a MySQL database table. This code snippet*, written in PHP, queries items within a given radius from a specific coordinate.</h3>
+<pre><code>&lt;?php
+$n=$_GET["n"]; // Phone's Longitude provided by URL parameter*
+$w=$_GET["w"]; // Phone's Latitude provided by URL parameter*
+
+$con = mysqli_connect('dbServer','username','password','database'); // DB Connection String
+if (!$con)
+  {
+  die('Could not connect: ' . mysqli_error($con)); // Report on connection error
+  }
+
+mysqli_select_db($con,"database");  // Connect to DB  
+
+/*
+This next block is the Query string. It uses tricgnometry functions, ACOS,
+COS and SIN to calculate the first 20 items within 50 RADIANS of the centerpoint
+(n/w) ordered by their distance from the centerpoint.
+*/
+
+$sql = "SELECT * , ( 3959 * ACOS( COS( RADIANS( '".$n."' ) ) * 
+        COS( RADIANS( lat ) ) * COS( RADIANS( lng ) - RADIANS( '".$w."' ) ) + 
+        SIN( RADIANS( '".$n."' ) ) * SIN( RADIANS( lat ) ) ) ) AS distance "
+     . "FROM table "
+     . "HAVING distance &lt; 50 "
+     . "ORDER BY distance "
+     . "LIMIT 0 , 20";
+
+$result = mysqli_query($con,$sql); // Execute query and provide result set $result
+
+?&gt;</code></pre>
+<p><strong> I used code similar to this with PhoneGap to create an app that locates items of interest near the device's GPS location. </strong></p>
+<p><em>*This snippet assumes the longitude and latitude were provided as parameters (n &amp; w), in the URL. </em></p>
+
+<!-- update:start -->
+<aside class="post-update" aria-label="Update, 14 December 2026"><p class="post-update-label">Update, 14 December 2026</p>
+<p>Two notes on the query, and a safer version of it.</p>
+<figure class="media-image"><img src="/blog/media/linkedin/great-circle.svg" alt="A sphere with two points A and B joined by an arc along the surface, beside the formula d equals R times arccos of sin phi1 sin phi2 plus cos phi1 cos phi2 cos of lambda2 minus lambda1." loading="lazy" decoding="async"><figcaption>The query uses the spherical law of cosines to measure the distance along the Earth&#x27;s surface.</figcaption></figure>
+<ul>
+<li><strong>Units.</strong> 3959 is the Earth's radius in miles, so <code>distance</code> comes back in miles and <code>distance &lt; 50</code> keeps rows within 50 miles. Use 6371 for kilometres. As the formula uses them, <code>n</code> is the latitude and <code>w</code> the longitude.</li>
+<li><strong>Safety.</strong> The original pastes the URL parameters into the SQL string. Binding them as parameters closes that SQL injection hole, and wrapping the cosine sum in <code>LEAST(1, ...)</code> stops rounding from pushing it over 1, where <code>ACOS</code> returns NULL.</li>
+</ul>
+<pre><code>&lt;?php
+$lat = filter_input(INPUT_GET, 'n', FILTER_VALIDATE_FLOAT);
+$lng = filter_input(INPUT_GET, 'w', FILTER_VALIDATE_FLOAT);
+if ($lat === false || $lat === null || $lng === false || $lng === null) {
+    http_response_code(400);
+    exit('Latitude (n) and longitude (w) are required.');
+}
+
+$con = new mysqli('dbServer', 'username', 'password', 'database');
+
+$sql = "SELECT *, (3959 * ACOS(LEAST(1,
+            COS(RADIANS(?)) * COS(RADIANS(lat)) * COS(RADIANS(lng) - RADIANS(?)) +
+            SIN(RADIANS(?)) * SIN(RADIANS(lat))))) AS distance
+        FROM places
+        HAVING distance &lt; ?
+        ORDER BY distance
+        LIMIT 20";
+
+$radius = 50; // miles
+$stmt = $con-&gt;prepare($sql);
+$stmt-&gt;bind_param('dddd', $lat, $lng, $lat, $radius);
+$stmt-&gt;execute();
+$result = $stmt-&gt;get_result();</code></pre>
+<p>On MySQL 5.7 or later, <code>ST_Distance_Sphere(POINT(lng, lat), POINT(?, ?))</code> computes the same distance and returns it in metres.</p>
+</aside>
+<!-- update:end -->

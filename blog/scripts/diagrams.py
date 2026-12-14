@@ -93,4 +93,66 @@ for i, (t, sub) in enumerate(fams):
     x = 40 + (i % 3) * 300; y = 80 + (i // 3) * 150
     d.box(x, y, 270, 110, t, sub)
 d.save(f"{OUT}/papers/reasoning-families.svg")
+
+# 5. Managed privacy: three kinds of integration (Digital Privacy Is Not Under Attack)
+d = SVG(960, 360, "Managed privacy: three kinds of integration",
+        "Technical integration through hardware design and cryptographic standards, corporate integration through compelled compliance and infrastructure partnerships, and legal integration through programmatic authorities and secrecy, together preserving durable institutional visibility.")
+d.text(40, 46, "Managed privacy rests on three integrations", 19, INK, weight=700)
+for i, (t, sub) in enumerate([("Technical", "hardware roots of trust,\ncryptographic standards"),
+                               ("Corporate", "compelled compliance,\ninfrastructure partnerships"),
+                               ("Legal", "programmatic authorities,\nsecrecy mechanisms")]):
+    x = 40 + i * 300
+    d.box(x, 80, 270, 110, t, sub)
+    d.arrow(x + 135, 196, 480, 250)
+d.box(300, 256, 360, 70, "Durable institutional visibility", None, face=ACCSOFT, edge=ACC, size=18)
+d.save(f"{OUT}/linkedin/managed-privacy.svg")
+
+# 6. Clipper to BULLRUN: three phases
+d = SVG(960, 300, "From mandate to infrastructure: three phases",
+        "Phase one, overt mandates: the Clipper Chip, introduced 1993 and failed by 1996. Phase two, standard manipulation: Dual_EC_DRBG, standardized 2006 and questioned from 2007. Phase three, systematic circumvention: BULLRUN, disclosed in 2013.")
+d.text(40, 46, "How access moved from mandate to infrastructure", 19, INK, weight=700)
+for i, (t, sub, face, edge) in enumerate([("I. Overt mandate", "Clipper Chip\n1993 to 1996", FACE, EDGE),
+                                          ("II. Standards", "Dual_EC_DRBG\nstandardized 2006", FACE, EDGE),
+                                          ("III. Infrastructure", "BULLRUN\ndisclosed 2013", ACCSOFT, ACC)]):
+    x = 40 + i * 310
+    d.box(x, 90, 260, 110, t, sub, face=face, edge=edge)
+    if i: d.arrow(x - 46, 145, x - 6, 145)
+d.text(40, 250, "Visible and contestable", 15, MUTED)
+d.text(920, 250, "Hidden and normalized", 15, MUTED, anchor="end")
+d.arrow(230, 245, 740, 245)
+d.save(f"{OUT}/linkedin/clipper-phases.svg")
+
+# 7. PRISM: three layers
+d = SVG(960, 340, "Three layers of the instrumented environment",
+        "Corporate platforms, where PRISM-style compelled extraction happens under Section 702; cloud consolidation, which centralizes data in a few environments shared with the intelligence community; and the legal layer of programmatic authorities, National Security Letters and gag orders that keeps the system quiet.")
+d.text(40, 46, "The three layers the article describes", 19, INK, weight=700)
+for i, (t, sub) in enumerate([("Corporate platforms", "compelled extraction (PRISM, Section 702)"),
+                               ("Cloud consolidation", "data centralized in a few shared environments"),
+                               ("Legal layer", "programmatic authorities, NSLs, gag orders")]):
+    y = 72 + i * 86
+    d.box(40 + i * 40, y, 880 - i * 80, 64, t, sub, face=ACCSOFT if i == 2 else FACE, edge=ACC if i == 2 else EDGE)
+d.save(f"{OUT}/linkedin/prism-layers.svg")
+
+# 8. Great-circle distance (PHP & MySQL)
+d = SVG(960, 380, "Great-circle distance between two points on a sphere",
+        "Two points A and B on a sphere of radius R, at latitudes phi1 and phi2 and longitudes lambda1 and lambda2. The central angle between them, times R, is the distance along the surface: d equals R times arccos of sin phi1 sin phi2 plus cos phi1 cos phi2 cos of lambda2 minus lambda1. R is 3959 for miles or 6371 for kilometres.")
+cx, cy, r = 200, 200, 140
+d.parts.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{FACE}" stroke="{EDGE}" stroke-width="2"/>')
+d.parts.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{r}" ry="38" fill="none" stroke="{EDGE}" stroke-dasharray="5 5"/>')
+ax, ay, bx, by = 120, 95, 300, 140
+d.parts.append(f'<path d="M{ax} {ay} Q 215 70 {bx} {by}" fill="none" stroke="{ACC}" stroke-width="4"/>')
+for (x, y, lab) in [(ax, ay, "A"), (bx, by, "B")]:
+    d.parts.append(f'<circle cx="{x}" cy="{y}" r="7" fill="{ACC}"/>')
+    d.text(x - 22 if lab == "A" else x + 12, y - 8, lab, 18, INK, weight=700)
+d.parts.append(f'<path d="M{cx} {cy}L{ax} {ay}M{cx} {cy}L{bx} {by}" stroke="{MUTED}" stroke-width="1.5" stroke-dasharray="4 4"/>')
+d.parts.append(f'<circle cx="{cx}" cy="{cy}" r="4" fill="{INK}"/>')
+d.text(cx + 8, cy + 20, "centre", 13, MUTED)
+d.text(212, 64, "d", 18, ACC, weight=700)
+d.text(400, 90, "Distance along the surface", 19, INK, weight=700)
+d.text(400, 140, "d = R · arccos( sin φ₁ sin φ₂ + cos φ₁ cos φ₂ cos(λ₂ − λ₁) )", 18, INK)
+d.text(400, 190, "φ = latitude, λ = longitude, in radians", 15, INK2)
+d.text(400, 220, "R = 3959 for miles, 6371 for kilometres", 15, INK2)
+d.text(400, 270, "The query computes d for every row and keeps", 15, INK2)
+d.text(400, 292, "the rows where d is under the radius.", 15, INK2)
+d.save(f"{OUT}/linkedin/great-circle.svg")
 print("ok")

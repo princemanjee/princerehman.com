@@ -164,3 +164,15 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
   display: block; width: calc(100% + 2 * 28px); max-width: none; margin: -28px -28px 4px;
   aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-card) var(--radius-card) 0 0;
 }
+
+/* Marked additions to republished articles: <aside class="post-update"> */
+.post-body .post-update {
+  margin: var(--space-5) 0; padding: var(--space-4);
+  background: var(--surface-2); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: var(--radius-card);
+}
+.post-body .post-update > * { margin: 0 0 var(--space-3); }
+.post-body .post-update > :last-child { margin-bottom: 0; }
+.post-body .post-update-label { font: var(--text-hyp-label); color: var(--text); }
+.post-body .post-update figure { margin: var(--space-3) 0; }
+.post-origin { margin-top: 2px; }

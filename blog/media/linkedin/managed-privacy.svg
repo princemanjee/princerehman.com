@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, -apple-system, Helvetica Neue, Arial, sans-serif">
+<title id="t">Managed privacy: three kinds of integration</title><desc id="d">Technical integration through hardware design and cryptographic standards, corporate integration through compelled compliance and infrastructure partnerships, and legal integration through programmatic authorities and secrecy, together preserving durable institutional visibility.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a93b4"/></marker><filter id="s" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#1e2440" flood-opacity=".18"/></filter></defs>
+<rect width="960" height="360" rx="14" fill="#eef1fa"/>
+<text x="40" y="46" text-anchor="start" font-size="19" font-weight="700" fill="#1e2440">Managed privacy rests on three integrations</text>
+<g filter="url(#s)"><path d="M35 75h270l5 5v110h-270l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="40" y="80" width="270" height="110" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="175.0" y="133.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Technical</text>
+<text x="175.0" y="155.0" text-anchor="middle" font-size="14" fill="#5b6488">hardware roots of trust,</text>
+<text x="175.0" y="173.0" text-anchor="middle" font-size="14" fill="#5b6488">cryptographic standards</text>
+<path d="M175 196L480 250" stroke="#8a93b4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<g filter="url(#s)"><path d="M335 75h270l5 5v110h-270l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="340" y="80" width="270" height="110" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="475.0" y="133.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Corporate</text>
+<text x="475.0" y="155.0" text-anchor="middle" font-size="14" fill="#5b6488">compelled compliance,</text>
+<text x="475.0" y="173.0" text-anchor="middle" font-size="14" fill="#5b6488">infrastructure partnerships</text>
+<path d="M475 196L480 250" stroke="#8a93b4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<g filter="url(#s)"><path d="M635 75h270l5 5v110h-270l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="640" y="80" width="270" height="110" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="775.0" y="133.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Legal</text>
+<text x="775.0" y="155.0" text-anchor="middle" font-size="14" fill="#5b6488">programmatic authorities,</text>
+<text x="775.0" y="173.0" text-anchor="middle" font-size="14" fill="#5b6488">secrecy mechanisms</text>
+<path d="M775 196L480 250" stroke="#8a93b4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<g filter="url(#s)"><path d="M295 251h360l5 5v70h-360l-5-5z" fill="#3a4fd8" opacity=".55"/><rect x="300" y="256" width="360" height="70" rx="8" fill="#e3e8fb" stroke="#3a4fd8"/></g>
+<text x="480.0" y="297.0" text-anchor="middle" font-size="18" font-weight="700" fill="#1e2440">Durable institutional visibility</text>
+</svg>
