@@ -15,7 +15,7 @@
     "scan:tokens": "node scripts/build-token-usage.mjs",
     "sync:resume": "node scripts/sync-resume.mjs",
     "sync:resume:check": "node scripts/sync-resume.mjs --dry-run --verbose",
-    "test": "npm run test:unit && npm run test:sync",
+    "test": "npm run test:unit && npm run test:sync && npm run test:blog",
     "test:unit": "vitest run",
     "test:watch": "vitest",
     "test:sync": "node --test scripts/sync-resume.test.mjs",
