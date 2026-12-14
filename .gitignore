@@ -25,3 +25,8 @@ yarn-error.log*
 # Contains personal context and is intentionally local-only.
 # Do NOT commit this file.
 CLAUDE.md
+
+# Fleet orchestration state (local-only)
+/.fleet/
+/.fleet-plan/
+/.fleet-decisions/
