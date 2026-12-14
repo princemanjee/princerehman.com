@@ -13,12 +13,14 @@ npm run deploy
 `scripts/deploy-pages.mjs` then:
 
 1. Refuses to run if the working tree has uncommitted changes, so every deploy maps to a commit. The deploy commit message records the source branch and SHA.
-2. Runs `npx astro build` (deliberately skipping the prebuild resume sync).
-3. Checks that `dist/index.html` and `dist/CNAME` exist. Publishing without `CNAME` would drop the custom domain, so it stops instead.
+2. Runs `npx astro build` (deliberately skipping the prebuild resume sync), then builds the Jekyll blog into `dist/blog/` (see [blog/README.md](../blog/README.md); it needs Homebrew's Ruby).
+3. Checks that `dist/index.html`, `dist/CNAME` and `dist/blog/index.html` exist. Publishing without `CNAME` would drop the custom domain, and publishing without the blog would take `/blog` down, so it stops instead.
 4. Writes `dist/.nojekyll`, so Pages serves `_astro/` and other underscore paths.
 5. Copies `dist/` into a temporary checkout of `gh-pages`, commits, and pushes. If nothing changed it says so and pushes nothing.
 
 Pages updates within a minute or two of the push.
+
+For new blog posts, `npm run blog:publish` is the one command: it converts `blog/drop/`, commits the new posts, builds both sites, checks every post and link, then runs this script with `--no-build`.
 
 | Flag | Effect |
 |---|---|
