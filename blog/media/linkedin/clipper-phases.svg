@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, -apple-system, Helvetica Neue, Arial, sans-serif">
+<title id="t">From mandate to infrastructure: three phases</title><desc id="d">Phase one, overt mandates: the Clipper Chip, introduced 1993 and failed by 1996. Phase two, standard manipulation: Dual_EC_DRBG, standardized 2006 and questioned from 2007. Phase three, systematic circumvention: BULLRUN, disclosed in 2013.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a93b4"/></marker><filter id="s" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#1e2440" flood-opacity=".18"/></filter></defs>
+<rect width="960" height="300" rx="14" fill="#eef1fa"/>
+<text x="40" y="46" text-anchor="start" font-size="19" font-weight="700" fill="#1e2440">How access moved from mandate to infrastructure</text>
+<g filter="url(#s)"><path d="M35 85h260l5 5v110h-260l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="40" y="90" width="260" height="110" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="170.0" y="143.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">I. Overt mandate</text>
+<text x="170.0" y="165.0" text-anchor="middle" font-size="14" fill="#5b6488">Clipper Chip</text>
+<text x="170.0" y="183.0" text-anchor="middle" font-size="14" fill="#5b6488">1993 to 1996</text>
+<g filter="url(#s)"><path d="M345 85h260l5 5v110h-260l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="350" y="90" width="260" height="110" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="480.0" y="143.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">II. Standards</text>
+<text x="480.0" y="165.0" text-anchor="middle" font-size="14" fill="#5b6488">Dual_EC_DRBG</text>
+<text x="480.0" y="183.0" text-anchor="middle" font-size="14" fill="#5b6488">standardized 2006</text>
+<path d="M304 145L344 145" stroke="#8a93b4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<g filter="url(#s)"><path d="M655 85h260l5 5v110h-260l-5-5z" fill="#3a4fd8" opacity=".55"/><rect x="660" y="90" width="260" height="110" rx="8" fill="#e3e8fb" stroke="#3a4fd8"/></g>
+<text x="790.0" y="143.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">III. Infrastructure</text>
+<text x="790.0" y="165.0" text-anchor="middle" font-size="14" fill="#5b6488">BULLRUN</text>
+<text x="790.0" y="183.0" text-anchor="middle" font-size="14" fill="#5b6488">disclosed 2013</text>
+<path d="M614 145L654 145" stroke="#8a93b4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="40" y="250" text-anchor="start" font-size="15" font-weight="400" fill="#5b6488">Visible and contestable</text>
+<text x="920" y="250" text-anchor="end" font-size="15" font-weight="400" fill="#5b6488">Hidden and normalized</text>
+<path d="M230 245L740 245" stroke="#8a93b4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+</svg>

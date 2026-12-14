@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>PowerShell: Get the size of SharePoint site collections in your farm | Blog</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="PowerShell: Get the size of SharePoint site collections in your farm" />
+<meta name="author" content="P. R. Manjee" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="This one is for the n00bs.." />
+<meta name="twitter:description" property="og:description" content="This one is for the n00bs.." />
+<link rel="canonical" href="https://princerehman.com/blog/2015/08/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm/" />
+<meta property="og:url" content="https://princerehman.com/blog/2015/08/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm/" />
+<meta property="og:site_name" content="Blog" />
+<meta property="og:image" content="https://princerehman.com/blog/media/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm/cover.jpg" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2015-08-20T13:17:36-05:00" />
+<meta property="article:modified_time" content="2015-08-20T13:17:36-05:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://princerehman.com/blog/media/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm/cover.jpg" />
+<meta name="twitter:title" content="PowerShell: Get the size of SharePoint site collections in your farm" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"P. R. Manjee"},"dateModified":"2015-08-20T13:17:36-05:00","datePublished":"2015-08-20T13:17:36-05:00","description":"This one is for the n00bs..","headline":"PowerShell: Get the size of SharePoint site collections in your farm","image":"https://princerehman.com/blog/media/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm/cover.jpg","mainEntityOfPage":{"@type":"WebPage","@id":"https://princerehman.com/blog/2015/08/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm/"},"url":"https://princerehman.com/blog/2015/08/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm/"}</script>
+<!-- End Jekyll SEO tag -->
+
+<link type="application/atom+xml" rel="alternate" href="https://princerehman.com/blog/feed.xml" title="Blog" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog/assets/hyperreal-3d/tokens.css">
+<link rel="stylesheet" href="/blog/assets/hyperreal-3d/bundle.css">
+<link rel="stylesheet" href="/blog/assets/css/blog.css"><script src="/blog/assets/hyperreal-3d/engine.js"></script>
+<script>try { Hyperreal3D.engine.restore(); } catch (e) {}</script>
+<script src="/blog/assets/js/blog.js" defer></script>
+
+</head>
+<body class="hyp-env">
+<header class="site-header">
+  <a class="skip-link hyp-btn hyp-m-control hyp-label" href="#main">Skip to content</a>
+  <nav class="hyp-nav hyp-m-panel site-nav" aria-label="Primary navigation">
+    <a class="hyp-nav-brand hyp-title-3 site-brand" href="/">P. R. Manjee</a>
+    <button class="hyp-btn hyp-btn--secondary hyp-btn--sm hyp-m-control hyp-label nav-toggle" type="button"
+      aria-expanded="false" aria-controls="site-nav-list">Menu</button>
+    <ul class="hyp-nav-list" id="site-nav-list">
+      <li><a class="hyp-nav-link hyp-label" href="/">Home</a></li>
+      <li><a class="hyp-nav-link hyp-label" href="/about/">About</a></li>
+      <li><a class="hyp-nav-link hyp-label" href="/work/">Work</a></li>
+      <li><a class="hyp-nav-link hyp-label" href="/cv/">CV</a></li>
+      <li><a class="hyp-nav-link hyp-label is-selected" href="/blog/" aria-current="true">Blog</a></li>
+      <li><a class="hyp-nav-link hyp-label" href="/contact/">Contact</a></li>
+    </ul>
+    <div class="hyp-nav-actions">
+      <a class="hyp-btn hyp-btn--ghost hyp-btn--sm hyp-m-control hyp-label" href="/blog/feed.xml">RSS</a>
+    </div>
+  </nav>
+  <nav class="blog-subnav" aria-label="Blog sections">
+    <ul class="hyp-tablist hyp-m-field">
+      <li><a class="hyp-tab hyp-label" href="/blog/">Latest</a></li>
+      <li><a class="hyp-tab hyp-label" href="/blog/archive/">Archive</a></li>
+      <li><a class="hyp-tab hyp-label" href="/blog/tags/">Tags</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="site-main" tabindex="-1">
+<article class="hyp-panel hyp-m-panel post" itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="hyp-titlebar hyp-m-titlebar post-head">
+    <div>
+      <h1 class="hyp-titlebar-title hyp-title-1" itemprop="headline">PowerShell: Get the size of SharePoint site collections in your farm</h1>
+      <p class="hyp-small post-meta">
+        <time datetime="2015-08-20T13:17:36-05:00" itemprop="datePublished">20 August 2015</time>
+        &middot; 1 min read
+      </p>
+      <p class="hyp-small post-meta post-origin">Originally published on <a href="https://www.linkedin.com/pulse/powershell-get-size-sharepoint-site-collections-your-farm-manjee" rel="noopener">LinkedIn</a> on 20 August 2015.</p>
+    </div>
+  </header>
+  <div class="hyp-panel-body post-body hyp-body" itemprop="articleBody">
+<p>This one is for the n00bs...</p>
+<p>Ever need a quick snapshot of your SharePoint sites storage requirements? Follow these simple steps to create a quick output with all of your collections and their sizes.</p>
+<ol>
+<li>Open up the SharePoint Management Console:</li>
+<li>Next Enter the following text and hit ENTER or copy and past this text into a powershell script (*.ps1 file) and execute that</li>
+</ol>
+<p><em>Get-SPSite | select url, @{label="Size in MB";Expression={$_.usage.storage/1MB}} | Sort-Object -Descending -Property "Size in MB" | ConvertTo-Html -title "Site Collections sort by size" | Set-Content sc.html</em></p>
+<p>The output will be a file called sc.html, when you open the file it will list all of your site collections, (This includes HNSC), and their sizes in MB.</p>
+
+<!-- update:start -->
+<aside class="post-update" aria-label="Update, 14 December 2026"><p class="post-update-label">Update, 14 December 2026</p>
+<p>That command is for SharePoint Server. For SharePoint Online, the SharePoint Online Management Shell gives the same report; <code>StorageUsageCurrent</code> is already in megabytes:</p>
+<pre><code>Connect-SPOService -Url https://contoso-admin.sharepoint.com
+Get-SPOSite -Limit All | Select-Object Url, @{Label="Size in MB"; Expression={$_.StorageUsageCurrent}} | Sort-Object -Descending -Property "Size in MB" | ConvertTo-Html -Title "Site Collections sort by size" | Set-Content sc.html</code></pre>
+<p>Replace <code>contoso</code> with your tenant name.</p>
+</aside>
+<!-- update:end -->
+
+  </div>
+  <footer class="post-foot">
+    <ul class="tag-list" aria-label="Tags"><li><a class="hyp-badge hyp-badge--primary hyp-small" href="/blog/tags/#linkedin">LinkedIn</a></li><li><a class="hyp-badge hyp-badge--primary hyp-small" href="/blog/tags/#sharepoint">SharePoint</a></li><li><a class="hyp-badge hyp-badge--primary hyp-small" href="/blog/tags/#powershell">PowerShell</a></li>
+    </ul>
+  </footer>
+</article>
+<nav class="post-pager" aria-label="More posts"><span></span><a class="hyp-btn hyp-btn--secondary hyp-m-control hyp-label" href="/blog/2017/02/sharepoint-quick-tip-hide-an-item-s-field-if-the-value-is-empty/" rel="next"><span class="hyp-sr">Newer post: </span>SharePoint Quick Tip: Hide an item&#39;s field if the value is empty.</a>
+</nav>
+
+</main>
+<footer class="site-footer hyp-small">
+  <p>&copy; 2026 P. R. Manjee. <a href="/">princerehman.com</a> &middot; <a href="/blog/feed.xml">RSS feed</a></p>
+</footer>
+<button class="hyp-prism-trigger hyp-m-control" type="button" id="prism-trigger" aria-label="Open Prism control panel" aria-expanded="false">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.5 21 19.5H3Z"/><path d="M9.2 13.2h5.6"/><path d="M7.6 16.4h8.8" opacity=".45"/></svg>
+</button>
+<div id="prism-root" data-react="/blog/assets/hyperreal-3d/react.production.min.js" data-react-dom="/blog/assets/hyperreal-3d/react-dom.production.min.js" data-bundle="/blog/assets/hyperreal-3d/bundle.js"></div>
+
+</body>
+</html>

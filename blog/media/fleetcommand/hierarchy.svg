@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, -apple-system, Helvetica Neue, Arial, sans-serif">
+<title id="t">FleetCommand command hierarchy and task flow</title><desc id="d">Left: the ranks from Fleet Admiral (you) to First Mate, Admiral, Captain, Commander and Fighter, each holding one level of the plan. Right: a task is planned, dispatched to a Commander in its own berth and branch, built, checked, reviewed and only then merged to main.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a93b4"/></marker><filter id="s" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#1e2440" flood-opacity=".18"/></filter></defs>
+<rect width="960" height="620" rx="14" fill="#eef1fa"/>
+<text x="40" y="46" text-anchor="start" font-size="19" font-weight="700" fill="#1e2440">Who holds what</text>
+<g filter="url(#s)"><path d="M35 65h360l5 5v62h-360l-5-5z" fill="#3a4fd8" opacity=".55"/><rect x="40" y="70" width="360" height="62" rx="8" fill="#e3e8fb" stroke="#3a4fd8"/></g>
+<text x="220.0" y="99.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Fleet Admiral</text>
+<text x="220.0" y="121.0" text-anchor="middle" font-size="14" fill="#5b6488">you: accept finished work</text>
+<g filter="url(#s)"><path d="M35 153h360l5 5v62h-360l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="40" y="158" width="360" height="62" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="220.0" y="187.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">First Mate</text>
+<text x="220.0" y="209.0" text-anchor="middle" font-size="14" fill="#5b6488">supervisor: plans, dispatches, reviews</text>
+<path d="M220 132L220 156" stroke="#8a93b4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<g filter="url(#s)"><path d="M35 241h360l5 5v62h-360l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="40" y="246" width="360" height="62" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="220.0" y="275.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Admiral</text>
+<text x="220.0" y="297.0" text-anchor="middle" font-size="14" fill="#5b6488">one Planet (epic)</text>
+<path d="M220 220L220 244" stroke="#8a93b4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<g filter="url(#s)"><path d="M35 329h360l5 5v62h-360l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="40" y="334" width="360" height="62" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="220.0" y="363.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Captain</text>
+<text x="220.0" y="385.0" text-anchor="middle" font-size="14" fill="#5b6488">one Ship (sprint)</text>
+<path d="M220 308L220 332" stroke="#8a93b4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<g filter="url(#s)"><path d="M35 417h360l5 5v62h-360l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="40" y="422" width="360" height="62" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="220.0" y="451.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Commander</text>
+<text x="220.0" y="473.0" text-anchor="middle" font-size="14" fill="#5b6488">one Task, in its own berth</text>
+<path d="M220 396L220 420" stroke="#8a93b4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<g filter="url(#s)"><path d="M35 505h360l5 5v62h-360l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="40" y="510" width="360" height="62" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="220.0" y="539.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Fighter</text>
+<text x="220.0" y="561.0" text-anchor="middle" font-size="14" fill="#5b6488">one Target (work item)</text>
+<path d="M220 484L220 508" stroke="#8a93b4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="520" y="46" text-anchor="start" font-size="19" font-weight="700" fill="#1e2440">How one task travels</text>
+<g filter="url(#s)"><path d="M515 65h400l5 5v62h-400l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="520" y="70" width="400" height="62" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="720.0" y="99.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Plan</text>
+<text x="720.0" y="121.0" text-anchor="middle" font-size="14" fill="#5b6488">First Mate writes the task</text>
+<g filter="url(#s)"><path d="M515 153h400l5 5v62h-400l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="520" y="158" width="400" height="62" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="720.0" y="187.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Dispatch</text>
+<text x="720.0" y="209.0" text-anchor="middle" font-size="14" fill="#5b6488">own worktree + branch</text>
+<path d="M720 132L720 156" stroke="#8a93b4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<g filter="url(#s)"><path d="M515 241h400l5 5v62h-400l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="520" y="246" width="400" height="62" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="720.0" y="275.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Build</text>
+<text x="720.0" y="297.0" text-anchor="middle" font-size="14" fill="#5b6488">Commander and Fighters</text>
+<path d="M720 220L720 244" stroke="#8a93b4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<g filter="url(#s)"><path d="M515 329h400l5 5v62h-400l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="520" y="334" width="400" height="62" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="720.0" y="363.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Check</text>
+<text x="720.0" y="385.0" text-anchor="middle" font-size="14" fill="#5b6488">project&#x27;s check must pass</text>
+<path d="M720 308L720 332" stroke="#8a93b4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<g filter="url(#s)"><path d="M515 417h400l5 5v62h-400l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="520" y="422" width="400" height="62" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="720.0" y="451.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Review</text>
+<text x="720.0" y="473.0" text-anchor="middle" font-size="14" fill="#5b6488">First Mate, then you</text>
+<path d="M720 396L720 420" stroke="#8a93b4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<g filter="url(#s)"><path d="M515 505h400l5 5v62h-400l-5-5z" fill="#1f7a4a" opacity=".55"/><rect x="520" y="510" width="400" height="62" rx="8" fill="#dff3e7" stroke="#1f7a4a"/></g>
+<text x="720.0" y="539.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Merge to main</text>
+<text x="720.0" y="561.0" text-anchor="middle" font-size="14" fill="#5b6488">only accepted work</text>
+<path d="M720 484L720 508" stroke="#8a93b4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+</svg>

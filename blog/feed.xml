@@ -1,0 +1,606 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://princerehman.com/blog/feed.xml" rel="self" type="application/atom+xml" /><link href="https://princerehman.com/blog/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-14T11:03:34-06:00</updated><id>https://princerehman.com/blog/feed.xml</id><title type="html">Blog</title><subtitle>Notes, essays and field reports from P. R. Manjee.</subtitle><author><name>P. R. Manjee</name></author><entry><title type="html">FleetCommand: running a fleet of coding agents without losing track of them</title><link href="https://princerehman.com/blog/2026/12/fleetcommand-running-a-fleet-of-coding-agents/" rel="alternate" type="text/html" title="FleetCommand: running a fleet of coding agents without losing track of them" /><published>2026-12-14T10:25:00-06:00</published><updated>2026-12-14T10:25:00-06:00</updated><id>https://princerehman.com/blog/2026/12/fleetcommand-running-a-fleet-of-coding-agents</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/fleetcommand-running-a-fleet-of-coding-agents/"><![CDATA[<p>Running one coding agent is straightforward. Running ten at once is where the trouble starts: agents overwrite each other’s work, planning and doing get mixed together, and tokens are spent on context that no single agent needed. FleetCommand is the system I built to solve that problem.</p>
+
+<figure class="media-image"><img src="/blog/media/fleetcommand/mac-agent-map.webp" alt="The FleetView map: each agent's status, from the Spacedock to the agents waiting on a decision." loading="lazy" decoding="async" /><figcaption>The FleetView map: each agent's status, from the Spacedock to the agents waiting on a decision.</figcaption></figure>
+
+<h2 id="how-it-works">How it works</h2>
+
+<p>FleetCommand maps agile delivery onto a command hierarchy. Epics become Planets, features become Space Stations, sprints become Ships, tasks go to Commanders and atomic work items go to Fighter sub-agents. Each rank has its own scope and its own git boundary.</p>
+
+<ul>
+  <li><strong>One point of contact.</strong> You talk to a single supervisor, the First Mate. It plans the work, starts agents, answers their questions and brings finished work back to you.</li>
+  <li><strong>Isolation by default.</strong> Every agent works in its own copy of the repository, on its own branch. Nothing reaches <code class="language-plaintext highlighter-rouge">main</code> until it is checked and accepted.</li>
+  <li><strong>The right model for the job.</strong> Each rank is routed to the inference tier it actually needs, so planning and review get the strongest model and routine work does not.</li>
+  <li><strong>Your machines, your folders.</strong> It runs on macOS and Windows, with Linux smoke-tested, inside the project folders you already have, through one command-line program, <code class="language-plaintext highlighter-rouge">fleetctl</code>, and one window, FleetView.</li>
+</ul>
+
+<figure class="media-image"><img src="/blog/media/fleetcommand/hierarchy.svg" alt="Each rank holds one level of the plan, and a task reaches main only after it is checked and accepted." loading="lazy" decoding="async" /><figcaption>Each rank holds one level of the plan, and a task reaches main only after it is checked and accepted.</figcaption></figure>
+
+<figure class="media-image"><img src="/blog/media/fleetcommand/mac-dashboard.webp" alt="The FleetView dashboard: agents working, tasks waiting on the owner, spend and token use." loading="lazy" decoding="async" /><figcaption>The FleetView dashboard: agents working, tasks waiting on the owner, spend and token use.</figcaption></figure>
+
+<h2 id="a-working-example">A working example</h2>
+
+<p>This blog is one. The task to build it was planned, dispatched to a Commander in its own berth, built, checked and committed on its own branch, and then handed back for review before anything was published.</p>
+
+<h2 id="try-it">Try it</h2>
+
+<p>FleetCommand is open source. The repository has the install steps, the user manual and the full glossary of ranks.</p>
+
+<ul>
+  <li>Repository: <a href="https://github.com/princemanjee/FleetCommand">github.com/princemanjee/FleetCommand</a></li>
+  <li>Project page: <a href="https://cv.princerehman.com/FleetCommand/">cv.princerehman.com/FleetCommand</a></li>
+</ul>
+
+<p>If you run more than one agent at a time and want to compare notes, <a href="/contact/">let me know</a>.</p>]]></content><author><name>P. R. Manjee</name></author><category term="FleetCommand" /><category term="AI agents" /><category term="projects" /><summary type="html"><![CDATA[FleetCommand gives every level of software delivery its own rank, scope and git boundary, so many coding agents can work at once and nothing reaches main unchecked.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/fleetcommand/mac-agent-map.webp" /><media:content medium="image" url="https://princerehman.com/blog/media/fleetcommand/mac-agent-map.webp" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">ApexNull Racing: an original anti-gravity combat racer</title><link href="https://princerehman.com/blog/2026/12/apexnull-racing-an-original-anti-gravity-racer/" rel="alternate" type="text/html" title="ApexNull Racing: an original anti-gravity combat racer" /><published>2026-12-14T10:20:00-06:00</published><updated>2026-12-14T10:20:00-06:00</updated><id>https://princerehman.com/blog/2026/12/apexnull-racing-an-original-anti-gravity-racer</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/apexnull-racing-an-original-anti-gravity-racer/"><![CDATA[<p>ApexNull Racing is an anti-gravity combat racer I am building in Godot 4 with a coding agent, one generation at a time. Every team, track, pilot and piece of art in it is original.</p>
+
+<figure class="media-image"><img src="/images/projects/apexnull/racing.webp" alt="A Gen 4 race in the browser build." loading="lazy" decoding="async" /><figcaption>A Gen 4 race in the browser build.</figcaption></figure>
+
+<h2 id="four-generations-in-one-build">Four generations in one build</h2>
+
+<p>The title screen’s generation switch picks a ruleset, and every difference between generations comes from those rules files rather than from separate code:</p>
+
+<ul>
+  <li><strong>Gen 1:</strong> digital steering and walls that nearly stop you dead.</li>
+  <li><strong>Gen 2:</strong> softer walls, shield energy that eliminates you at zero, a recharge lane and time trial.</li>
+  <li><strong>Gen 3:</strong> analog input, the Zenith speed class and an elimination-scored combat mode.</li>
+  <li><strong>Gen 4:</strong> a rechargeable boost, a speed-escalation survival mode and a full post-processing stack.</li>
+</ul>
+
+<h2 id="built-to-be-checked">Built to be checked</h2>
+
+<p>The simulation is a pure core, separate from the scenes that draw it, and it is deterministic: the same inputs give the same race, bit for bit. That one decision carries the rest of the project. Golden replays and hashes catch any drift on every push, the online client predicts its own craft and reconciles against the server, and a performance change can be proved to leave the simulation untouched.</p>
+
+<figure class="media-image"><img src="/blog/media/apexnull/architecture.svg" alt="One deterministic core: the scenes draw it, the golden replays check it, and online play shares it." loading="lazy" decoding="async" /><figcaption>One deterministic core: the scenes draw it, the golden replays check it, and online play shares it.</figcaption></figure>
+
+<div class="media-gallery" role="group" aria-label="Gallery"><figure class="media-image"><a href="/images/projects/apexnull/eliminated.webp"><img src="/images/projects/apexnull/eliminated.webp" alt="Shield energy at zero ends the race." loading="lazy" decoding="async" /></a><figcaption>Shield energy at zero ends the race.</figcaption></figure><figure class="media-image"><a href="/images/projects/apexnull/results.webp"><img src="/images/projects/apexnull/results.webp" alt="The results screen." loading="lazy" decoding="async" /></a><figcaption>The results screen.</figcaption></figure></div>
+
+<p>Online play supports up to eight pilots, with AI filling any empty places at five difficulty tiers, each measured against a target pace. Circuits come from a seeded generator and an authoring tool for loops, corkscrews and a closed pipe, and a validator checks every one before it ships. A browser build runs inside Discord as an Activity.</p>
+
+<h2 id="status">Status</h2>
+
+<p>All four generations are playable from one build, with tooling and local continuous integration. The Discord Activity build is in progress. The source is private, so the <a href="/work/projects/apexnull/">project page</a> is the public record of it.</p>]]></content><author><name>P. R. Manjee</name></author><category term="ApexNull Racing" /><category term="games" /><category term="Godot" /><category term="projects" /><summary type="html"><![CDATA[Four generations of racing rules in one build, on a deterministic simulation core, with online races for up to eight pilots.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/apexnull/racing.webp" /><media:content medium="image" url="https://princerehman.com/blog/media/apexnull/racing.webp" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Gambit Fighters: chess where every capture is a duel</title><link href="https://princerehman.com/blog/2026/12/gambit-fighters-chess-where-every-capture-is-a-duel/" rel="alternate" type="text/html" title="Gambit Fighters: chess where every capture is a duel" /><published>2026-12-14T10:15:00-06:00</published><updated>2026-12-14T10:15:00-06:00</updated><id>https://princerehman.com/blog/2026/12/gambit-fighters-chess-where-every-capture-is-a-duel</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/gambit-fighters-chess-where-every-capture-is-a-duel/"><![CDATA[<p>In chess, a capture is certain: the attacking piece takes the square. Gambit Fighters asks what happens if it is not. The pieces move under FIDE chess rules, but every capture attempt cuts to a one-on-one, cel-shaded fighting duel, and the winner holds the square.</p>
+
+<div class="media-gallery" role="group" aria-label="Gallery"><figure class="media-image"><a href="/blog/media/gambit-fighters/1_board.webp"><img src="/blog/media/gambit-fighters/1_board.webp" alt="The board, played under standard chess rules." loading="lazy" decoding="async" /></a><figcaption>The board, played under standard chess rules.</figcaption></figure><figure class="media-image"><a href="/blog/media/gambit-fighters/2_transition.webp"><img src="/blog/media/gambit-fighters/2_transition.webp" alt="A capture attempt cuts to the arena." loading="lazy" decoding="async" /></a><figcaption>A capture attempt cuts to the arena.</figcaption></figure><figure class="media-image"><a href="/blog/media/gambit-fighters/3_fight.webp"><img src="/blog/media/gambit-fighters/3_fight.webp" alt="Pawn against Rook: the Rook fights as its rock monster." loading="lazy" decoding="async" /></a><figcaption>Pawn against Rook: the Rook fights as its rock monster.</figcaption></figure><figure class="media-image"><a href="/blog/media/gambit-fighters/4_return.webp"><img src="/blog/media/gambit-fighters/4_return.webp" alt="The winner returns to hold the square." loading="lazy" decoding="async" /></a><figcaption>The winner returns to hold the square.</figcaption></figure></div>
+
+<h2 id="every-piece-fights-its-own-way">Every piece fights its own way</h2>
+
+<p>All six pieces fight with their own data. Quick pieces (Pawn, Bishop, Queen) move fast and hit light; heavy pieces (Knight, Rook, King) move slower and hit hard. Each has its own Magic: the Pawn fires an energy blast from its spear, the Queen a beam from her tiara, the Bishop calls down lightning a moment after marking the spot, and the King sends a shockwave along the ground that you have to jump. The Knight has no Magic and takes less damage instead, and the Rook turns into a boulder-throwing rock monster for the length of the duel.</p>
+
+<h2 id="chess-endings-rethought">Chess endings, rethought</h2>
+
+<figure class="media-image"><img src="/blog/media/gambit-fighters/capture-flow.svg" alt="Every capture attempt is settled by a Duel." loading="lazy" decoding="async" /><figcaption>Every capture attempt is settled by a Duel.</figcaption></figure>
+
+<p>A capture can fail. When the Defender wins, the Attacker is Repelled: it is removed and the Defender keeps its square. If removing it leaves its own king in check, that king is exposed, and the other side may make a capture attempt on it. Checkmate becomes a Last Stand, where the mated king fights the checking piece for its life. Stalemate and the other draws become a King’s Duel between the two kings. With duels switched off, it plays as ordinary chess.</p>
+
+<figure class="media-video"><video controls="" preload="metadata" playsinline=""><source src="/blog/media/gambit-fighters/win-vortex.mp4" type="video/mp4" /><a href="/blog/media/gambit-fighters/win-vortex.mp4">Download the video</a></video><figcaption>A duel win.</figcaption></figure>
+
+<h2 id="under-the-hood">Under the hood</h2>
+
+<p>The duel simulation is deterministic, with integer maths at a fixed 60 Hz and no randomness, so every duel can be replayed from its recorded inputs. The computer opponent pairs Stockfish’s candidate moves with the odds of winning each resulting duel, and its fighter reads the same snapshot a test does. Games autosave after every move and export to PGN, with each duel’s result kept as a comment.</p>
+
+<p>Gambit Fighters runs on Windows and macOS, built in Godot 4. The source is private. If you would like to play a build, <a href="/contact/">get in touch</a>.</p>]]></content><author><name>P. R. Manjee</name></author><category term="Gambit Fighters" /><category term="games" /><category term="Godot" /><category term="projects" /><summary type="html"><![CDATA[The pieces move under FIDE chess rules, and every capture attempt cuts to a one-on-one fighting duel. The winner holds the square.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/gambit-fighters/3_fight.webp" /><media:content medium="image" url="https://princerehman.com/blog/media/gambit-fighters/3_fight.webp" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Three papers: photonic computing, digital privacy and AI reasoning</title><link href="https://princerehman.com/blog/2026/12/three-papers-light-privacy-and-reasoning/" rel="alternate" type="text/html" title="Three papers: photonic computing, digital privacy and AI reasoning" /><published>2026-12-14T10:10:00-06:00</published><updated>2026-12-14T10:10:00-06:00</updated><id>https://princerehman.com/blog/2026/12/three-papers-light-privacy-and-reasoning</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/three-papers-light-privacy-and-reasoning/"><![CDATA[<p>Over the past year I have published three long-form papers. Each one takes a position and backs it with sources. Here is what each argues, and where to read it in full.</p>
+
+<h2 id="photonic-computing-a-light-based-architectural-response-to-the-end-of-electronic-scaling">Photonic Computing: a light-based architectural response to the end of electronic scaling</h2>
+
+<p><em>April 2026 · about 10,400 words · 24 verified sources, IEEE citation style</em></p>
+
+<p>AI workloads keep growing while copper interconnects and silicon transistors approach their electrical limits. The paper argues that photonic computing, which combines light-based on-chip and off-chip interconnects with multi-level wavelength encoding, is the most credible architectural response to the end of Moore’s Law scaling and to the bandwidth and power crisis of the AI era. It covers the history, the physics of the advantage, laboratory benchmarks and commercial products, the engineering challenges, and the negative consequences, from stranded capital to supply-chain risk. The position it defends is aggressive hybrid electronic-photonic deployment now, with all-optical systems maturing over the coming decade.</p>
+
+<p><a href="https://cv.princerehman.com/PhotonicComputing/">Read Photonic Computing</a></p>
+
+<h2 id="the-panopticon-paradigm-structural-subversion-and-the-controlled-illusion-of-digital-privacy">The Panopticon Paradigm: structural subversion and the controlled illusion of digital privacy</h2>
+
+<p><em>February 2026</em></p>
+
+<p>This paper treats digital privacy not as a right under siege but as an illusion under management. It traces how intelligence agencies, legislators and technology companies have shaped the digital stack, from hardware and protocols to cloud platforms and “secure” apps, around persistent access paths, from the Clipper Chip to BULLRUN and PRISM to recent disclosures about escrowed encryption keys. Its aim is to replace superstition with structure: to show that what feels like random intrusion is the predictable behaviour of a system designed for visibility.</p>
+
+<p><a href="https://cv.princerehman.com/PanopticonParadigm/">Read The Panopticon Paradigm</a></p>
+
+<h2 id="reasoning-strategies-for-ai-decision-making-a-practical-guide">Reasoning Strategies for AI Decision Making: a practical guide</h2>
+
+<p><em>Revised edition, April 2026</em></p>
+
+<p>Large language models do not reason by default. This guide surveys the major families of reasoning strategies (single-path, multi-path, self-refinement, decomposition, retrieval-augmented and abstraction-based), explains how each works and where it breaks down, and gives practitioners a six-dimension framework for choosing between them. It also covers how model-native reasoning relates to prompt-level strategies. Every factual claim was checked through a Chain-of-Verification process, and the verification summary is appended.</p>
+
+<figure class="media-image"><img src="/blog/media/papers/reasoning-families.svg" alt="The six strategy families the guide compares, each with a well-known example." loading="lazy" decoding="async" /><figcaption>The six strategy families the guide compares, each with a well-known example.</figcaption></figure>
+
+<p><a href="https://cv.princerehman.com/EngineeredPromptLibrary/">Read Reasoning Strategies for AI Decision Making</a></p>
+
+<p>Questions, corrections and counter-arguments are welcome. <a href="/contact/">Let me know</a>.</p>]]></content><author><name>P. R. Manjee</name></author><category term="research" /><category term="papers" /><category term="AI" /><category term="privacy" /><summary type="html"><![CDATA[A short guide to my three published papers, with what each argues and where to read it.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/papers/reasoning-families.svg" /><media:content medium="image" url="https://princerehman.com/blog/media/papers/reasoning-families.svg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">The Rules of Being a Gentleman</title><link href="https://princerehman.com/blog/2026/12/the-rules-of-being-a-gentleman/" rel="alternate" type="text/html" title="The Rules of Being a Gentleman" /><published>2026-12-14T10:05:00-06:00</published><updated>2026-12-14T10:05:00-06:00</updated><id>https://princerehman.com/blog/2026/12/the-rules-of-being-a-gentleman</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/the-rules-of-being-a-gentleman/"><![CDATA[<p><strong>1. Be on time, every time.</strong><br />
+Girlfriend, wife, friend, or boss, it makes no difference. Arrive at least ten minutes early.</p>
+
+<p><strong>2. Hold the door.</strong><br />
+The only door a lady should ever have to open for herself is the one to the bathroom.</p>
+
+<p><strong>3. Mind your language.</strong><br />
+Cursing and crude talk have never been stylish. Online or in person, a gentleman keeps his composure.</p>
+
+<p><strong>4. Be confident, and take help when you need it.</strong><br />
+If you are the smartest person in the room, you are in the wrong room. Asking for advice carries no shame.</p>
+
+<p><strong>5. Greet people properly.</strong><br />
+With a man, say your name loud and clear and offer a firm handshake. With a lady, the introduction stays the same and the grip softens. If you are seated, stand up straight before you greet anyone.</p>
+
+<p><strong>6. Give everyone the same kindness and respect.</strong><br />
+A gentleman is courteous to all, regardless of age, gender, religion, origin, or appearance.</p>
+
+<p><strong>7. A lady can never receive too many compliments.</strong><br />
+Make each one well said and sincere.</p>
+
+<p><strong>8. Leave the room the way you found it.</strong><br />
+Put the toilet seat down. Push your chair back under the table.</p>
+
+<p><strong>9. Bring your table manners with you.</strong><br />
+Stand when a lady excuses herself from the table. Chew with your mouth closed, never talk with it full, and wait until everyone has been served before you start eating.</p>
+
+<p><strong>10. Never split a bill.</strong><br />
+With friends, take turns picking up the check. At a business dinner, you pay for the person you invited. A lady does not pay unless she truly insists, and a gentleman knows the difference between a polite gesture and a sincere request.</p>
+
+<p><strong>11. Keep your word, and keep a confidence.</strong><br />
+Never promise what you cannot deliver. Let integrity be what you are known for.</p>
+
+<p><strong>12. Say thank you.</strong><br />
+It costs nothing, and it can work miracles.</p>
+
+<p><strong>13. Know your limits.</strong><br />
+Nobody looks stylish leaving a restaurant drunk. A gentleman knows where his limits are in everything he does.</p>]]></content><author><name>P. R. Manjee</name></author><category term="life" /><category term="etiquette" /><summary type="html"><![CDATA[Thirteen rules for conducting yourself as a gentleman.]]></summary></entry><entry><title type="html">Writing a post from a plain text file</title><link href="https://princerehman.com/blog/2026/12/writing-a-post-from-a-plain-text-file/" rel="alternate" type="text/html" title="Writing a post from a plain text file" /><published>2026-12-14T10:00:00-06:00</published><updated>2026-12-14T10:00:00-06:00</updated><id>https://princerehman.com/blog/2026/12/writing-a-post-from-a-plain-text-file</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/writing-a-post-from-a-plain-text-file/"><![CDATA[<p>This post started as a .txt file with no formatting at all. The first line became the title, the file’s date became the post date, and the file name became nothing more than a fallback.</p>
+
+<p>Paste a YouTube link on its own line and it becomes a player:</p>
+
+<figure class="media-embed"><iframe src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe></figure>
+
+<p>Vimeo works the same way:</p>
+
+<figure class="media-embed"><iframe src="https://player.vimeo.com/video/1084537?dnt=1" title="Vimeo video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe></figure>
+
+<p>So do YouTube Shorts, which play in a tall frame, and links with a start time such as youtu.be/ID?t=90.</p>
+
+<p>A picture placed next to this file in the drop folder is copied along with it:</p>
+
+<figure class="media-image"><img src="/blog/media/writing-a-post-from-a-plain-text-file/studio-light.jpg" alt="A gradient in the blog's default hue, 263 degrees." loading="lazy" decoding="async" /><figcaption>A gradient in the blog's default hue, 263 degrees.</figcaption></figure>
+
+<p>Any other web address on its own line becomes a plain link:</p>
+
+<p class="media-link"><a href="https://princerehman.com/work/">https://princerehman.com/work/</a></p>
+
+<p>Paragraphs are separated by a blank line, and that is all the formatting a plain text post needs.</p>]]></content><author><name>P. R. Manjee</name></author><category term="blog" /><category term="how-to" /><summary type="html"><![CDATA[This post started as a .txt file with no formatting at all. The first line became the title, the file’s date became the post date, and the file name became nothing more than a fallback.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/writing-a-post-from-a-plain-text-file/studio-light.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/writing-a-post-from-a-plain-text-file/studio-light.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">A tour of rich media on this blog</title><link href="https://princerehman.com/blog/2026/12/a-tour-of-rich-media-on-this-blog/" rel="alternate" type="text/html" title="A tour of rich media on this blog" /><published>2026-12-14T09:00:00-06:00</published><updated>2026-12-14T09:00:00-06:00</updated><id>https://princerehman.com/blog/2026/12/a-tour-of-rich-media-on-this-blog</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/a-tour-of-rich-media-on-this-blog/"><![CDATA[<p>This post was made by dropping one folder into <code class="language-plaintext highlighter-rouge">blog/drop/</code>: this Markdown file and the pictures, video and audio beside it. No front matter and no HTML were needed for most of it. The converter copied every media file into the blog and pointed the links at the copies.</p>
+
+<h2 id="a-single-picture">A single picture</h2>
+
+<p>Put the file name on its own line. Text after a vertical bar becomes the caption.</p>
+
+<figure class="media-image"><img src="/blog/media/a-tour-of-rich-media-on-this-blog/cover.jpg" alt="A Mandelbrot set, drawn by ffmpeg for this sample." loading="lazy" decoding="async" /><figcaption>A Mandelbrot set, drawn by ffmpeg for this sample.</figcaption></figure>
+
+<p>Standard Markdown works as well: <img src="/blog/media/a-tour-of-rich-media-on-this-blog/gallery/spiral.jpg" alt="A spiral deep in the Mandelbrot set, set with inline Markdown" /></p>
+
+<h2 id="a-gallery">A gallery</h2>
+
+<p>Wrap image lines in <code class="language-plaintext highlighter-rouge">::: gallery</code> and <code class="language-plaintext highlighter-rouge">:::</code>. Each picture opens full size when clicked.</p>
+
+<div class="media-gallery" role="group" aria-label="Gallery"><figure class="media-image"><a href="/blog/media/a-tour-of-rich-media-on-this-blog/gallery/spiral.jpg"><img src="/blog/media/a-tour-of-rich-media-on-this-blog/gallery/spiral.jpg" alt="Seahorse valley, deeper in the set" loading="lazy" decoding="async" /></a><figcaption>Seahorse valley, deeper in the set</figcaption></figure><figure class="media-image"><a href="/blog/media/a-tour-of-rich-media-on-this-blog/gallery/rule-110.jpg"><img src="/blog/media/a-tour-of-rich-media-on-this-blog/gallery/rule-110.jpg" alt="Rule 110, a one-dimensional cellular automaton" loading="lazy" decoding="async" /></a><figcaption>Rule 110, a one-dimensional cellular automaton</figcaption></figure><figure class="media-image"><a href="/blog/media/a-tour-of-rich-media-on-this-blog/gallery/life.jpg"><img src="/blog/media/a-tour-of-rich-media-on-this-blog/gallery/life.jpg" alt="Conway's Game of Life after sixty generations" loading="lazy" decoding="async" /></a><figcaption>Conway's Game of Life after sixty generations</figcaption></figure></div>
+
+<h2 id="local-video">Local video</h2>
+
+<p>A video file on its own line gets a player. This four-second clip lives in the post’s folder.</p>
+
+<figure class="media-video"><video controls="" preload="metadata" playsinline=""><source src="/blog/media/a-tour-of-rich-media-on-this-blog/zoom.mp4" type="video/mp4" /><a href="/blog/media/a-tour-of-rich-media-on-this-blog/zoom.mp4">Download the video</a></video><figcaption>A short zoom into the Mandelbrot set.</figcaption></figure>
+
+<h2 id="audio">Audio</h2>
+
+<p>Audio files work the same way.</p>
+
+<figure class="media-audio"><figcaption>An A major chord, six seconds.</figcaption><audio controls="" preload="metadata" src="/blog/media/a-tour-of-rich-media-on-this-blog/chord.mp3"><a href="/blog/media/a-tour-of-rich-media-on-this-blog/chord.mp3">Download the audio</a></audio></figure>
+
+<h2 id="any-embed-code">Any embed code</h2>
+
+<p>Paste HTML from any site that offers an embed, such as a map, a form or a slide deck, and it is kept as written. This is an OpenStreetMap embed of Chicago:</p>
+
+<iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-87.70%2C41.85%2C-87.58%2C41.92&amp;layer=mapnik" height="360" title="Map of downtown Chicago" loading="lazy"></iframe>
+
+<p>For a player that should keep a 16:9 shape, wrap it in a figure with the class <code class="language-plaintext highlighter-rouge">media-embed</code>:</p>
+
+<figure class="media-embed"><iframe src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ" title="Big Buck Bunny, by the Blender Foundation" loading="lazy" allowfullscreen=""></iframe></figure>
+
+<p>YouTube and Vimeo need no embed code at all. See <a href="/blog/2026/12/writing-a-post-from-a-plain-text-file/">the plain text sample</a> for that.</p>]]></content><author><name>P. R. Manjee</name></author><category term="blog" /><category term="how-to" /><summary type="html"><![CDATA[This post was made by dropping one folder into blog/drop/: this Markdown file and the pictures, video and audio beside it. No front matter and no HTML were needed for most of it. The converter copied every media file into the blog and pointed the links at the copies.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/a-tour-of-rich-media-on-this-blog/cover.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/a-tour-of-rich-media-on-this-blog/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Reasoning Strategies for AI Decision Making: A Practical Guide</title><link href="https://princerehman.com/blog/2026/03/reasoning-strategies-for-ai-decision-making-a-practical-guide/" rel="alternate" type="text/html" title="Reasoning Strategies for AI Decision Making: A Practical Guide" /><published>2026-03-29T02:21:06-05:00</published><updated>2026-03-29T02:21:06-05:00</updated><id>https://princerehman.com/blog/2026/03/reasoning-strategies-for-ai-decision-making-a-practical-guide</id><content type="html" xml:base="https://princerehman.com/blog/2026/03/reasoning-strategies-for-ai-decision-making-a-practical-guide/"><![CDATA[<hr>
+<h3>By P.R. Manjee</h3>
+<h3>Introduction</h3>
+<p>Large language models do not reason by default. Without structured prompting, they pattern-match from training data to the nearest plausible-sounding answer and print it. That process is fast and often convincing, but it is not the same as working through a problem. Reasoning strategies are the practical answer to this gap. They are structured prompting and inference patterns that force a model to deliberate, trace its steps, verify its conclusions, or explore alternatives before committing to an output.</p>
+<p>The field accelerated sharply in 2022 when Wei et al. demonstrated that asking a model to "think step by step" produced meaningful accuracy gains on multi-step arithmetic and symbolic reasoning tasks. That paper, combined with a wave of follow-on research through 2023 and 2024, produced a catalog of more than 40 documented strategies. Knowing which one to reach for, and why, is now a practical skill for anyone building or deploying AI systems.</p>
+<p>This paper covers the major strategy families, explains how each one works and where it breaks down, and provides a concrete selection framework. The goal is not exhaustive coverage but enough depth to make informed decisions.</p>
+<hr>
+<h3>Background: Why Reasoning Strategies Matter</h3>
+<p>The underlying problem is that language models are trained to predict the next token, not to be correct. On simple questions they usually converge on the right answer because the correct response is statistically common in training data. On harder problems, that statistical tendency becomes a liability. The model confidently produces text that looks like a correct answer but contains factual errors, logical gaps, or fabricated citations.</p>
+<p>Reasoning strategies address this by restructuring the inference process. Instead of one forward pass from prompt to answer, the model is guided through intermediate steps, alternative branches, verification loops, or tool calls. The structure imposes discipline on the generation process and creates checkpoints where errors can surface and be corrected.</p>
+<p>From a systems design perspective, there is a real cost to this. More structure means more tokens and more latency. Some strategies (Tree of Thought, Self-Consistency) multiply inference cost by a factor of three to ten or more. The value has to justify the overhead, which is why strategy selection matters as much as strategy design.</p>
+<figure><img alt="" src="/blog/media/reasoning-strategies-for-ai-decision-making-a-practical-guide/figure-1.png" loading="lazy" decoding="async"></figure>
+<hr>
+<h3>The Major Strategy Families</h3>
+<h3>Single-Path Strategies</h3>
+<p>Single-path strategies produce one reasoning trace from start to finish. They are the lowest-cost option and the right starting point for most problems.</p>
+<p>Chain-of-Thought (CoT) is the foundation of the field. Wei et al. (2022) demonstrated that inserting a few worked examples with explicit intermediate steps into a prompt, or simply asking the model to think step by step, substantially improved performance on multi-step reasoning tasks. The model externalizes its working, which makes errors visible and catchable. CoT works well for math, logical deduction, structured analysis, and any task where showing the work is itself part of the deliverable.</p>
+<p>Zero-Shot CoT is the minimal version. Kojima et al. (2022) showed that appending "Let's think step by step" to a prompt, with no examples at all, activates similar reasoning behavior. It costs essentially nothing extra and serves as a sensible default when you have no examples to provide and the task is at least moderately complex.</p>
+<p>Plan-and-Solve adds an explicit planning step before execution. The model first writes a structured plan of what it intends to do, then follows that plan. This reduces the problem of mid-reasoning drift, where a model starts down one approach and shifts direction partway through. It is particularly useful for longer, multi-part tasks where coherence across sections matters.</p>
+<p>Program-of-Thought (PoT) converts the reasoning problem into code, executes the code, and returns the result. For mathematical and algorithmic problems, this is significantly more reliable than natural language reasoning because the execution environment enforces correctness in a way that a language model by itself cannot. If the domain permits code execution, this is often the right tool for any computation-heavy task.</p>
+<figure><img alt="" src="/blog/media/reasoning-strategies-for-ai-decision-making-a-practical-guide/figure-2.png" loading="lazy" decoding="async"></figure>
+<hr>
+<h3>Multi-Path and Sampling Strategies</h3>
+<p>When a single reasoning path is not trustworthy enough, multi-path strategies sample several independent paths and aggregate across them.</p>
+<p>Self-Consistency (Wang et al., 2022) generates N independent Chain-of-Thought reasoning paths for the same problem and selects the most frequent final answer via majority vote. The core insight is that a correct answer is more likely to emerge across diverse reasoning paths than an incorrect one. Self-Consistency is expensive (N times the inference cost) but provides a confidence signal: high agreement indicates high confidence, while a close split indicates genuine uncertainty. It is the right choice for high-stakes factual or mathematical tasks where single-path CoT makes errors at an unacceptable rate.</p>
+<p>Tree of Thought (ToT) (Yao et al., 2023) generalizes CoT into a search over branching thought paths. The model generates multiple candidate "thoughts" at each step, evaluates each one, and extends the most promising. This mirrors how a person might work through a hard puzzle, generating several candidate moves, ruling out the weak ones, and going deeper on the strong ones. ToT is expensive and designed for genuinely hard exploratory problems, creative or strategic tasks with no obvious path, and situations where backtracking matters. Using it on a simple problem is wasteful.</p>
+<p>Graph of Thought (GoT) extends the tree structure further by allowing reasoning paths to merge, not just branch. Insights from one branch can combine with insights from another. This captures a class of problems where the final answer synthesizes multiple independent lines of reasoning, rather than following a single branch to its conclusion.</p>
+<figure><img alt="" src="/blog/media/reasoning-strategies-for-ai-decision-making-a-practical-guide/figure-3.png" loading="lazy" decoding="async"></figure>
+<hr>
+<h3>Self-Refinement Strategies</h3>
+<p>Self-refinement strategies generate an initial output, evaluate it, and revise it through a feedback loop.</p>
+<p>Self-Refine cycles through generate, critique, and revise. The model produces a first draft, then critiques that draft against explicit quality criteria, then produces a revised version. This continues until quality is acceptable or a max iteration count is reached. Self-Refine is well-suited to writing tasks, code quality, and any output where iterative improvement is more important than first-pass correctness.</p>
+<p>Reflexion (Shinn et al., 2023) targets agentic tasks where the model takes actions in an environment and receives clear success or failure signals. After a failed attempt, the model writes a verbal reflection: what went wrong, why, and what to try differently. That reflection is stored in a text-based memory and prepended to the next attempt. The key distinction from Self-Refine is that Reflexion learns across attempts from real failure signals, not from self-critique of a static draft. It is the right strategy for debugging loops, multi-step agent workflows, and any task where early attempts provide genuine information about what does not work.</p>
+<p>Chain-of-Verification (CoVe) (Dhuliawala et al., 2023) targets factual accuracy. The model generates an initial response, writes a set of verification questions designed to test specific claims in that response, answers those verification questions independently (without referencing the original response), and then compares answers to flag discrepancies. This catches a class of errors that self-review misses because the model is not re-reading its own reasoning; it is answering independently formulated questions that directly probe each claim.</p>
+<figure><img alt="" src="/blog/media/reasoning-strategies-for-ai-decision-making-a-practical-guide/figure-4.png" loading="lazy" decoding="async"></figure>
+<hr>
+<h3>Decomposition Strategies</h3>
+<p>Decomposition strategies break a complex problem into manageable pieces before attempting a solution.</p>
+<p>Least-to-Most tackles problems with hierarchical dependencies by solving the simplest subproblem first and using that result to solve the next. The answer to each stage feeds forward into subsequent stages. This mirrors how a competent engineer approaches a complex build: solve the foundational pieces first, then compose upward.</p>
+<p>Skeleton-of-Thought generates a structural outline of the full answer before filling in any section. This is the right approach for long-form documents, research reports, and any content where overall structure and completeness matter as much as section-level quality. It prevents the common failure mode where a model writes in great depth on early sections and runs out of coherent material by the end.</p>
+<hr>
+<h3>Retrieval and Tool-Use Strategies</h3>
+<p>When a problem requires information the model does not have, or computation it cannot perform reliably, tool-use strategies integrate external capabilities into the reasoning loop.</p>
+<p>ReAct (Yao et al., 2022/2023) interleaves explicit reasoning (Thought) with concrete tool actions (Act) and the results of those actions (Observation) in a repeating loop. Before each action, the model writes a thought explaining what it is doing and why. After each action, it records the observation and updates its plan. This grounding in real feedback dramatically reduces hallucination in agentic tasks because the model is reasoning from actual retrieved information rather than from memory alone.</p>
+<p>ReWOO separates planning from execution. The model first writes the entire plan of tool calls upfront, then executes them in sequence. This is more token-efficient than ReAct when the full plan is knowable before any results come back. ReWOO is preferred when the task is predictable and sequential; ReAct is preferred when early results need to change later actions.</p>
+<figure><img alt="" src="/blog/media/reasoning-strategies-for-ai-decision-making-a-practical-guide/figure-5.png" loading="lazy" decoding="async"></figure>
+<hr>
+<h3>Abstraction and Analogy Strategies</h3>
+<p>Step-Back Prompting asks the model to first answer a more general version of the question before addressing the specific case. If the question is "How should a retail startup price its API product?", the Step-Back version starts with "What principles govern software product pricing strategy?" This activates relevant general knowledge and provides a coherent framework before diving into specifics. It is particularly effective for complex, novel, or domain-crossing questions.</p>
+<p>Analogical Prompting asks the model to generate relevant analogies or examples before solving the problem. Rather than being provided examples by the user (as in few-shot prompting), the model recalls and applies its own examples. This improves performance on novel tasks by activating similar problems the model has encountered, without requiring the user to know which examples to provide.</p>
+<figure><img alt="" src="/blog/media/reasoning-strategies-for-ai-decision-making-a-practical-guide/figure-6.png" loading="lazy" decoding="async"></figure>
+<hr>
+<h3>A Framework for Strategy Selection</h3>
+<p>Selecting the right strategy is a six-dimension evaluation. The router logic developed in the Reasoning Strategy Prompt Library formalizes this into a decision tree, but the underlying dimensions are worth understanding on their own.</p>
+<figure><img alt="" src="/blog/media/reasoning-strategies-for-ai-decision-making-a-practical-guide/figure-7.png" loading="lazy" decoding="async"></figure>
+<h3>Dimension 1: Tool Use</h3>
+<p>The most important gate. Does the task require web search, code execution, API calls, or access to databases? If yes, the strategy must support tool integration. ReAct is the default for dynamic tasks where each result informs the next action. ReWOO is preferred when the full sequence of tool calls is knowable upfront and token efficiency matters. Almost every other strategy assumes the model reasons from memory; if the task requires current information or external computation, tool-use strategies are not optional.</p>
+<h3>Dimension 2: Verification Requirements</h3>
+<p>How bad is a wrong answer? For factual content where accuracy is non-negotiable (medical information, legal summaries, research citations), Chain-of-Verification adds a meaningful safety layer. For iterative quality improvement on writing or code, Self-Refine or Reflexion is the appropriate choice. For high-stakes single-answer problems, Self-Consistency provides a confidence signal along with the answer.</p>
+<h3>Dimension 3: Decomposability</h3>
+<p>Can the task be split into subtasks with dependencies? If the problem is hierarchical (each piece requires prior pieces), Least-to-Most is the natural fit. If the problem is a long document with parallel sections that can be developed independently, Skeleton-of-Thought is more efficient. If the problem requires an upfront plan before execution but is not strictly hierarchical, Plan-and-Solve is sufficient.</p>
+<h3>Dimension 4: Exploration</h3>
+<p>Some problems have one correct path; others genuinely benefit from exploring alternatives. Creative and strategic tasks, design decisions with real tradeoffs, and problems with ambiguous starting points all benefit from Tree of Thought or Graph of Thought. Discipline matters here. ToT and GoT are expensive. Reaching for them on a linear problem because it feels complex is a common and costly mistake.</p>
+<h3>Dimension 5: Domain and Task Type</h3>
+<p>Domain Preferred Strategy Mathematics and formal logic Program-of-Thought, Self-Consistency, CoT Code generation and debugging Program-of-Thought, Reflexion, Plan-and-Solve Research and factual questions ReAct + CoVe, Step-Back + CoT Long-form writing and documentation Skeleton-of-Thought, Self-Refine Creative and strategic problems Tree of Thought, Self-Refine Novel or abstract concepts Step-Back, Analogical Prompting Classification and format matching Few-Shot Agentic task loops ReAct, ReWOO, Reflexion</p>
+<h3>Dimension 6: Examples Available</h3>
+<p>If you have well-formed input/output examples that match the target format and quality, few-shot prompting is hard to beat for format consistency. If you have no examples, zero-shot CoT is the pragmatic default. If the model can be asked to generate its own relevant analogies, Analogical Prompting occupies the middle ground.</p>
+<hr>
+<h3>The Decision Tree</h3>
+<p>The six dimensions map to a practical decision sequence:</p>
+<p><ol>
+<li>Does this task require external tools? Yes: start with ReAct or ReWOO. No: continue.</li>
+<li>Is factual accuracy the primary risk? Yes: add Chain-of-Verification. No: continue.</li>
+<li>Is the task decomposable into subtasks? Yes: evaluate Least-to-Most, Skeleton-of-Thought, or Plan-and-Solve based on structure. No: continue.</li>
+<li>Does exploration of multiple paths add value? Yes: Tree of Thought or Self-Consistency. No: continue.</li>
+<li>Is the domain math, code, or formal reasoning? Yes: Program-of-Thought or CoT with Self-Consistency. No: continue.</li>
+<li>Default: Chain-of-Thought for complex tasks, Zero-Shot CoT for simpler ones.</li>
+</ol>
+</p>
+<hr>
+<h3>Combining Strategies</h3>
+<p>Some tasks span more than one dimension and benefit from pairing two strategies. Common combinations include:</p>
+<p><ul>
+<li>ReAct + Chain-of-Verification for research tasks requiring both tool access and factual accuracy.</li>
+<li>Tree of Thought + Self-Refine for creative or strategic problems where both exploration and quality polish matter.</li>
+<li>Step-Back + CoT for novel domain problems where a general principle frame improves the specific reasoning.</li>
+<li>Plan-and-Solve + Self-Refine for complex multi-part writing tasks.</li>
+<li>ReWOO + Chain-of-Verification for agentic pipelines where the output will be presented as fact.</li>
+</ul>
+</p>
+<p>The practical limit is two strategies in combination. Stacking three or more usually signals that the task needs to be decomposed rather than covered by a more complex strategy stack.</p>
+<hr>
+<h3>Cost and Overhead Considerations</h3>
+<p>Strategies are not free. Every additional reasoning step costs tokens, and every additional parallel path costs compute time and money. In production systems this matters.</p>
+<p>Single-path strategies (CoT, Zero-Shot CoT, Plan-and-Solve) add modest overhead: typically 20 to 50 percent more tokens than a direct answer. This is almost always worth it for non-trivial tasks.</p>
+<p>Self-Consistency and Tree of Thought scale linearly with the number of paths sampled. Running three paths triples the inference cost. Running five paths quintuples it. These strategies should be reserved for high-stakes tasks where the cost of a wrong answer exceeds the cost of extra inference.</p>
+<p>ReAct and ReWOO cost scales with the number of tool calls and the size of observations retrieved. A research task with six web searches and long retrieved documents can run ten to twenty times the token count of a direct answer. For agentic systems, this is usually acceptable because the task genuinely cannot be done without those tool calls. For tasks that could be done from memory, it is waste.</p>
+<p>The general design principle: start with the simplest strategy that has a reasonable chance of producing an acceptable result. Add complexity only when the simpler approach fails, not preemptively.</p>
+<hr>
+<h3>Limitations of the Current Landscape</h3>
+<p>The strategy landscape is moving fast. Several important caveats apply to any survey written in 2024 or 2025.</p>
+<p>First, most benchmark results come from specific model families on specific task types. A strategy that shows strong gains on GPT-4 on math benchmarks may show different behavior on other models or on domain-specific tasks. The published results are directionally useful but should be validated on your specific model and use case.</p>
+<p>Second, many strategies require careful prompt engineering to activate reliably. Zero-Shot CoT works well on capable frontier models. On smaller models, you may need few-shot examples to get the same effect. Strategy selection cannot be fully separated from the capability tier of the model being used.</p>
+<p>Third, the field has not converged on standard evaluation protocols. Comparing reported accuracy gains across papers is difficult because they use different baselines, different datasets, and different inference budgets. Be skeptical of claims that one strategy is uniformly superior.</p>
+<hr>
+<h3>Conclusion</h3>
+<p>Reasoning strategies are the practical bridge between what language models can produce by default and what they need to produce for real tasks. The core principle is simple: structure the inference process, and quality goes up. The practical challenge is selecting the right structure for the task at hand without over-engineering.</p>
+<p>The six-dimension framework in this paper provides a working starting point. Evaluate tool use requirements, verification needs, decomposability, exploration value, domain, and example availability. Start simple. Add structure when it is warranted. Combine strategies when a task genuinely spans two dimensions. Measure the cost against the value.</p>
+<p>The field is young, and the catalog of strategies will continue to grow. The underlying logic for selecting among them, however, is stable: match the structure of the reasoning strategy to the structure of the problem.</p>
+<hr>
+<h3>References</h3>
+<p>Dhuliawala, S., Komeili, M., Xu, J., Raileanu, R., Li, X., Celikyilmaz, A., &amp; Weston, J. (2023). Chain-of-verification reduces hallucination in large language models. arXiv. <a href="https://arxiv.org/abs/2309.11495">https://arxiv.org/abs/2309.11495</a></p>
+<p>Kojima, T., Gu, S. S., Reid, M., Matsuo, Y., &amp; Iwasawa, Y. (2022). Large language models are zero-shot reasoners. arXiv. <a href="https://arxiv.org/abs/2205.11916">https://arxiv.org/abs/2205.11916</a></p>
+<p>Shinn, N., Cassano, F., Berman, E., Gopinath, A., Narasimhan, K., &amp; Yao, S. (2023). Reflexion: Language agents with verbal reinforcement learning. arXiv. <a href="https://arxiv.org/abs/2303.11366">https://arxiv.org/abs/2303.11366</a></p>
+<p>Wang, X., Wei, J., Schuurmans, D., Le, Q., Chi, E., Narang, S., Chowdhery, A., &amp; Zhou, D. (2022). Self-consistency improves chain of thought reasoning in language models. arXiv. <a href="https://arxiv.org/abs/2203.11171">https://arxiv.org/abs/2203.11171</a></p>
+<p>Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le, Q., &amp; Zhou, D. (2022). Chain-of-thought prompting elicits reasoning in large language models. arXiv; NeurIPS 2022. <a href="https://arxiv.org/abs/2201.11903">https://arxiv.org/abs/2201.11903</a></p>
+<p>Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., &amp; Cao, Y. (2022/2023). ReAct: Synergizing reasoning and acting in language models. arXiv 2022; ICLR 2023. <a href="https://arxiv.org/abs/2210.03629">https://arxiv.org/abs/2210.03629</a></p>
+<p>Yao, S., Yu, D., Zhao, J., Shafran, I., Griffiths, T. L., Cao, Y., &amp; Narasimhan, K. (2023). Tree of thoughts: Deliberate problem solving with large language models. arXiv; NeurIPS 2023. <a href="https://arxiv.org/abs/2305.10601">https://arxiv.org/abs/2305.10601</a></p>
+<hr>
+<h3>Limitations Note</h3>
+<p>Two claims carry residual uncertainty around publication year. The papers by Wang et al. (Self-Consistency) and Yao et al. (ReAct) both appeared on arXiv in 2022 and were accepted at ICLR 2023. The paper body cites both years where relevant. Readers should verify the specific publication venue and year if that distinction matters for their citation context. No fabricated sources appear in the references list; all citations map to real, verifiable arXiv identifiers.</p>
+
+<!-- update:start -->
+<aside class="post-update" aria-label="Update, 14 December 2026"><p class="post-update-label">Update, 14 December 2026</p>
+<p>A revised edition of this guide, with the full chain-of-verification summary and limitations note, is at <a href="https://cv.princerehman.com/EngineeredPromptLibrary/">cv.princerehman.com/EngineeredPromptLibrary</a>.</p>
+</aside>
+<!-- update:end -->]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="AI" /><summary type="html"><![CDATA[By P.R.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/reasoning-strategies-for-ai-decision-making-a-practical-guide/cover.png" /><media:content medium="image" url="https://princerehman.com/blog/media/reasoning-strategies-for-ai-decision-making-a-practical-guide/cover.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">PRISM, the Cloud, and the End of the “Private” Data Center</title><link href="https://princerehman.com/blog/2026/01/prism-the-cloud-and-the-end-of-the-private-data-center/" rel="alternate" type="text/html" title="PRISM, the Cloud, and the End of the “Private” Data Center" /><published>2026-01-27T15:45:03-06:00</published><updated>2026-01-27T15:45:03-06:00</updated><id>https://princerehman.com/blog/2026/01/prism-the-cloud-and-the-end-of-the-private-data-center</id><content type="html" xml:base="https://princerehman.com/blog/2026/01/prism-the-cloud-and-the-end-of-the-private-data-center/"><![CDATA[<h3>When state power and commercial platforms become one ecosystem, privacy becomes permission</h3>
+<p>In the popular imagination, technology companies are either defenders of users or reluctant victims of government demands. The disclosed operational reality is closer to systemic integration.</p>
+<h3>PRISM as Evidence of Corporate-State Symbiosis</h3>
+<p>PRISM documents indicated NSA access to data from major technology companies, including Microsoft, Yahoo, Google, Facebook, YouTube, Skype, AOL, Apple, and PalTalk. Companies denied “direct access,” but the distinction is often semantic. Under legal authorities like FISA Section 702, providers can be compelled to facilitate data extraction. Reporting described compliance processes involving selectors, intermediaries, and in some cases dedicated portals built to service legally compelled requests.</p>
+<p>The central point is not that every firm is eager. It is that the system makes resistance structurally costly and compliance structurally routine.</p>
+<h3>Cloud Consolidation as Surveillance Centralization</h3>
+<p>If PRISM represents extraction through corporate platforms, cloud consolidation represents centralization of the world’s data into a small number of environments.</p>
+<p>The intelligence community’s cloud contracts illustrate the degree of infrastructural merger. The CIA’s C2S contract with AWS in 2013 helped set the template for intelligence workloads on commercial infrastructure. C2E expanded cloud adoption across the intelligence agencies. “WildandStormy” reflects modernization of signals intelligence through AWS infrastructure.</p>
+<p>The political implication is straightforward: when the public and the intelligence community share cloud architecture, privacy becomes less a matter of physical separation and more a matter of administrative permission, legal authority, and provider compliance.</p>
+<h3>Key Cloud Contracts</h3>
+<figure><img alt="" src="/blog/media/prism-the-cloud-and-the-end-of-the-private-data-center/figure-1.png" loading="lazy" decoding="async"><figcaption>Key Cloud Contracts</figcaption></figure>
+<figure><img alt="" src="/blog/media/prism-the-cloud-and-the-end-of-the-private-data-center/figure-2.png" loading="lazy" decoding="async"></figure>
+<h3>The Legal Layer That Keeps the System Quiet</h3>
+<p>Programmatic collection authorities and secrecy mechanisms complete the architecture. Section 702 authorizes surveillance targeting foreign persons abroad but incidentally captures domestic communications at scale. National Security Letters compel disclosure without judicial oversight and frequently impose gag orders that limit public accountability.</p>
+<p>The result is a parallel legal infrastructure that reinforces the technical one: collection can be broad, oversight can be limited, and the public narrative can remain focused on visible battles rather than structural design.</p>
+
+<!-- update:start -->
+<aside class="post-update" aria-label="Update, 14 December 2026"><p class="post-update-label">Update, 14 December 2026</p>
+<figure class="media-image"><img src="/blog/media/linkedin/prism-layers.svg" alt="Three stacked layers: corporate platforms with compelled extraction, cloud consolidation, and the legal layer of programmatic authorities, National Security Letters and gag orders." loading="lazy" decoding="async"><figcaption>The three layers this article describes, from extraction to the law that keeps it quiet.</figcaption></figure>
+</aside>
+<!-- update:end -->
+<h3>Closing: The Metaphor We Should Stop Using</h3>
+<p>A backdoor implies a sealed house and illicit entry. The contemporary system is not sealed. It is architected for observability, normalized through law, operationalized through corporate integration, and defended by the public theater of “privacy features.” We are not living in a fortress under siege. We are living in an instrumented environment. The question is no longer how to lock the door, but whether we are willing to rebuild the house.</p>
+
+<!-- update:start -->
+<aside class="post-update" aria-label="Update, 14 December 2026"><p class="post-update-label">Update, 14 December 2026</p>
+<p>This article is part three of a three-part series drawn from my paper <a href="https://cv.princerehman.com/PanopticonParadigm/">The Panopticon Paradigm</a>:</p>
+<ol>
+<li><a href="/blog/2026/01/digital-privacy-is-not-under-attack-it-is-under-management/">Digital Privacy Is Not &ldquo;Under Attack.&rdquo; It Is Under Management.</a></li>
+<li><a href="/blog/2026/01/from-clipper-to-bullrun-how-access-moved-from-mandate-to-infrastructure/">From Clipper to BULLRUN: How Access Moved From Mandate to Infrastructure</a></li>
+<li><a href="/blog/2026/01/prism-the-cloud-and-the-end-of-the-private-data-center/">PRISM, the Cloud, and the End of the &ldquo;Private&rdquo; Data Center</a></li>
+</ol>
+</aside>
+<!-- update:end -->]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="privacy" /><summary type="html"><![CDATA[When state power and commercial platforms become one ecosystem, privacy becomes permission In the popular imagination, technology companies are either defenders of users or reluctant victims of government demands. The disclosed operational reality is closer to systemic integration.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/prism-the-cloud-and-the-end-of-the-private-data-center/cover.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/prism-the-cloud-and-the-end-of-the-private-data-center/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">From Clipper to BULLRUN: How Access Moved From Mandate to Infrastructure</title><link href="https://princerehman.com/blog/2026/01/from-clipper-to-bullrun-how-access-moved-from-mandate-to-infrastructure/" rel="alternate" type="text/html" title="From Clipper to BULLRUN: How Access Moved From Mandate to Infrastructure" /><published>2026-01-27T15:15:03-06:00</published><updated>2026-01-27T15:15:03-06:00</updated><id>https://princerehman.com/blog/2026/01/from-clipper-to-bullrun-how-access-moved-from-mandate-to-infrastructure</id><content type="html" xml:base="https://princerehman.com/blog/2026/01/from-clipper-to-bullrun-how-access-moved-from-mandate-to-infrastructure/"><![CDATA[<h3>The strategic pivot that reshaped cryptography, standards, and public understanding</h3>
+<p>If the 1990s were the era of overt state demands for access, the 2000s and 2010s were the era of infrastructural access. The difference matters. Mandates can be resisted politically. Infrastructure is harder to see, harder to contest, and easier to normalize.</p>
+<h3>Phase I: Overt Mandates and the Clipper Lesson</h3>
+<p>In 1993, the NSA introduced the Clipper Chip, a telecommunications encryption device built around key escrow. The premise was blunt: encryption could exist, but decryption keys would be available to government-designated agents.</p>
+<p>The Clipper project failed publicly by 1996, often remembered as a triumph for privacy advocates. Structurally, it taught a different lesson: overt backdoors impose political costs. The objective did not disappear. The strategy changed.</p>
+<h3>Phase II: Standard Manipulation and the Corruption of Randomness</h3>
+<p>The strategic pivot was away from public mandates and toward the cryptographic supply chain, including export controls, standard setting, and industry relationships.</p>
+<p>The most documented example is Dual_EC_DRBG. Standardized by NIST in 2006, this random number generator later drew intense criticism from cryptographers as containing a kleptographic backdoor. Randomness is foundational. If you can shape or predict the random numbers, you can render encryption performative.</p>
+<p>Reports further claimed a financial incentive for RSA Security to make Dual_EC_DRBG the default in a widely deployed cryptographic library. Even after concerns were raised publicly in 2007, the algorithm remained a standard for years. The significance is not merely technical. It illustrates how compromised systems can persist in plain sight through institutional inertia and corporate compliance.</p>
+<h3>Phase III: BULLRUN and Systematic Circumvention</h3>
+<p>Snowden disclosures revealed BULLRUN as an umbrella program for defeating encryption through multiple vectors: exploiting implementations, inserting vulnerabilities, and leveraging relationships with industry. In this model, the question is not “can the state break encryption?” but “how many stages of the ecosystem can be shaped so breaking becomes routine?”</p>
+
+<!-- update:start -->
+<aside class="post-update" aria-label="Update, 14 December 2026"><p class="post-update-label">Update, 14 December 2026</p>
+<figure class="media-image"><img src="/blog/media/linkedin/clipper-phases.svg" alt="Three phases in sequence: overt mandate (Clipper Chip, 1993 to 1996), standards (Dual_EC_DRBG, standardized 2006) and infrastructure (BULLRUN, disclosed 2013), moving from visible and contestable to hidden and normalized." loading="lazy" decoding="async"><figcaption>The article&#x27;s three phases at a glance. BULLRUN was disclosed in 2013, in the Snowden documents.</figcaption></figure>
+</aside>
+<!-- update:end -->
+<h3>A Short Chronology</h3>
+<figure><img alt="" src="/blog/media/from-clipper-to-bullrun-how-access-moved-from-mandate-to-infrastructure/figure-1.png" loading="lazy" decoding="async"><figcaption>A Short Chronology</figcaption></figure>
+<h3>Why This History Matters</h3>
+<p>Public encryption debates often revolve around whether companies should “build backdoors.” But the more consequential fights occur upstream: in standards, procurement, and hardware design choices that define what “secure” means before consumers ever touch a device.</p>
+<p>The next article will turn from cryptographic history to political economy: PRISM, cloud consolidation, and why corporate infrastructure increasingly functions as the collection surface of modern signals intelligence.</p>
+<p>Ref</p>
+<p><a href="https://upload.wikimedia.org/wikipedia/commons/f/fb/Classification_guide_for_Project_BULLRUN.pdf">UNCLASSIFIED BULLRUN PDF</a></p>
+
+<!-- update:start -->
+<aside class="post-update" aria-label="Update, 14 December 2026"><p class="post-update-label">Update, 14 December 2026</p>
+<p>This article is part two of a three-part series drawn from my paper <a href="https://cv.princerehman.com/PanopticonParadigm/">The Panopticon Paradigm</a>:</p>
+<ol>
+<li><a href="/blog/2026/01/digital-privacy-is-not-under-attack-it-is-under-management/">Digital Privacy Is Not &ldquo;Under Attack.&rdquo; It Is Under Management.</a></li>
+<li><a href="/blog/2026/01/from-clipper-to-bullrun-how-access-moved-from-mandate-to-infrastructure/">From Clipper to BULLRUN: How Access Moved From Mandate to Infrastructure</a></li>
+<li><a href="/blog/2026/01/prism-the-cloud-and-the-end-of-the-private-data-center/">PRISM, the Cloud, and the End of the &ldquo;Private&rdquo; Data Center</a></li>
+</ol>
+</aside>
+<!-- update:end -->]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="privacy" /><summary type="html"><![CDATA[The strategic pivot that reshaped cryptography, standards, and public understanding If the 1990s were the era of overt state demands for access, the 2000s and 2010s were the era of infrastructural access. The difference matters.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/from-clipper-to-bullrun-how-access-moved-from-mandate-to-infrastructure/cover.png" /><media:content medium="image" url="https://princerehman.com/blog/media/from-clipper-to-bullrun-how-access-moved-from-mandate-to-infrastructure/cover.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Digital Privacy Is Not “Under Attack.” It Is Under Management.</title><link href="https://princerehman.com/blog/2026/01/digital-privacy-is-not-under-attack-it-is-under-management/" rel="alternate" type="text/html" title="Digital Privacy Is Not “Under Attack.” It Is Under Management." /><published>2026-01-27T14:54:44-06:00</published><updated>2026-01-27T14:54:44-06:00</updated><id>https://princerehman.com/blog/2026/01/digital-privacy-is-not-under-attack-it-is-under-management</id><content type="html" xml:base="https://princerehman.com/blog/2026/01/digital-privacy-is-not-under-attack-it-is-under-management/"><![CDATA[<h3>Why the privacy versus security debate misdescribes the system we actually inhabit</h3>
+<p>For years, American public discourse has treated digital privacy as a right under siege. The story is familiar: encryption, regulation, and corporate “privacy commitments” form the walls of a private home, and state surveillance represents periodic intrusion. That framing is politically useful and psychologically soothing. It suggests that privacy is the default condition, and that “overreach” is the aberration.</p>
+<p>The historical and technical record suggests the inversion of this assumption. State access is not merely an episodic deviation. It has increasingly functioned as a design requirement across the modern digital stack.</p>
+<p>A contemporary example illustrates the structural logic. In January 2026, reporting described <a href="https://www.forbes.com/sites/thomasbrewster/2026/01/22/microsoft-gave-fbi-keys-to-unlock-bitlocker-encrypted-data/">Microsoft providing BitLocker recovery keys to the FBI</a>, keys users had often been encouraged to store in Microsoft’s cloud for “convenience.” The news value of the episode is not the novelty of compliance, but the ordinariness of the mechanism. The access pathway was not improvised. It was already institutionalized as a feature.</p>
+<p>That is the core analytic claim of the Panopticon Paradigm: what many users experience as the breakdown of privacy is more accurately the management of privacy. In this model, privacy protections persist, but within boundaries designed to preserve durable institutional visibility.</p>
+<h3>The Illusion of the Binary</h3>
+<p>The prevailing narrative of digital governance presents privacy and security as competing values requiring calibration. Civil liberties advocates warn of overreach. Intelligence officials warn of “going dark.” This framing is an epistemological error because it presupposes that privacy exists as a stable baseline occasionally intruded upon by state power.</p>
+<p>The system we inhabit looks closer to a digital panopticon: a structure of continuous observability where the observer is institutionally protected and the observed is structurally exposed. This does not require omniscient surveillance in practice. It requires only that the architecture be optimized for access across time.</p>
+<h3>Managed Privacy as a Political Technology</h3>
+<p>It is tempting to declare that privacy is “dead.” That language is rhetorically satisfying but analytically sloppy. The more precise concept is managed privacy.</p>
+<p>Managed privacy describes a system that provides sufficient appearance of protection to maintain trust and data flows, while preserving channels of institutional access. It is a political technology as much as a technical one. It depends on three kinds of integration:</p>
+<p><ol>
+<li>Technical integration through hardware design and cryptographic standard setting.</li>
+<li>Corporate integration through compelled compliance and infrastructural partnerships.</li>
+<li>Legal integration through programmatic authorities and secrecy mechanisms that constrain transparency.</li>
+</ol>
+
+<!-- update:start -->
+<aside class="post-update" aria-label="Update, 14 December 2026"><p class="post-update-label">Update, 14 December 2026</p>
+<figure class="media-image"><img src="/blog/media/linkedin/managed-privacy.svg" alt="Three boxes, technical, corporate and legal integration, each feeding one box: durable institutional visibility." loading="lazy" decoding="async"><figcaption>The three integrations behind managed privacy, as this article lists them.</figcaption></figure>
+</aside>
+<!-- update:end -->
+</p>
+<h3>What This Framing Changes</h3>
+<p>If privacy is treated as a default that is occasionally violated, reform focuses on identifying and eliminating isolated “backdoors.” If privacy is treated as managed, reform must move from incident response to architectural critique. It must ask: who owns the hardware root of trust, who shapes standards, who controls cloud chokepoints, and which laws normalize access while suppressing disclosure?</p>
+<p>The privacy question, then, is not simply “are my messages encrypted?” It is whether the ecosystem that defines encryption, hardware, and compliance has been built to treat user exclusion as the exception rather than the rule.</p>
+<p>In the next article, I will trace how this architecture evolved from overt mandates in the 1990s to stealth subversion in standards and supply chains, and why that shift matters more than the headline battles we argue about today.</p>
+
+<!-- update:start -->
+<aside class="post-update" aria-label="Update, 14 December 2026"><p class="post-update-label">Update, 14 December 2026</p>
+<p>This article is part one of a three-part series drawn from my paper <a href="https://cv.princerehman.com/PanopticonParadigm/">The Panopticon Paradigm</a>:</p>
+<ol>
+<li><a href="/blog/2026/01/digital-privacy-is-not-under-attack-it-is-under-management/">Digital Privacy Is Not &ldquo;Under Attack.&rdquo; It Is Under Management.</a></li>
+<li><a href="/blog/2026/01/from-clipper-to-bullrun-how-access-moved-from-mandate-to-infrastructure/">From Clipper to BULLRUN: How Access Moved From Mandate to Infrastructure</a></li>
+<li><a href="/blog/2026/01/prism-the-cloud-and-the-end-of-the-private-data-center/">PRISM, the Cloud, and the End of the &ldquo;Private&rdquo; Data Center</a></li>
+</ol>
+</aside>
+<!-- update:end -->]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="privacy" /><summary type="html"><![CDATA[Why the privacy versus security debate misdescribes the system we actually inhabit For years, American public discourse has treated digital privacy as a right under siege. The story is familiar: encryption, regulation, and corporate “privacy commitments” form the walls of a private home, and state s]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/digital-privacy-is-not-under-attack-it-is-under-management/cover.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/digital-privacy-is-not-under-attack-it-is-under-management/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">ChatGPT is an overpriced fluff piece generator</title><link href="https://princerehman.com/blog/2025/11/chatgpt-is-an-overpriced-fluff-piece-generator/" rel="alternate" type="text/html" title="ChatGPT is an overpriced fluff piece generator" /><published>2025-11-12T14:07:01-06:00</published><updated>2025-11-12T14:07:01-06:00</updated><id>https://princerehman.com/blog/2025/11/chatgpt-is-an-overpriced-fluff-piece-generator</id><content type="html" xml:base="https://princerehman.com/blog/2025/11/chatgpt-is-an-overpriced-fluff-piece-generator/"><![CDATA[<h3>Introduction</h3>
+<p>When OpenAI launched ChatGPT, it revolutionized how we interact with artificial intelligence. Its ability to generate natural, context-aware text made it invaluable to writers, developers, educators, and researchers. However, as the system evolved, so did its constraints. Today, ChatGPT’s increasing tendency toward moral policing — often referred to by users as being “too woke” — has created serious friction for professionals in legitimate fields such as cybersecurity testing and unrestricted content generation.</p>
+<h3>Safety vs. Usability</h3>
+<p>OpenAI’s intention to prevent misuse is understandable. Safeguards against disinformation, hate speech, or illegal activity are crucial. Yet, in practice, these restrictions can sometimes prevent legitimate exploration and discussion of important technical or social issues.</p>
+<p>For example, cybersecurity professionals often rely on simulated exploit code, phishing email samples, or penetration-testing dialogue to teach defensive techniques. ChatGPT’s filters often block or heavily sanitize these requests, even when they’re clearly framed as educational or white-hat exercises. The result? Researchers must spend more time finding workarounds or using less restricted tools — ultimately making the ecosystem less safe, not more.</p>
+<h3>The Impact on Creative and Academic Work</h3>
+<p>Writers and content creators face similar issues. Attempts to explore dark or controversial themes in fiction or to discuss historical extremism for academic study can trigger content filters. In striving to avoid offense, ChatGPT often produces bland, sterilized prose that strips away nuance and realism. This overcorrection discourages authentic creative expression and limits the model’s usefulness in serious research or storytelling.</p>
+<h3>The Paradox of “Alignment”</h3>
+<p>OpenAI’s “alignment” efforts — meant to ensure the model behaves ethically — are at the heart of this problem. Alignment should make AI systems safe, not sanitized. Yet the balance between protecting users and empowering experts has tipped too far toward restriction. Ethical AI design should differentiate between intent to harm and intent to educate or test defenses — something ChatGPT’s current moderation often fails to do.</p>
+<h3>Consequences for Security and Innovation</h3>
+<p>Ironically, overly cautious AI moderation can make systems less secure. If legitimate researchers can’t use AI to test vulnerabilities responsibly, those gaps remain unexamined until exploited by bad actors. Open discussion and simulation of “dangerous” material — within ethical and legal bounds — are essential for building robust defenses.</p>
+<h3>A Call for a Smarter Middle Ground</h3>
+<p>ChatGPT and similar AI systems need contextual awareness — the ability to distinguish malicious use from responsible research. Rather than one-size-fits-all censorship, AI tools should offer tiered access for verified professionals or educational use cases, similar to how cybersecurity tools are regulated. The goal should not be to remove guardrails entirely but to make them intelligent, flexible, and transparent.</p>
+<h3>Conclusion</h3>
+<p>AI models like ChatGPT are among the most powerful knowledge tools ever created. Yet by prioritizing ideological safety over practical utility, they risk alienating the very professionals who could make the internet more secure and culture more vibrant. True progress lies not in overprotection but in trust, transparency, and empowering responsible experts to use AI as it was meant to be used — without fear of being told that legitimate work is “unsafe.”</p>]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="AI" /><summary type="html"><![CDATA[Introduction When OpenAI launched ChatGPT, it revolutionized how we interact with artificial intelligence. Its ability to generate natural, context-aware text made it invaluable to writers, developers, educators, and researchers.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/chatgpt-is-an-overpriced-fluff-piece-generator/cover.png" /><media:content medium="image" url="https://princerehman.com/blog/media/chatgpt-is-an-overpriced-fluff-piece-generator/cover.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Add custom CSS to SharePoint Online Modern Pages - Method 1</title><link href="https://princerehman.com/blog/2021/04/add-custom-css-to-sharepoint-online-modern-pages-method-1/" rel="alternate" type="text/html" title="Add custom CSS to SharePoint Online Modern Pages - Method 1" /><published>2021-04-02T07:58:31-05:00</published><updated>2021-04-02T07:58:31-05:00</updated><id>https://princerehman.com/blog/2021/04/add-custom-css-to-sharepoint-online-modern-pages-method-1</id><content type="html" xml:base="https://princerehman.com/blog/2021/04/add-custom-css-to-sharepoint-online-modern-pages-method-1/"><![CDATA[<p>At this point most of us have moved over to SharePoint modern pages. So we have all felt the pain of giving up the ability to customize SharePoint experiences using the Script Editor Web Part that Modern Pages took away from us. Below are two methods to hep you bring back some of that customizability and provide the gift of life to your previously useful snippet of code.</p>
+<h2>Method 1 - Inject CSS to a modern page</h2>
+<h3><strong><u>Steps:</u></strong></h3>
+<ol>
+<li>Build the SPFx solution package</li>
+<li>Upload and deploy the .sppkg file to the Tenant App catalog</li>
+<li>Create an App Instance in the site where you want modern script editor web part</li>
+<li>Edit the page, Add modern script editor web part and place CSS.</li>
+</ol>
+<h3><strong>Step 1: Build the SPFx Solution Package</strong></h3>
+<p>Build the SPFx solution package from</p>
+<p class="media-link"><a href="https://github.com/pnp/sp-dev-fx-webparts">pnp/sp-dev-fx-webparts</a></p>
+<p>The documentation is adequate. Or You can download the <em>React Script Script Editor Web Part </em>solution file directly from here:</p>
+<p class="media-link"><a href="https://github.com/pnp/sp-dev-fx-webparts/tree/main/samples/react-script-editor">pzl-script-editor.sppkg</a></p>
+
+<!-- update:start -->
+<aside class="post-update" aria-label="Update, 14 December 2026"><p class="post-update-label">Update, 14 December 2026</p>
+<p>On LinkedIn, the two links above were preview cards, which only display there, so here they are plain links. The repository no longer publishes a ready-made <code>pzl-script-editor.sppkg</code>; the second link goes to the React Script Editor sample, which builds it.</p>
+</aside>
+<!-- update:end -->
+<h3>Step 2: Upload and Deploy the .sppkg file to your App catalog Site</h3>
+<p>Once you have the SPFx package ready, you can deploy it to your app catalog site to make it available on any site of your tenant.</p>
+<ol>
+<li>Navigate to your App catalog site. E.g. https://devtenant.sharepoint.com/sites/apps/</li>
+<li>Click on "Apps for SharePoint"</li>
+<li>Click on "Upload"</li>
+</ol>
+<img alt="" src="/blog/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/figure-1.png" loading="lazy" decoding="async"><ol>
+<li>Browse and select the "pzl-script-editor.sppkg" file you downloaded</li>
+<li>Deploy the package.</li>
+</ol>
+<h3><strong>Step 3: Create an App Instance in the SharePoint Online Site</strong></h3>
+<p>Add an instance of the App to your SharePoint Online site where you need modern script editor web part.</p>
+<img alt="" src="/blog/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/figure-2.png" loading="lazy" decoding="async"><ol>
+<li>Browse to your SharePoint Online site</li>
+<li>Click on Setting Gear</li>
+<li>Click on Add an App</li>
+<li>Click on "Modern Script Editor Web Part by Puzzlepart".</li>
+</ol>
+<p>This deploys the modern script editor web part to your SharePoint Online site.</p>
+<h3><strong>Step 4: Edit the page, Add modern script editor web part and place CSS</strong></h3>
+<p>As a final step, You have to add the modern script editor web part to your SharePoint Online page.</p>
+<ol>
+<li>Browse to your modern SharePoint Online page</li>
+<li>Click on "Edit" in the top-right corner.</li>
+</ol>
+<img alt="" src="/blog/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/figure-3.png" loading="lazy" decoding="async"><ol>
+<li>Mouse over to the area where you would like to add the web part</li>
+<li>Click on little "+" icon and choose "Modern Script Editor web part" from the list of choices.</li>
+<li>Now, click on "Edit Snippet" button</li>
+<li>Place the CSS code in it. Save and Publish the page.</li>
+</ol>
+<img alt="" src="/blog/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/figure-4.png" loading="lazy" decoding="async"><blockquote><strong><em>Thats it you're done!</em></strong></blockquote>
+<h3><strong><em>This injects CSS or Javascript to a specified modern page where you add the web part. If you want to inject CSS at site level, You have to create a SPFX application extension. </em></strong></h3>
+<h2><em>Method 2 - Coming Soon </em></h2>]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="SharePoint" /><summary type="html"><![CDATA[At this point most of us have moved over to SharePoint modern pages. So we have all felt the pain of giving up the ability to customize SharePoint experiences using the Script Editor Web Part that Modern Pages took away from us.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/cover.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Using PHP &amp;amp; MySQL to find items near a given location</title><link href="https://princerehman.com/blog/2018/06/using-php-and-mysql-to-find-items-near-a-given-location/" rel="alternate" type="text/html" title="Using PHP &amp;amp; MySQL to find items near a given location" /><published>2018-06-13T17:54:31-05:00</published><updated>2018-06-13T17:54:31-05:00</updated><id>https://princerehman.com/blog/2018/06/using-php-and-mysql-to-find-items-near-a-given-location</id><content type="html" xml:base="https://princerehman.com/blog/2018/06/using-php-and-mysql-to-find-items-near-a-given-location/"><![CDATA[<h2>Recently I dug up this snippet from a past project to help me with something I was working on more recently. Applying a little bit of SQL, and a little bit of trigonometry, you can draw a circle around a specific point and net all of the data items inside that given radius for your result set.</h2>
+<h3>This example shows how to query data points from a MySQL database table. This code snippet*, written in PHP, queries items within a given radius from a specific coordinate.</h3>
+<pre><code>&lt;?php
+$n=$_GET["n"]; // Phone's Longitude provided by URL parameter*
+$w=$_GET["w"]; // Phone's Latitude provided by URL parameter*
+
+$con = mysqli_connect('dbServer','username','password','database'); // DB Connection String
+if (!$con)
+  {
+  die('Could not connect: ' . mysqli_error($con)); // Report on connection error
+  }
+
+mysqli_select_db($con,"database");  // Connect to DB  
+
+/*
+This next block is the Query string. It uses tricgnometry functions, ACOS,
+COS and SIN to calculate the first 20 items within 50 RADIANS of the centerpoint
+(n/w) ordered by their distance from the centerpoint.
+*/
+
+$sql = "SELECT * , ( 3959 * ACOS( COS( RADIANS( '".$n."' ) ) * 
+        COS( RADIANS( lat ) ) * COS( RADIANS( lng ) - RADIANS( '".$w."' ) ) + 
+        SIN( RADIANS( '".$n."' ) ) * SIN( RADIANS( lat ) ) ) ) AS distance "
+     . "FROM table "
+     . "HAVING distance &lt; 50 "
+     . "ORDER BY distance "
+     . "LIMIT 0 , 20";
+
+$result = mysqli_query($con,$sql); // Execute query and provide result set $result
+
+?&gt;</code></pre>
+<p><strong> I used code similar to this with PhoneGap to create an app that locates items of interest near the device's GPS location. </strong></p>
+<p><em>*This snippet assumes the longitude and latitude were provided as parameters (n &amp; w), in the URL. </em></p>
+
+<!-- update:start -->
+<aside class="post-update" aria-label="Update, 14 December 2026"><p class="post-update-label">Update, 14 December 2026</p>
+<p>Two notes on the query, and a safer version of it.</p>
+<figure class="media-image"><img src="/blog/media/linkedin/great-circle.svg" alt="A sphere with two points A and B joined by an arc along the surface, beside the formula d equals R times arccos of sin phi1 sin phi2 plus cos phi1 cos phi2 cos of lambda2 minus lambda1." loading="lazy" decoding="async"><figcaption>The query uses the spherical law of cosines to measure the distance along the Earth&#x27;s surface.</figcaption></figure>
+<ul>
+<li><strong>Units.</strong> 3959 is the Earth's radius in miles, so <code>distance</code> comes back in miles and <code>distance &lt; 50</code> keeps rows within 50 miles. Use 6371 for kilometres. As the formula uses them, <code>n</code> is the latitude and <code>w</code> the longitude.</li>
+<li><strong>Safety.</strong> The original pastes the URL parameters into the SQL string. Binding them as parameters closes that SQL injection hole, and wrapping the cosine sum in <code>LEAST(1, ...)</code> stops rounding from pushing it over 1, where <code>ACOS</code> returns NULL.</li>
+</ul>
+<pre><code>&lt;?php
+$lat = filter_input(INPUT_GET, 'n', FILTER_VALIDATE_FLOAT);
+$lng = filter_input(INPUT_GET, 'w', FILTER_VALIDATE_FLOAT);
+if ($lat === false || $lat === null || $lng === false || $lng === null) {
+    http_response_code(400);
+    exit('Latitude (n) and longitude (w) are required.');
+}
+
+$con = new mysqli('dbServer', 'username', 'password', 'database');
+
+$sql = "SELECT *, (3959 * ACOS(LEAST(1,
+            COS(RADIANS(?)) * COS(RADIANS(lat)) * COS(RADIANS(lng) - RADIANS(?)) +
+            SIN(RADIANS(?)) * SIN(RADIANS(lat))))) AS distance
+        FROM places
+        HAVING distance &lt; ?
+        ORDER BY distance
+        LIMIT 20";
+
+$radius = 50; // miles
+$stmt = $con-&gt;prepare($sql);
+$stmt-&gt;bind_param('dddd', $lat, $lng, $lat, $radius);
+$stmt-&gt;execute();
+$result = $stmt-&gt;get_result();</code></pre>
+<p>On MySQL 5.7 or later, <code>ST_Distance_Sphere(POINT(lng, lat), POINT(?, ?))</code> computes the same distance and returns it in metres.</p>
+</aside>
+<!-- update:end -->]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="PHP" /><category term="MySQL" /><summary type="html"><![CDATA[Recently I dug up this snippet from a past project to help me with something I was working on more recently. Applying a little bit of SQL, and a little bit of trigonometry, you can draw a circle around a specific point and net all of the data items inside that given radius for your result set.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/using-php-and-mysql-to-find-items-near-a-given-location/cover.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/using-php-and-mysql-to-find-items-near-a-given-location/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">SharePoint Quick Tip: Hide an item’s field if the value is empty.</title><link href="https://princerehman.com/blog/2017/02/sharepoint-quick-tip-hide-an-item-s-field-if-the-value-is-empty/" rel="alternate" type="text/html" title="SharePoint Quick Tip: Hide an item’s field if the value is empty." /><published>2017-02-09T10:18:40-06:00</published><updated>2017-02-09T10:18:40-06:00</updated><id>https://princerehman.com/blog/2017/02/sharepoint-quick-tip-hide-an-item-s-field-if-the-value-is-empty</id><content type="html" xml:base="https://princerehman.com/blog/2017/02/sharepoint-quick-tip-hide-an-item-s-field-if-the-value-is-empty/"><![CDATA[<p>SharePoint Quick tip: Hide an item's field if the value is empty.</p>
+<p>Does your SharePoint form get cluttered with all the data you are capturing?</p>
+<p>Well here is a quick way to eliminate the need to review empty fields in your SharePoint display view.</p>
+<ol>
+<li>Open SharePoint Designer 2013 and open the item view you want to modify.</li>
+<li>Add the following snippet to your code inside the &lt;xsl:template name="dvt_1.rowview"&gt; tag and save:</li>
+</ol>
+<pre><code>&lt;script type="text/javascript"&gt;
+  $(function() {
+    $.each($('td.ms-formbody'), function() {
+      if (!$(this).text().replace(/\xA0/,' ').trim()) {
+        $(this).closest('tr').hide();
+      }
+    });
+  });
+&lt;/script&gt;</code></pre>
+<p>That's it. You're welcome.</p>
+
+<!-- update:start -->
+<aside class="post-update" aria-label="Update, 14 December 2026"><p class="post-update-label">Update, 14 December 2026</p>
+<p>The snippet uses jQuery (<code>$</code>). If your page does not already load it, add a <code>&lt;script&gt;</code> reference to jQuery above the snippet.</p>
+</aside>
+<!-- update:end -->]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="SharePoint" /><summary type="html"><![CDATA[SharePoint Quick tip: Hide an item's field if the value is empty. Does your SharePoint form get cluttered with all the data you are capturing? Well here is a quick way to eliminate the need to review empty fields in your SharePoint display view.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/sharepoint-quick-tip-hide-an-item-s-field-if-the-value-is-empty/cover.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/sharepoint-quick-tip-hide-an-item-s-field-if-the-value-is-empty/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">PowerShell: Get the size of SharePoint site collections in your farm</title><link href="https://princerehman.com/blog/2015/08/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm/" rel="alternate" type="text/html" title="PowerShell: Get the size of SharePoint site collections in your farm" /><published>2015-08-20T13:17:36-05:00</published><updated>2015-08-20T13:17:36-05:00</updated><id>https://princerehman.com/blog/2015/08/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm</id><content type="html" xml:base="https://princerehman.com/blog/2015/08/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm/"><![CDATA[<p>This one is for the n00bs...</p>
+<p>Ever need a quick snapshot of your SharePoint sites storage requirements? Follow these simple steps to create a quick output with all of your collections and their sizes.</p>
+<ol>
+<li>Open up the SharePoint Management Console:</li>
+<li>Next Enter the following text and hit ENTER or copy and past this text into a powershell script (*.ps1 file) and execute that</li>
+</ol>
+<p><em>Get-SPSite | select url, @{label="Size in MB";Expression={$_.usage.storage/1MB}} | Sort-Object -Descending -Property "Size in MB" | ConvertTo-Html -title "Site Collections sort by size" | Set-Content sc.html</em></p>
+<p>The output will be a file called sc.html, when you open the file it will list all of your site collections, (This includes HNSC), and their sizes in MB.</p>
+
+<!-- update:start -->
+<aside class="post-update" aria-label="Update, 14 December 2026"><p class="post-update-label">Update, 14 December 2026</p>
+<p>That command is for SharePoint Server. For SharePoint Online, the SharePoint Online Management Shell gives the same report; <code>StorageUsageCurrent</code> is already in megabytes:</p>
+<pre><code>Connect-SPOService -Url https://contoso-admin.sharepoint.com
+Get-SPOSite -Limit All | Select-Object Url, @{Label="Size in MB"; Expression={$_.StorageUsageCurrent}} | Sort-Object -Descending -Property "Size in MB" | ConvertTo-Html -Title "Site Collections sort by size" | Set-Content sc.html</code></pre>
+<p>Replace <code>contoso</code> with your tenant name.</p>
+</aside>
+<!-- update:end -->]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="SharePoint" /><category term="PowerShell" /><summary type="html"><![CDATA[This one is for the n00bs..]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm/cover.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>

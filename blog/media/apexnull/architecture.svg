@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, -apple-system, Helvetica Neue, Arial, sans-serif">
+<title id="t">ApexNull Racing architecture: one deterministic simulation core</title><desc id="d">Player and AI inputs and a generation ruleset feed a pure, deterministic simulation core. Its state is drawn by Godot scenes, checked by golden replays and hashes on every push, and shared online, where clients predict their own craft and reconcile with the server.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a93b4"/></marker><filter id="s" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#1e2440" flood-opacity=".18"/></filter></defs>
+<rect width="960" height="440" rx="14" fill="#eef1fa"/>
+<g filter="url(#s)"><path d="M35 65h230l5 5v70h-230l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="40" y="70" width="230" height="70" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="155.0" y="103.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Inputs</text>
+<text x="155.0" y="125.0" text-anchor="middle" font-size="14" fill="#5b6488">pilots, AI, replays</text>
+<g filter="url(#s)"><path d="M35 295h230l5 5v70h-230l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="40" y="300" width="230" height="70" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="155.0" y="333.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Ruleset</text>
+<text x="155.0" y="355.0" text-anchor="middle" font-size="14" fill="#5b6488">Gen 1 to Gen 4 files</text>
+<path d="M276 105L362 190" stroke="#8a93b4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M276 335L362 250" stroke="#8a93b4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<g filter="url(#s)"><path d="M363 155h250l5 5v120h-250l-5-5z" fill="#3a4fd8" opacity=".55"/><rect x="368" y="160" width="250" height="120" rx="8" fill="#e3e8fb" stroke="#3a4fd8"/></g>
+<text x="493.0" y="218.0" text-anchor="middle" font-size="20" font-weight="700" fill="#1e2440">Simulation core</text>
+<text x="493.0" y="240.0" text-anchor="middle" font-size="14" fill="#5b6488">pure and deterministic:</text>
+<text x="493.0" y="258.0" text-anchor="middle" font-size="14" fill="#5b6488">same inputs, same race</text>
+<path d="M624 220L690 85" stroke="#8a93b4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<g filter="url(#s)"><path d="M691 45h224l5 5v70h-224l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="696" y="50" width="224" height="70" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="808.0" y="83.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Godot scenes</text>
+<text x="808.0" y="105.0" text-anchor="middle" font-size="14" fill="#5b6488">draw the race</text>
+<path d="M624 220L690 215" stroke="#8a93b4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<g filter="url(#s)"><path d="M691 175h224l5 5v70h-224l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="696" y="180" width="224" height="70" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="808.0" y="213.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Golden replays</text>
+<text x="808.0" y="235.0" text-anchor="middle" font-size="14" fill="#5b6488">hashes checked on every push</text>
+<path d="M624 220L690 345" stroke="#8a93b4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<g filter="url(#s)"><path d="M691 305h224l5 5v70h-224l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="696" y="310" width="224" height="70" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="808.0" y="343.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Online play</text>
+<text x="808.0" y="365.0" text-anchor="middle" font-size="14" fill="#5b6488">predict, then reconcile</text>
+</svg>

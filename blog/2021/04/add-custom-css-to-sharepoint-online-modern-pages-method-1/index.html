@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Add custom CSS to SharePoint Online Modern Pages - Method 1 | Blog</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Add custom CSS to SharePoint Online Modern Pages - Method 1" />
+<meta name="author" content="P. R. Manjee" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="At this point most of us have moved over to SharePoint modern pages. So we have all felt the pain of giving up the ability to customize SharePoint experiences using the Script Editor Web Part that Modern Pages took away from us." />
+<meta name="twitter:description" property="og:description" content="At this point most of us have moved over to SharePoint modern pages. So we have all felt the pain of giving up the ability to customize SharePoint experiences using the Script Editor Web Part that Modern Pages took away from us." />
+<link rel="canonical" href="https://princerehman.com/blog/2021/04/add-custom-css-to-sharepoint-online-modern-pages-method-1/" />
+<meta property="og:url" content="https://princerehman.com/blog/2021/04/add-custom-css-to-sharepoint-online-modern-pages-method-1/" />
+<meta property="og:site_name" content="Blog" />
+<meta property="og:image" content="https://princerehman.com/blog/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/cover.jpg" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2021-04-02T07:58:31-05:00" />
+<meta property="article:modified_time" content="2021-04-02T07:58:31-05:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://princerehman.com/blog/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/cover.jpg" />
+<meta name="twitter:title" content="Add custom CSS to SharePoint Online Modern Pages - Method 1" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"P. R. Manjee"},"dateModified":"2021-04-02T07:58:31-05:00","datePublished":"2021-04-02T07:58:31-05:00","description":"At this point most of us have moved over to SharePoint modern pages. So we have all felt the pain of giving up the ability to customize SharePoint experiences using the Script Editor Web Part that Modern Pages took away from us.","headline":"Add custom CSS to SharePoint Online Modern Pages - Method 1","image":"https://princerehman.com/blog/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/cover.jpg","mainEntityOfPage":{"@type":"WebPage","@id":"https://princerehman.com/blog/2021/04/add-custom-css-to-sharepoint-online-modern-pages-method-1/"},"url":"https://princerehman.com/blog/2021/04/add-custom-css-to-sharepoint-online-modern-pages-method-1/"}</script>
+<!-- End Jekyll SEO tag -->
+
+<link type="application/atom+xml" rel="alternate" href="https://princerehman.com/blog/feed.xml" title="Blog" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog/assets/hyperreal-3d/tokens.css">
+<link rel="stylesheet" href="/blog/assets/hyperreal-3d/bundle.css">
+<link rel="stylesheet" href="/blog/assets/css/blog.css"><script src="/blog/assets/hyperreal-3d/engine.js"></script>
+<script>try { Hyperreal3D.engine.restore(); } catch (e) {}</script>
+<script src="/blog/assets/js/blog.js" defer></script>
+
+</head>
+<body class="hyp-env">
+<header class="site-header">
+  <a class="skip-link hyp-btn hyp-m-control hyp-label" href="#main">Skip to content</a>
+  <nav class="hyp-nav hyp-m-panel site-nav" aria-label="Primary navigation">
+    <a class="hyp-nav-brand hyp-title-3 site-brand" href="/">P. R. Manjee</a>
+    <button class="hyp-btn hyp-btn--secondary hyp-btn--sm hyp-m-control hyp-label nav-toggle" type="button"
+      aria-expanded="false" aria-controls="site-nav-list">Menu</button>
+    <ul class="hyp-nav-list" id="site-nav-list">
+      <li><a class="hyp-nav-link hyp-label" href="/">Home</a></li>
+      <li><a class="hyp-nav-link hyp-label" href="/about/">About</a></li>
+      <li><a class="hyp-nav-link hyp-label" href="/work/">Work</a></li>
+      <li><a class="hyp-nav-link hyp-label" href="/cv/">CV</a></li>
+      <li><a class="hyp-nav-link hyp-label is-selected" href="/blog/" aria-current="true">Blog</a></li>
+      <li><a class="hyp-nav-link hyp-label" href="/contact/">Contact</a></li>
+    </ul>
+    <div class="hyp-nav-actions">
+      <a class="hyp-btn hyp-btn--ghost hyp-btn--sm hyp-m-control hyp-label" href="/blog/feed.xml">RSS</a>
+    </div>
+  </nav>
+  <nav class="blog-subnav" aria-label="Blog sections">
+    <ul class="hyp-tablist hyp-m-field">
+      <li><a class="hyp-tab hyp-label" href="/blog/">Latest</a></li>
+      <li><a class="hyp-tab hyp-label" href="/blog/archive/">Archive</a></li>
+      <li><a class="hyp-tab hyp-label" href="/blog/tags/">Tags</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="site-main" tabindex="-1">
+<article class="hyp-panel hyp-m-panel post" itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="hyp-titlebar hyp-m-titlebar post-head">
+    <div>
+      <h1 class="hyp-titlebar-title hyp-title-1" itemprop="headline">Add custom CSS to SharePoint Online Modern Pages - Method 1</h1>
+      <p class="hyp-small post-meta">
+        <time datetime="2021-04-02T07:58:31-05:00" itemprop="datePublished">2 April 2021</time>
+        &middot; 3 min read
+      </p>
+      <p class="hyp-small post-meta post-origin">Originally published on <a href="https://www.linkedin.com/pulse/add-custom-css-sharepoint-online-modern-pages-1-manjee-ee-mis" rel="noopener">LinkedIn</a> on 2 April 2021.</p>
+    </div>
+  </header>
+  <div class="hyp-panel-body post-body hyp-body" itemprop="articleBody">
+<p>At this point most of us have moved over to SharePoint modern pages. So we have all felt the pain of giving up the ability to customize SharePoint experiences using the Script Editor Web Part that Modern Pages took away from us. Below are two methods to hep you bring back some of that customizability and provide the gift of life to your previously useful snippet of code.</p>
+<h2>Method 1 - Inject CSS to a modern page</h2>
+<h3><strong><u>Steps:</u></strong></h3>
+<ol>
+<li>Build the SPFx solution package</li>
+<li>Upload and deploy the .sppkg file to the Tenant App catalog</li>
+<li>Create an App Instance in the site where you want modern script editor web part</li>
+<li>Edit the page, Add modern script editor web part and place CSS.</li>
+</ol>
+<h3><strong>Step 1: Build the SPFx Solution Package</strong></h3>
+<p>Build the SPFx solution package from</p>
+<p class="media-link"><a href="https://github.com/pnp/sp-dev-fx-webparts">pnp/sp-dev-fx-webparts</a></p>
+<p>The documentation is adequate. Or You can download the <em>React Script Script Editor Web Part </em>solution file directly from here:</p>
+<p class="media-link"><a href="https://github.com/pnp/sp-dev-fx-webparts/tree/main/samples/react-script-editor">pzl-script-editor.sppkg</a></p>
+
+<!-- update:start -->
+<aside class="post-update" aria-label="Update, 14 December 2026"><p class="post-update-label">Update, 14 December 2026</p>
+<p>On LinkedIn, the two links above were preview cards, which only display there, so here they are plain links. The repository no longer publishes a ready-made <code>pzl-script-editor.sppkg</code>; the second link goes to the React Script Editor sample, which builds it.</p>
+</aside>
+<!-- update:end -->
+<h3>Step 2: Upload and Deploy the .sppkg file to your App catalog Site</h3>
+<p>Once you have the SPFx package ready, you can deploy it to your app catalog site to make it available on any site of your tenant.</p>
+<ol>
+<li>Navigate to your App catalog site. E.g. https://devtenant.sharepoint.com/sites/apps/</li>
+<li>Click on "Apps for SharePoint"</li>
+<li>Click on "Upload"</li>
+</ol>
+<img alt="" src="/blog/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/figure-1.png" loading="lazy" decoding="async"><ol>
+<li>Browse and select the "pzl-script-editor.sppkg" file you downloaded</li>
+<li>Deploy the package.</li>
+</ol>
+<h3><strong>Step 3: Create an App Instance in the SharePoint Online Site</strong></h3>
+<p>Add an instance of the App to your SharePoint Online site where you need modern script editor web part.</p>
+<img alt="" src="/blog/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/figure-2.png" loading="lazy" decoding="async"><ol>
+<li>Browse to your SharePoint Online site</li>
+<li>Click on Setting Gear</li>
+<li>Click on Add an App</li>
+<li>Click on "Modern Script Editor Web Part by Puzzlepart".</li>
+</ol>
+<p>This deploys the modern script editor web part to your SharePoint Online site.</p>
+<h3><strong>Step 4: Edit the page, Add modern script editor web part and place CSS</strong></h3>
+<p>As a final step, You have to add the modern script editor web part to your SharePoint Online page.</p>
+<ol>
+<li>Browse to your modern SharePoint Online page</li>
+<li>Click on "Edit" in the top-right corner.</li>
+</ol>
+<img alt="" src="/blog/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/figure-3.png" loading="lazy" decoding="async"><ol>
+<li>Mouse over to the area where you would like to add the web part</li>
+<li>Click on little "+" icon and choose "Modern Script Editor web part" from the list of choices.</li>
+<li>Now, click on "Edit Snippet" button</li>
+<li>Place the CSS code in it. Save and Publish the page.</li>
+</ol>
+<img alt="" src="/blog/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/figure-4.png" loading="lazy" decoding="async"><blockquote><strong><em>Thats it you're done!</em></strong></blockquote>
+<h3><strong><em>This injects CSS or Javascript to a specified modern page where you add the web part. If you want to inject CSS at site level, You have to create a SPFX application extension. </em></strong></h3>
+<h2><em>Method 2 - Coming Soon </em></h2>
+
+  </div>
+  <footer class="post-foot">
+    <ul class="tag-list" aria-label="Tags"><li><a class="hyp-badge hyp-badge--primary hyp-small" href="/blog/tags/#linkedin">LinkedIn</a></li><li><a class="hyp-badge hyp-badge--primary hyp-small" href="/blog/tags/#sharepoint">SharePoint</a></li>
+    </ul>
+  </footer>
+</article>
+<nav class="post-pager" aria-label="More posts"><a class="hyp-btn hyp-btn--secondary hyp-m-control hyp-label" href="/blog/2018/06/using-php-and-mysql-to-find-items-near-a-given-location/" rel="prev"><span class="hyp-sr">Older post: </span>Using PHP &amp; MySQL to find items near a given location</a><a class="hyp-btn hyp-btn--secondary hyp-m-control hyp-label" href="/blog/2025/11/chatgpt-is-an-overpriced-fluff-piece-generator/" rel="next"><span class="hyp-sr">Newer post: </span>ChatGPT is an overpriced fluff piece generator</a>
+</nav>
+
+</main>
+<footer class="site-footer hyp-small">
+  <p>&copy; 2026 P. R. Manjee. <a href="/">princerehman.com</a> &middot; <a href="/blog/feed.xml">RSS feed</a></p>
+</footer>
+<button class="hyp-prism-trigger hyp-m-control" type="button" id="prism-trigger" aria-label="Open Prism control panel" aria-expanded="false">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.5 21 19.5H3Z"/><path d="M9.2 13.2h5.6"/><path d="M7.6 16.4h8.8" opacity=".45"/></svg>
+</button>
+<div id="prism-root" data-react="/blog/assets/hyperreal-3d/react.production.min.js" data-react-dom="/blog/assets/hyperreal-3d/react-dom.production.min.js" data-bundle="/blog/assets/hyperreal-3d/bundle.js"></div>
+
+</body>
+</html>
