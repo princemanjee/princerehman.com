@@ -18,6 +18,8 @@ FleetCommand maps agile delivery onto a command hierarchy. Epics become Planets,
 - **The right model for the job.** Each rank is routed to the inference tier it actually needs, so planning and review get the strongest model and routine work does not.
 - **Your machines, your folders.** It runs on macOS and Windows, with Linux smoke-tested, inside the project folders you already have, through one command-line program, `fleetctl`, and one window, FleetView.
 
+/blog/media/fleetcommand/hierarchy.svg | Each rank holds one level of the plan, and a task reaches main only after it is checked and accepted.
+
 /blog/media/fleetcommand/mac-dashboard.webp | The FleetView dashboard: agents working, tasks waiting on the owner, spend and token use.
 
 ## A working example

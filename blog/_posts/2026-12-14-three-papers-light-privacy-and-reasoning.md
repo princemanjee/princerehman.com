@@ -28,6 +28,8 @@ This paper treats digital privacy not as a right under siege but as an illusion 
 
 Large language models do not reason by default. This guide surveys the major families of reasoning strategies (single-path, multi-path, self-refinement, decomposition, retrieval-augmented and abstraction-based), explains how each works and where it breaks down, and gives practitioners a six-dimension framework for choosing between them. It also covers how model-native reasoning relates to prompt-level strategies. Every factual claim was checked through a Chain-of-Verification process, and the verification summary is appended.
 
+/blog/media/papers/reasoning-families.svg | The six strategy families the guide compares, each with a well-known example.
+
 [Read Reasoning Strategies for AI Decision Making](https://cv.princerehman.com/EngineeredPromptLibrary/)
 
 Questions, corrections and counter-arguments are welcome. [Let me know](/contact/).

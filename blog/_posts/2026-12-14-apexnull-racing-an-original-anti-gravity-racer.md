@@ -22,6 +22,8 @@ The title screen's generation switch picks a ruleset, and every difference betwe
 
 The simulation is a pure core, separate from the scenes that draw it, and it is deterministic: the same inputs give the same race, bit for bit. That one decision carries the rest of the project. Golden replays and hashes catch any drift on every push, the online client predicts its own craft and reconciles against the server, and a performance change can be proved to leave the simulation untouched.
 
+/blog/media/apexnull/architecture.svg | One deterministic core: the scenes draw it, the golden replays check it, and online play shares it.
+
 ::: gallery
 /images/projects/apexnull/eliminated.webp | Shield energy at zero ends the race.
 /images/projects/apexnull/results.webp | The results screen.

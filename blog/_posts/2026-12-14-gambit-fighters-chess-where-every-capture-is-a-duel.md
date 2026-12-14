@@ -20,7 +20,9 @@ All six pieces fight with their own data. Quick pieces (Pawn, Bishop, Queen) mov
 
 ## Chess endings, rethought
 
-A capture can fail. A Repelled attacker that leaves its own king in check exposes that king to a capture attempt. Checkmate becomes a Last Stand, where the mated king fights the checking piece for its life. Stalemate and the other draws become a King's Duel between the two kings. With duels switched off, it plays as ordinary chess.
+/blog/media/gambit-fighters/capture-flow.svg | Every capture attempt is settled by a Duel.
+
+A capture can fail. When the Defender wins, the Attacker is Repelled: it is removed and the Defender keeps its square. If removing it leaves its own king in check, that king is exposed, and the other side may make a capture attempt on it. Checkmate becomes a Last Stand, where the mated king fights the checking piece for its life. Stalemate and the other draws become a King's Duel between the two kings. With duels switched off, it plays as ordinary chess.
 
 /blog/media/gambit-fighters/win-vortex.mp4 | A duel win.
 

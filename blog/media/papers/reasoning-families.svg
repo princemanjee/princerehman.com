@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, -apple-system, Helvetica Neue, Arial, sans-serif">
+<title id="t">Six families of reasoning strategies for language models</title><desc id="d">Single-path, multi-path, self-refinement, decomposition, retrieval-augmented and abstraction-based strategies, each with a one-line description and an example.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a93b4"/></marker><filter id="s" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#1e2440" flood-opacity=".18"/></filter></defs>
+<rect width="960" height="400" rx="14" fill="#eef1fa"/>
+<text x="40" y="46" text-anchor="start" font-size="19" font-weight="700" fill="#1e2440">Reasoning strategy families</text>
+<g filter="url(#s)"><path d="M35 75h270l5 5v110h-270l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="40" y="80" width="270" height="110" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="175.0" y="133.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Single-path</text>
+<text x="175.0" y="155.0" text-anchor="middle" font-size="14" fill="#5b6488">one chain of steps</text>
+<text x="175.0" y="173.0" text-anchor="middle" font-size="14" fill="#5b6488">e.g. chain-of-thought</text>
+<g filter="url(#s)"><path d="M335 75h270l5 5v110h-270l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="340" y="80" width="270" height="110" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="475.0" y="133.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Multi-path</text>
+<text x="475.0" y="155.0" text-anchor="middle" font-size="14" fill="#5b6488">sample several, compare</text>
+<text x="475.0" y="173.0" text-anchor="middle" font-size="14" fill="#5b6488">e.g. self-consistency</text>
+<g filter="url(#s)"><path d="M635 75h270l5 5v110h-270l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="640" y="80" width="270" height="110" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="775.0" y="133.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Self-refinement</text>
+<text x="775.0" y="155.0" text-anchor="middle" font-size="14" fill="#5b6488">draft, critique, revise</text>
+<text x="775.0" y="173.0" text-anchor="middle" font-size="14" fill="#5b6488">e.g. self-refine</text>
+<g filter="url(#s)"><path d="M35 225h270l5 5v110h-270l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="40" y="230" width="270" height="110" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="175.0" y="283.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Decomposition</text>
+<text x="175.0" y="305.0" text-anchor="middle" font-size="14" fill="#5b6488">split into sub-problems</text>
+<text x="175.0" y="323.0" text-anchor="middle" font-size="14" fill="#5b6488">e.g. least-to-most</text>
+<g filter="url(#s)"><path d="M335 225h270l5 5v110h-270l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="340" y="230" width="270" height="110" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="475.0" y="283.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Retrieval-augmented</text>
+<text x="475.0" y="305.0" text-anchor="middle" font-size="14" fill="#5b6488">ground steps in sources</text>
+<text x="475.0" y="323.0" text-anchor="middle" font-size="14" fill="#5b6488">e.g. ReAct</text>
+<g filter="url(#s)"><path d="M635 225h270l5 5v110h-270l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="640" y="230" width="270" height="110" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="775.0" y="283.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Abstraction-based</text>
+<text x="775.0" y="305.0" text-anchor="middle" font-size="14" fill="#5b6488">step back to principles</text>
+<text x="775.0" y="323.0" text-anchor="middle" font-size="14" fill="#5b6488">e.g. step-back prompting</text>
+</svg>
