@@ -155,3 +155,12 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
   .site-header, .site-footer, .post-pager, .hyp-prism-trigger, #prism-root { display: none !important; }
   .hyp-env { background: #fff; }
 }
+
+/* Card details */
+.post-card .hyp-card-body { margin: 0; }
+.post-card .hyp-card-eyebrow, .post-card .hyp-card-title { margin: 0; }
+.post-card { gap: var(--space-3); }
+.hyp-env .post-card .post-card-thumb {
+  display: block; width: calc(100% + 2 * 28px); max-width: none; margin: -28px -28px 4px;
+  aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-card) var(--radius-card) 0 0;
+}

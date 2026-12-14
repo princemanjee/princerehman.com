@@ -136,14 +136,6 @@ export function analyse(name, text) {
     body = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, (s) => (/src=/.test(s) ? s : ""));
   } else {
     const lines = body.split("\n");
-    // Tags line, first or last non-empty line.
-    if (!tags) {
-      const idx = [lines.findIndex((l) => l.trim()), findLastIndex(lines, (l) => l.trim())];
-      for (const i of idx) {
-        const m = i >= 0 && lines[i].match(/^\s*tags?:\s*(.+)$/i);
-        if (m) { tags = m[1].split(/[,;#]/).map((t) => t.trim()).filter(Boolean); lines.splice(i, 1); break; }
-      }
-    }
     if (!title) {
       const i = lines.findIndex((l) => l.trim());
       if (i >= 0) {
@@ -156,6 +148,14 @@ export function analyse(name, text) {
           title = first; lines.splice(i, 1);
         }
         LOCAL_REF.lastIndex = 0;
+      }
+    }
+    // Tags line, first or last non-empty line.
+    if (!tags) {
+      const idx = [lines.findIndex((l) => l.trim()), findLastIndex(lines, (l) => l.trim())];
+      for (const i of idx) {
+        const m = i >= 0 && lines[i].match(/^\s*tags?:\s*(.+)$/i);
+        if (m) { tags = m[1].split(/[,;#]/).map((t) => t.trim()).filter(Boolean); lines.splice(i, 1); break; }
       }
     }
     body = lines.join("\n");

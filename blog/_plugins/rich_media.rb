@@ -187,6 +187,17 @@ module RichMedia
     out.join("\n") + "\n"
   end
 
+  # The first local or remote image a post shows, for cards and og:image.
+  def first_image(content)
+    content.each_line do |line|
+      if (m = line.match(/!\[[^\]]*\]\(([^)\s]+)/)) then return m[1] end
+      if (m = line.match(/<img[^>]+src="([^"]+)"/i)) then return m[1] end
+      parsed = parse(line)
+      return parsed[0] if parsed && parsed[0].match?(IMAGE)
+    end
+    nil
+  end
+
   # Which kinds of media a post carries, for the index cards.
   def kinds(content)
     k = []
@@ -208,5 +219,15 @@ Jekyll::Hooks.register :site, :post_read do |site|
   site.posts.docs.each do |post|
     kinds = RichMedia.kinds(post.content)
     post.data["media_kinds"] = kinds unless kinds.empty? || post.data.key?("media_kinds")
+    # The first picture becomes the card thumbnail and the social image.
+    next if post.data["image"]
+
+    first = RichMedia.first_image(post.content)
+    next unless first
+
+    # Store site-relative ("/media/...") so relative_url and jekyll-seo-tag add /blog once.
+    base = site.config["baseurl"].to_s
+    first = first.delete_prefix(base) if !base.empty? && first.start_with?("#{base}/")
+    post.data["image"] = first
   end
 end

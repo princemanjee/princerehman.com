@@ -22,6 +22,13 @@
     "build:archive": "node scripts/build-archive.mjs",
     "resume:pdf": "node scripts/make-resume-pdf.mjs",
     "deploy": "node scripts/deploy-pages.mjs",
+    "blog:convert": "node scripts/blog.mjs convert",
+    "blog:build": "node scripts/blog.mjs build",
+    "blog:check": "node scripts/blog.mjs check",
+    "blog:serve": "node scripts/blog.mjs serve",
+    "blog:publish": "node scripts/blog.mjs publish",
+    "blog:vendor": "node blog/scripts/vendor-hyperreal.mjs",
+    "test:blog": "node --test blog/scripts/convert-drop.test.mjs",
     "gateway:dev": "cd gateway && npx wrangler dev",
     "gateway:deploy": "cd gateway && npx wrangler deploy"
   },

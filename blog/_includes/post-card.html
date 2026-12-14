@@ -1,5 +1,9 @@
 {%- assign p = include.post -%}
 <article class="hyp-card hyp-m-card post-card">
+  {%- if p.image %}
+  {%- if p.image contains "://" %}{% assign img = p.image %}{% else %}{% assign img = p.image | relative_url %}{% endif %}
+  <img class="post-card-thumb" src="{{ img }}" alt="" loading="lazy" decoding="async">
+  {%- endif %}
   <p class="hyp-card-eyebrow hyp-small"><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%-d %B %Y" }}</time>{% if p.media_kinds %} &middot; {{ p.media_kinds | join: ", " }}{% endif %}</p>
   <h2 class="hyp-card-title hyp-title-3"><a class="stretched" href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></h2>
   <p class="hyp-card-body hyp-body">{% if p.description %}{{ p.description | escape }}{% else %}{{ p.excerpt | strip_html | normalize_whitespace | truncate: 180 }}{% endif %}</p>

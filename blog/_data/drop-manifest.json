@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "items": {
+    "2026-12-14-a-tour-of-rich-media/": {
+      "slug": "a-tour-of-rich-media-on-this-blog",
+      "date": "2026-12-14 09:00:00 -0600",
+      "post": "2026-12-14-a-tour-of-rich-media-on-this-blog.md",
+      "hash": "2edc181a2d97e40e",
+      "media": [
+        "chord.mp3",
+        "cover.jpg",
+        "gallery/life.jpg",
+        "gallery/rule-110.jpg",
+        "gallery/spiral.jpg",
+        "zoom.mp4"
+      ]
+    },
+    "Writing a post from a plain text file.txt": {
+      "slug": "writing-a-post-from-a-plain-text-file",
+      "date": "2026-12-14 10:00:00 -0600",
+      "post": "2026-12-14-writing-a-post-from-a-plain-text-file.md",
+      "hash": "4c2511ce82233ec5",
+      "media": [
+        "studio-light.jpg"
+      ]
+    }
+  }
+}
