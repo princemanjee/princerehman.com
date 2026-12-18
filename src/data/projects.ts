@@ -194,6 +194,15 @@ The hard part is choosing selectors that still match on the next visit. Numbered
     homepageUrl: "https://cv.princerehman.com/TakeDown/",
     order: 5,
   },
+  {
+    slug: "gambit-fighters",
+    name: "Gambit Fighters",
+    kind: "Game",
+    description:
+      "Chess where every capture attempt is settled by a one-on-one fight. The pieces move under FIDE chess rules; when one tries to take another, the game cuts to a side-on 2.5D cel-shaded anime Duel, and the winner holds the square. Built in Godot 4 for Windows and macOS, with a browser build you can play now. The source is private, so the live game is the public record of it.",
+    homepageUrl: "https://gambit.port0.org",
+    order: 6,
+  },
 ];
 
 export const projectsByOrder = [...projects].sort((a, b) => a.order - b.order);

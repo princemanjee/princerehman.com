@@ -77,6 +77,12 @@ export const workMenuGroups: WorkMenuGroup[] = [
         href: "https://cv.princerehman.com/EngineeredPromptLibrary/",
         external: true,
       },
+      {
+        label: "Substack",
+        meta: "All research papers, published",
+        href: "https://princerehman.substack.com",
+        external: true,
+      },
     ],
   },
 ];

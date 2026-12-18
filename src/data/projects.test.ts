@@ -34,4 +34,11 @@ describe("projects data", () => {
   it("builds pages for ApexNull Racing and Element Snip", () => {
     expect(projectsWithPages.map((p) => p.slug).sort()).toEqual(["apexnull", "element-snip"]);
   });
+
+  it("links Gambit Fighters to the live game and never to its private repository", () => {
+    const g = projects.find((p) => p.slug === "gambit-fighters");
+    expect(g?.homepageUrl).toBe("https://gambit.port0.org");
+    expect(g?.repoUrl).toBeUndefined();
+    expect(JSON.stringify(g)).not.toMatch(/github\.com/i);
+  });
 });
