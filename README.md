@@ -25,6 +25,10 @@ Output goes to `dist/`. Preview with `npm run preview`.
 
 Built locally and published to the `gh-pages` branch with `npm run deploy` (no GitHub Actions). Details in [docs/deploy.md](docs/deploy.md).
 
+## Blog
+
+`/blog` is a Jekyll site in [blog/](blog/README.md), themed with the Hyperreal 3D design system. Drop a `.md`, `.txt` or `.html` file (or a folder with media) into `blog/drop/` and run `npm run blog:publish`.
+
 ## Documentation
 
 The [docs/](docs/README.md) library covers how the site is built, its content model (case studies, recent projects, CV data), and deploy.

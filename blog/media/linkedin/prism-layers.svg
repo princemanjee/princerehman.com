@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, -apple-system, Helvetica Neue, Arial, sans-serif">
+<title id="t">Three layers of the instrumented environment</title><desc id="d">Corporate platforms, where PRISM-style compelled extraction happens under Section 702; cloud consolidation, which centralizes data in a few environments shared with the intelligence community; and the legal layer of programmatic authorities, National Security Letters and gag orders that keeps the system quiet.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a93b4"/></marker><filter id="s" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#1e2440" flood-opacity=".18"/></filter></defs>
+<rect width="960" height="340" rx="14" fill="#eef1fa"/>
+<text x="40" y="46" text-anchor="start" font-size="19" font-weight="700" fill="#1e2440">The three layers the article describes</text>
+<g filter="url(#s)"><path d="M35 67h880l5 5v64h-880l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="40" y="72" width="880" height="64" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="480.0" y="102.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Corporate platforms</text>
+<text x="480.0" y="124.0" text-anchor="middle" font-size="14" fill="#5b6488">compelled extraction (PRISM, Section 702)</text>
+<g filter="url(#s)"><path d="M75 153h800l5 5v64h-800l-5-5z" fill="#8a93b4" opacity=".55"/><rect x="80" y="158" width="800" height="64" rx="8" fill="#ffffff" stroke="#8a93b4"/></g>
+<text x="480.0" y="188.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Cloud consolidation</text>
+<text x="480.0" y="210.0" text-anchor="middle" font-size="14" fill="#5b6488">data centralized in a few shared environments</text>
+<g filter="url(#s)"><path d="M115 239h720l5 5v64h-720l-5-5z" fill="#3a4fd8" opacity=".55"/><rect x="120" y="244" width="720" height="64" rx="8" fill="#e3e8fb" stroke="#3a4fd8"/></g>
+<text x="480.0" y="274.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2440">Legal layer</text>
+<text x="480.0" y="296.0" text-anchor="middle" font-size="14" fill="#5b6488">programmatic authorities, NSLs, gag orders</text>
+</svg>

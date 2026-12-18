@@ -1,0 +1,15 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+{% seo %}
+{% feed_meta %}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="{{ '/assets/hyperreal-3d/tokens.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/hyperreal-3d/bundle.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">
+{%- comment -%} Restore the saved Prism look before anything paints. {%- endcomment -%}
+<script src="{{ '/assets/hyperreal-3d/engine.js' | relative_url }}"></script>
+<script>try { Hyperreal3D.engine.restore(); } catch (e) {}</script>
+<script src="{{ '/assets/js/blog.js' | relative_url }}" defer></script>

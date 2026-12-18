@@ -1,0 +1,26 @@
+---
+title: "PowerShell: Get the size of SharePoint site collections in your farm"
+date: 2015-08-20 18:17:36 +0000
+description: "This one is for the n00bs.."
+image: "/media/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm/cover.jpg"
+original_url: "https://www.linkedin.com/pulse/powershell-get-size-sharepoint-site-collections-your-farm-manjee"
+original_site: LinkedIn
+tags: ["LinkedIn", "SharePoint", "PowerShell"]
+---
+<p>This one is for the n00bs...</p>
+<p>Ever need a quick snapshot of your SharePoint sites storage requirements? Follow these simple steps to create a quick output with all of your collections and their sizes.</p>
+<ol>
+<li>Open up the SharePoint Management Console:</li>
+<li>Next Enter the following text and hit ENTER or copy and past this text into a powershell script (*.ps1 file) and execute that</li>
+</ol>
+<p><em>Get-SPSite | select url, @{label="Size in MB";Expression={$_.usage.storage/1MB}} | Sort-Object -Descending -Property "Size in MB" | ConvertTo-Html -title "Site Collections sort by size" | Set-Content sc.html</em></p>
+<p>The output will be a file called sc.html, when you open the file it will list all of your site collections, (This includes HNSC), and their sizes in MB.</p>
+
+<!-- update:start -->
+<aside class="post-update" aria-label="Update, 14 December 2026"><p class="post-update-label">Update, 14 December 2026</p>
+<p>That command is for SharePoint Server. For SharePoint Online, the SharePoint Online Management Shell gives the same report; <code>StorageUsageCurrent</code> is already in megabytes:</p>
+<pre><code>Connect-SPOService -Url https://contoso-admin.sharepoint.com
+Get-SPOSite -Limit All | Select-Object Url, @{Label="Size in MB"; Expression={$_.StorageUsageCurrent}} | Sort-Object -Descending -Property "Size in MB" | ConvertTo-Html -Title "Site Collections sort by size" | Set-Content sc.html</code></pre>
+<p>Replace <code>contoso</code> with your tenant name.</p>
+</aside>
+<!-- update:end -->

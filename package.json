@@ -15,13 +15,20 @@
     "scan:tokens": "node scripts/build-token-usage.mjs",
     "sync:resume": "node scripts/sync-resume.mjs",
     "sync:resume:check": "node scripts/sync-resume.mjs --dry-run --verbose",
-    "test": "npm run test:unit && npm run test:sync",
+    "test": "npm run test:unit && npm run test:sync && npm run test:blog",
     "test:unit": "vitest run",
     "test:watch": "vitest",
     "test:sync": "node --test scripts/sync-resume.test.mjs",
     "build:archive": "node scripts/build-archive.mjs",
     "resume:pdf": "node scripts/make-resume-pdf.mjs",
     "deploy": "node scripts/deploy-pages.mjs",
+    "blog:convert": "node scripts/blog.mjs convert",
+    "blog:build": "node scripts/blog.mjs build",
+    "blog:check": "node scripts/blog.mjs check",
+    "blog:serve": "node scripts/blog.mjs serve",
+    "blog:publish": "node scripts/blog.mjs publish",
+    "blog:vendor": "node blog/scripts/vendor-hyperreal.mjs",
+    "test:blog": "node --test blog/scripts/convert-drop.test.mjs",
     "gateway:dev": "cd gateway && npx wrangler dev",
     "gateway:deploy": "cd gateway && npx wrangler deploy"
   },
@@ -32,6 +39,8 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.0",
     "jsdom": "^29.1.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "typescript": "^5.6.0",
     "vitest": "^4.1.10"
   }

@@ -1,0 +1,64 @@
+---
+title: "Add custom CSS to SharePoint Online Modern Pages - Method 1"
+date: 2021-04-02 12:58:31 +0000
+description: "At this point most of us have moved over to SharePoint modern pages. So we have all felt the pain of giving up the ability to customize SharePoint experiences using the Script Editor Web Part that Modern Pages took away from us."
+image: "/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/cover.jpg"
+original_url: "https://www.linkedin.com/pulse/add-custom-css-sharepoint-online-modern-pages-1-manjee-ee-mis"
+original_site: LinkedIn
+tags: ["LinkedIn", "SharePoint"]
+---
+<p>At this point most of us have moved over to SharePoint modern pages. So we have all felt the pain of giving up the ability to customize SharePoint experiences using the Script Editor Web Part that Modern Pages took away from us. Below are two methods to hep you bring back some of that customizability and provide the gift of life to your previously useful snippet of code.</p>
+<h2>Method 1 - Inject CSS to a modern page</h2>
+<h3><strong><u>Steps:</u></strong></h3>
+<ol>
+<li>Build the SPFx solution package</li>
+<li>Upload and deploy the .sppkg file to the Tenant App catalog</li>
+<li>Create an App Instance in the site where you want modern script editor web part</li>
+<li>Edit the page, Add modern script editor web part and place CSS.</li>
+</ol>
+<h3><strong>Step 1: Build the SPFx Solution Package</strong></h3>
+<p>Build the SPFx solution package from</p>
+<p class="media-link"><a href="https://github.com/pnp/sp-dev-fx-webparts">pnp/sp-dev-fx-webparts</a></p>
+<p>The documentation is adequate. Or You can download the <em>React Script Script Editor Web Part </em>solution file directly from here:</p>
+<p class="media-link"><a href="https://github.com/pnp/sp-dev-fx-webparts/tree/main/samples/react-script-editor">pzl-script-editor.sppkg</a></p>
+
+<!-- update:start -->
+<aside class="post-update" aria-label="Update, 14 December 2026"><p class="post-update-label">Update, 14 December 2026</p>
+<p>On LinkedIn, the two links above were preview cards, which only display there, so here they are plain links. The repository no longer publishes a ready-made <code>pzl-script-editor.sppkg</code>; the second link goes to the React Script Editor sample, which builds it.</p>
+</aside>
+<!-- update:end -->
+<h3>Step 2: Upload and Deploy the .sppkg file to your App catalog Site</h3>
+<p>Once you have the SPFx package ready, you can deploy it to your app catalog site to make it available on any site of your tenant.</p>
+<ol>
+<li>Navigate to your App catalog site. E.g. https://devtenant.sharepoint.com/sites/apps/</li>
+<li>Click on "Apps for SharePoint"</li>
+<li>Click on "Upload"</li>
+</ol>
+<img alt="" src="/blog/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/figure-1.png" loading="lazy" decoding="async"><ol>
+<li>Browse and select the "pzl-script-editor.sppkg" file you downloaded</li>
+<li>Deploy the package.</li>
+</ol>
+<h3><strong>Step 3: Create an App Instance in the SharePoint Online Site</strong></h3>
+<p>Add an instance of the App to your SharePoint Online site where you need modern script editor web part.</p>
+<img alt="" src="/blog/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/figure-2.png" loading="lazy" decoding="async"><ol>
+<li>Browse to your SharePoint Online site</li>
+<li>Click on Setting Gear</li>
+<li>Click on Add an App</li>
+<li>Click on "Modern Script Editor Web Part by Puzzlepart".</li>
+</ol>
+<p>This deploys the modern script editor web part to your SharePoint Online site.</p>
+<h3><strong>Step 4: Edit the page, Add modern script editor web part and place CSS</strong></h3>
+<p>As a final step, You have to add the modern script editor web part to your SharePoint Online page.</p>
+<ol>
+<li>Browse to your modern SharePoint Online page</li>
+<li>Click on "Edit" in the top-right corner.</li>
+</ol>
+<img alt="" src="/blog/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/figure-3.png" loading="lazy" decoding="async"><ol>
+<li>Mouse over to the area where you would like to add the web part</li>
+<li>Click on little "+" icon and choose "Modern Script Editor web part" from the list of choices.</li>
+<li>Now, click on "Edit Snippet" button</li>
+<li>Place the CSS code in it. Save and Publish the page.</li>
+</ol>
+<img alt="" src="/blog/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/figure-4.png" loading="lazy" decoding="async"><blockquote><strong><em>Thats it you're done!</em></strong></blockquote>
+<h3><strong><em>This injects CSS or Javascript to a specified modern page where you add the web part. If you want to inject CSS at site level, You have to create a SPFX application extension. </em></strong></h3>
+<h2><em>Method 2 - Coming Soon </em></h2>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, -apple-system, Helvetica Neue, Arial, sans-serif">
+<title id="t">Great-circle distance between two points on a sphere</title><desc id="d">Two points A and B on a sphere of radius R, at latitudes phi1 and phi2 and longitudes lambda1 and lambda2. The central angle between them, times R, is the distance along the surface: d equals R times arccos of sin phi1 sin phi2 plus cos phi1 cos phi2 cos of lambda2 minus lambda1. R is 3959 for miles or 6371 for kilometres.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a93b4"/></marker><filter id="s" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#1e2440" flood-opacity=".18"/></filter></defs>
+<rect width="960" height="380" rx="14" fill="#eef1fa"/>
+<circle cx="200" cy="200" r="140" fill="#ffffff" stroke="#8a93b4" stroke-width="2"/>
+<ellipse cx="200" cy="200" rx="140" ry="38" fill="none" stroke="#8a93b4" stroke-dasharray="5 5"/>
+<path d="M120 95 Q 215 70 300 140" fill="none" stroke="#3a4fd8" stroke-width="4"/>
+<circle cx="120" cy="95" r="7" fill="#3a4fd8"/>
+<text x="98" y="87" text-anchor="start" font-size="18" font-weight="700" fill="#1e2440">A</text>
+<circle cx="300" cy="140" r="7" fill="#3a4fd8"/>
+<text x="312" y="132" text-anchor="start" font-size="18" font-weight="700" fill="#1e2440">B</text>
+<path d="M200 200L120 95M200 200L300 140" stroke="#5b6488" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="200" cy="200" r="4" fill="#1e2440"/>
+<text x="208" y="220" text-anchor="start" font-size="13" font-weight="400" fill="#5b6488">centre</text>
+<text x="212" y="64" text-anchor="start" font-size="18" font-weight="700" fill="#3a4fd8">d</text>
+<text x="400" y="90" text-anchor="start" font-size="19" font-weight="700" fill="#1e2440">Distance along the surface</text>
+<text x="400" y="140" text-anchor="start" font-size="18" font-weight="400" fill="#1e2440">d = R · arccos( sin φ₁ sin φ₂ + cos φ₁ cos φ₂ cos(λ₂ − λ₁) )</text>
+<text x="400" y="190" text-anchor="start" font-size="15" font-weight="400" fill="#3b4466">φ = latitude, λ = longitude, in radians</text>
+<text x="400" y="220" text-anchor="start" font-size="15" font-weight="400" fill="#3b4466">R = 3959 for miles, 6371 for kilometres</text>
+<text x="400" y="270" text-anchor="start" font-size="15" font-weight="400" fill="#3b4466">The query computes d for every row and keeps</text>
+<text x="400" y="292" text-anchor="start" font-size="15" font-weight="400" fill="#3b4466">the rows where d is under the radius.</text>
+</svg>
