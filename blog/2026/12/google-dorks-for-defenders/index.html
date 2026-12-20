@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Google Dorks for Defenders: Search Your Own Domain Before Someone Else Does | Blog</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Google Dorks for Defenders: Search Your Own Domain Before Someone Else Does" />
+<meta name="author" content="P. R. Manjee" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="What Google dorking is, which operators still work in 2026, and a short monthly routine for finding your own exposed files, logins and keys." />
+<meta name="twitter:description" property="og:description" content="What Google dorking is, which operators still work in 2026, and a short monthly routine for finding your own exposed files, logins and keys." />
+<link rel="canonical" href="https://princerehman.com/blog/2026/12/google-dorks-for-defenders/" />
+<meta property="og:url" content="https://princerehman.com/blog/2026/12/google-dorks-for-defenders/" />
+<meta property="og:site_name" content="Blog" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-20T08:00:00-06:00" />
+<meta property="article:modified_time" content="2026-12-20T08:00:00-06:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Google Dorks for Defenders: Search Your Own Domain Before Someone Else Does" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"P. R. Manjee"},"dateModified":"2026-12-20T08:00:00-06:00","datePublished":"2026-12-20T08:00:00-06:00","description":"What Google dorking is, which operators still work in 2026, and a short monthly routine for finding your own exposed files, logins and keys.","headline":"Google Dorks for Defenders: Search Your Own Domain Before Someone Else Does","mainEntityOfPage":{"@type":"WebPage","@id":"https://princerehman.com/blog/2026/12/google-dorks-for-defenders/"},"url":"https://princerehman.com/blog/2026/12/google-dorks-for-defenders/"}</script>
+<!-- End Jekyll SEO tag -->
+
+<link type="application/atom+xml" rel="alternate" href="https://princerehman.com/blog/feed.xml" title="Blog" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog/assets/hyperreal-3d/tokens.css">
+<link rel="stylesheet" href="/blog/assets/hyperreal-3d/bundle.css">
+<link rel="stylesheet" href="/blog/assets/css/blog.css"><script src="/blog/assets/hyperreal-3d/engine.js"></script>
+<script>try { Hyperreal3D.engine.restore(); } catch (e) {}</script>
+<script src="/blog/assets/js/blog.js" defer></script>
+
+</head>
+<body class="hyp-env">
+<header class="site-header">
+  <a class="skip-link hyp-btn hyp-m-control hyp-label" href="#main">Skip to content</a>
+  <nav class="hyp-nav hyp-m-panel site-nav" aria-label="Primary navigation">
+    <a class="hyp-nav-brand hyp-title-3 site-brand" href="/">P. R. Manjee</a>
+    <button class="hyp-btn hyp-btn--secondary hyp-btn--sm hyp-m-control hyp-label nav-toggle" type="button"
+      aria-expanded="false" aria-controls="site-nav-list">Menu</button>
+    <ul class="hyp-nav-list" id="site-nav-list">
+      <li><a class="hyp-nav-link hyp-label" href="/">Home</a></li>
+      <li><a class="hyp-nav-link hyp-label" href="/about/">About</a></li>
+      <li><a class="hyp-nav-link hyp-label" href="/work/">Work</a></li>
+      <li><a class="hyp-nav-link hyp-label" href="/cv/">CV</a></li>
+      <li><a class="hyp-nav-link hyp-label is-selected" href="/blog/" aria-current="true">Blog</a></li>
+      <li><a class="hyp-nav-link hyp-label" href="/contact/">Contact</a></li>
+    </ul>
+    <div class="hyp-nav-actions">
+      <a class="hyp-btn hyp-btn--ghost hyp-btn--sm hyp-m-control hyp-label" href="/blog/feed.xml">RSS</a>
+    </div>
+  </nav>
+  <nav class="blog-subnav" aria-label="Blog sections">
+    <ul class="hyp-tablist hyp-m-field">
+      <li><a class="hyp-tab hyp-label" href="/blog/">Latest</a></li>
+      <li><a class="hyp-tab hyp-label" href="/blog/archive/">Archive</a></li>
+      <li><a class="hyp-tab hyp-label" href="/blog/tags/">Tags</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="site-main" tabindex="-1">
+<article class="hyp-panel hyp-m-panel post" itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="hyp-titlebar hyp-m-titlebar post-head">
+    <div>
+      <h1 class="hyp-titlebar-title hyp-title-1" itemprop="headline">Google Dorks for Defenders: Search Your Own Domain Before Someone Else Does</h1>
+      <p class="hyp-small post-meta">
+        <time datetime="2026-12-20T08:00:00-06:00" itemprop="datePublished">20 December 2026</time>
+        &middot; 7 min read
+      </p>
+    </div>
+  </header>
+  <div class="hyp-panel-body post-body hyp-body" itemprop="articleBody">
+<p>Most exposures I have cleaned up over the years were not clever attacks. They were a spreadsheet in the wrong folder, a staging site nobody shut down, or a backup file sitting in a web directory. No one broke in. The file was simply public, and a search engine had already indexed it.</p>
+
+<p>That is the whole idea behind Google dorking: a search query that uses advanced operators to narrow results to one site, one file type or one exact phrase. It breaks into nothing. It only surfaces what is already out there. Attackers use it as free reconnaissance that never touches your systems. MITRE ATT&amp;CK even tracks it as its own technique (T1593.002, Search Engines). You cannot block it. What you can do is run the same searches against your own domains first.</p>
+
+<p>Brandefense recently published a thorough guide on this, <a href="https://brandefense.io/knowledge-hub/guides/google-dorking-101/">Google Dorks 101</a>, and it is the best current reference I have seen. Below is my condensed take on it, focused on what a small team can actually run and act on.</p>
+
+<h2 id="a-little-history">A little history</h2>
+
+<p>Johnny Long popularized the technique around 2000 and started cataloguing the queries that became the Google Hacking Database. His word for it, “Googledork,” was aimed at the people who left things exposed, not at Google. He handed the database to OffSec in 2010, and it now lives inside the Exploit Database. The point still holds: the fault is almost always a misconfiguration on our side.</p>
+
+<h2 id="which-operators-still-work">Which operators still work</h2>
+
+<p>Old cheat sheets are full of operators that no longer do anything. Google’s own documentation now lists only a short set:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">"exact phrase"</code>: match a phrase exactly</li>
+  <li><code class="language-plaintext highlighter-rouge">site:</code>: limit results to a domain, subdomain or URL prefix</li>
+  <li><code class="language-plaintext highlighter-rouge">-</code> (minus): exclude a term, or a host such as <code class="language-plaintext highlighter-rouge">-site:www.example.com</code></li>
+  <li><code class="language-plaintext highlighter-rouge">filetype:</code>: limit results to one file type</li>
+  <li><code class="language-plaintext highlighter-rouge">before:</code> and <code class="language-plaintext highlighter-rouge">after:</code>: limit results by last-updated date</li>
+</ul>
+
+<p>Operators like <code class="language-plaintext highlighter-rouge">intitle:</code>, <code class="language-plaintext highlighter-rouge">inurl:</code> and <code class="language-plaintext highlighter-rouge">intext:</code> still show up in the OWASP testing guide and often work, but Google does not document them. Before you rely on one, compare it against the same query without it. If the filtered list is shorter and every result actually matches, it worked that day.</p>
+
+<p>Drop <code class="language-plaintext highlighter-rouge">cache:</code> and <code class="language-plaintext highlighter-rouge">related:</code> entirely. Google retired <code class="language-plaintext highlighter-rouge">related:</code> in 2023 and <code class="language-plaintext highlighter-rouge">cache:</code> in 2024. For an old copy of a page, use the Wayback Machine instead.</p>
+
+<p>Three syntax habits save time:</p>
+
+<ol>
+  <li>No space after the colon. <code class="language-plaintext highlighter-rouge">site:example.com</code> works; <code class="language-plaintext highlighter-rouge">site: example.com</code> does not.</li>
+  <li>Group alternatives with parentheses and <code class="language-plaintext highlighter-rouge">OR</code> in capitals, e.g. <code class="language-plaintext highlighter-rouge">(filetype:sql OR filetype:bak)</code>. If a combined query looks off on Google, split it into one query per file type.</li>
+  <li>Treat every result list as a sample, not an inventory. Google itself says <code class="language-plaintext highlighter-rouge">site:</code> results are not exhaustive.</li>
+</ol>
+
+<h2 id="build-a-dork-one-step-at-a-time">Build a dork one step at a time</h2>
+
+<p>Start broad and narrow down, so you can see what each piece removes.</p>
+
+<ol>
+  <li>
+    <p>This shows what is indexed for the domain and its subdomains:</p>
+
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>This hides the main site so test, staging and old portals stand out:</p>
+
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com -site:www.example.com
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Add <code class="language-plaintext highlighter-rouge">filetype:pdf</code> to keep only PDFs on those hosts:</p>
+
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com -site:www.example.com filetype:pdf
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Add <code class="language-plaintext highlighter-rouge">"confidential"</code> to keep the ones carrying your own marker word:</p>
+
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com -site:www.example.com filetype:pdf "confidential"
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Add <code class="language-plaintext highlighter-rouge">after:2026-11-01</code> to see only what changed since your last check:</p>
+
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com -site:www.example.com filetype:pdf "confidential" after:2026-11-01
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h2 id="my-short-list-to-run-against-your-own-domain">My short list to run against your own domain</h2>
+
+<p>Replace <code class="language-plaintext highlighter-rouge">example.com</code> with a domain you own. Run these only against your own organization, or with written permission. Opening, downloading or logging into something on someone else’s system can be illegal even when the search result is public.</p>
+
+<p><strong>Inventory</strong></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com -site:www.example.com
+site:example.com (inurl:test OR inurl:dev OR inurl:staging)
+</code></pre></div></div>
+
+<p>The first query finds hosts nobody listed. Those are shadow IT, and nobody patches them.</p>
+
+<p><strong>Documents that should not be public</strong></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com filetype:pdf ("confidential" OR "internal use only")
+site:example.com (filetype:xlsx OR filetype:csv)
+"@example.com" filetype:xlsx -site:example.com
+</code></pre></div></div>
+
+<p>The last query finds staff lists sitting on other people’s sites.</p>
+
+<p><strong>Dumps, backups and logs</strong></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com (filetype:sql OR filetype:bak OR filetype:log)
+site:example.com (filetype:zip OR filetype:gz)
+</code></pre></div></div>
+
+<p><strong>Secrets and config</strong></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com filetype:env
+site:example.com "BEGIN RSA PRIVATE KEY"
+site:example.com ("api_key" OR "secret_key")
+</code></pre></div></div>
+
+<p><strong>Login pages and admin panels</strong></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com (inurl:admin OR inurl:wp-login.php OR inurl:phpmyadmin)
+site:example.com (inurl:jenkins OR inurl:grafana OR inurl:kibana)
+</code></pre></div></div>
+
+<p><strong>Listings and error pages</strong></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com intitle:"index of"
+site:example.com ("stack trace" OR "Fatal error")
+</code></pre></div></div>
+
+<p><strong>You, on other sites</strong></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>"example.com" (site:pastebin.com OR site:github.com OR site:trello.com)
+</code></pre></div></div>
+
+<p>An indexed login page is not a leak by itself, but it tells an attacker exactly where to try stolen passwords. Each one should need to be public, and each one should require MFA.</p>
+
+<h2 id="make-it-a-routine-not-a-one-off">Make it a routine, not a one-off</h2>
+
+<p>A dork only pays off when it runs on a schedule, by someone who owns the results. Monthly works for most teams, plus a run after any launch, migration or new file-sharing tool.</p>
+
+<ol>
+  <li><strong>Prepare:</strong> list every domain you own and the marker words you use (project code names, “confidential”).</li>
+  <li><strong>Search:</strong> run the list on Google, then on Bing. Engines crawl at different times, and Bing documents a few extra operators such as <code class="language-plaintext highlighter-rouge">inbody:</code> and <code class="language-plaintext highlighter-rouge">ip:</code>.</li>
+  <li><strong>Record:</strong> one row per hit: date, query, address, type of data, owner, action and date closed.</li>
+  <li><strong>Fix and confirm:</strong> repeat the same query a week later to make sure it is gone.</li>
+</ol>
+
+<p>If you were planning to script this against Google’s Custom Search JSON API, check its status first. Google has closed it to new customers, and existing customers have until January 1, 2027 to move off it.</p>
+
+<h2 id="found-something-fix-it-in-this-order">Found something? Fix it in this order</h2>
+
+<ol>
+  <li><strong>Take the file offline or put it behind a login.</strong> It is the only step that stops new downloads.</li>
+  <li><strong>Rotate every secret it held.</strong> Once a password, key or token has been public, treat it as burned.</li>
+  <li><strong>Check your web server logs</strong> for earlier requests to that address, so you know whether it was taken.</li>
+  <li><strong>Then remove the search result.</strong> Search Console’s Removals tool hides a URL for about six months. It will come back unless the page is gone, password-protected or marked <code class="language-plaintext highlighter-rouge">noindex</code>.</li>
+  <li><strong>Fix the cause:</strong> the upload setting, folder permission or deploy script that published it.</li>
+</ol>
+
+<p>One thing I want to call out because I still see it often: <strong>robots.txt hides nothing.</strong> Google says plainly that it is not a way to keep a page out of results, and the file is public. Listing your sensitive paths there just hands someone a map. Use a login, or <code class="language-plaintext highlighter-rouge">noindex</code> for pages that must stay public.</p>
+
+<h2 id="what-dorking-will-never-show-you">What dorking will never show you</h2>
+
+<p>A clean result is not a clean bill of health. Search engines only show what they have indexed. Three big categories sit outside that view:</p>
+
+<ul>
+  <li><strong>Open services with no page linking to them:</strong> a database port, a forgotten VPN gateway, a test server. A scanner will find these; a search will not.</li>
+  <li>
+    <p><strong>Public code repositories.</strong> MITRE tracks this separately (T1593.003). Use GitHub’s own code search on your org, for example:</p>
+
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>org:your-org path:*.env
+</code></pre></div>    </div>
+  </li>
+  <li><strong>Paste sites, Telegram channels and criminal forums</strong>, where leaked credentials actually travel.</li>
+</ul>
+
+<p>So treat dorking as what it is: a fast, free, manual check. It belongs in your routine next to continuous attack-surface monitoring, not in place of it.</p>
+
+<p>If you want to go deeper, the full <a href="https://brandefense.io/knowledge-hub/guides/google-dorking-101/">Brandefense guide</a> has a 40-query cheat sheet with what each hit means and what to do about it. Pick one domain this week, run the inventory queries, and see what comes back. You may be surprised.</p>
+
+<p><em>Source: <a href="https://brandefense.io/knowledge-hub/guides/google-dorking-101/">Google Dorks 101: Commands and a Cheat Sheet for Defenders</a>, Brandefense Research Team, updated November 2026. Further reading: <a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/01-Conduct_Search_Engine_Discovery_Reconnaissance_for_Information_Leakage/">OWASP WSTG-INFO-01</a>, <a href="https://attack.mitre.org/techniques/T1593/002/">MITRE ATT&amp;CK T1593.002</a>, <a href="https://www.exploit-db.com/google-hacking-database">Google Hacking Database</a>.</em></p>
+
+  </div>
+  <footer class="post-foot">
+    <ul class="tag-list" aria-label="Tags"><li><a class="hyp-badge hyp-badge--primary hyp-small" href="/blog/tags/#security">security</a></li><li><a class="hyp-badge hyp-badge--primary hyp-small" href="/blog/tags/#osint">osint</a></li><li><a class="hyp-badge hyp-badge--primary hyp-small" href="/blog/tags/#defense">defense</a></li>
+    </ul>
+  </footer>
+</article>
+<nav class="post-pager" aria-label="More posts"><a class="hyp-btn hyp-btn--secondary hyp-m-control hyp-label" href="/blog/2026/12/fleetcommand-running-a-fleet-of-coding-agents/" rel="prev"><span class="hyp-sr">Older post: </span>FleetCommand: running a fleet of coding agents without losing track of them</a>
+</nav>
+
+</main>
+<footer class="site-footer hyp-small">
+  <p>&copy; 2026 P. R. Manjee. <a href="/">princerehman.com</a> &middot; <a href="/blog/feed.xml">RSS feed</a></p>
+</footer>
+<button class="hyp-prism-trigger hyp-m-control" type="button" id="prism-trigger" aria-label="Open Prism control panel" aria-expanded="false">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.5 21 19.5H3Z"/><path d="M9.2 13.2h5.6"/><path d="M7.6 16.4h8.8" opacity=".45"/></svg>
+</button>
+<div id="prism-root" data-react="/blog/assets/hyperreal-3d/react.production.min.js" data-react-dom="/blog/assets/hyperreal-3d/react-dom.production.min.js" data-bundle="/blog/assets/hyperreal-3d/bundle.js"></div>
+
+</body>
+</html>

@@ -1,4 +1,172 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://princerehman.com/blog/feed.xml" rel="self" type="application/atom+xml" /><link href="https://princerehman.com/blog/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-18T02:47:06-06:00</updated><id>https://princerehman.com/blog/feed.xml</id><title type="html">Blog</title><subtitle>Notes, essays and field reports from P. R. Manjee.</subtitle><author><name>P. R. Manjee</name></author><entry><title type="html">FleetCommand: running a fleet of coding agents without losing track of them</title><link href="https://princerehman.com/blog/2026/12/fleetcommand-running-a-fleet-of-coding-agents/" rel="alternate" type="text/html" title="FleetCommand: running a fleet of coding agents without losing track of them" /><published>2026-12-14T10:25:00-06:00</published><updated>2026-12-14T10:25:00-06:00</updated><id>https://princerehman.com/blog/2026/12/fleetcommand-running-a-fleet-of-coding-agents</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/fleetcommand-running-a-fleet-of-coding-agents/"><![CDATA[<p>Running one coding agent is straightforward. Running ten at once is where the trouble starts: agents overwrite each other’s work, planning and doing get mixed together, and tokens are spent on context that no single agent needed. FleetCommand is the system I built to solve that problem.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://princerehman.com/blog/feed.xml" rel="self" type="application/atom+xml" /><link href="https://princerehman.com/blog/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-20T08:01:03-06:00</updated><id>https://princerehman.com/blog/feed.xml</id><title type="html">Blog</title><subtitle>Notes, essays and field reports from P. R. Manjee.</subtitle><author><name>P. R. Manjee</name></author><entry><title type="html">Google Dorks for Defenders: Search Your Own Domain Before Someone Else Does</title><link href="https://princerehman.com/blog/2026/12/google-dorks-for-defenders/" rel="alternate" type="text/html" title="Google Dorks for Defenders: Search Your Own Domain Before Someone Else Does" /><published>2026-12-20T08:00:00-06:00</published><updated>2026-12-20T08:00:00-06:00</updated><id>https://princerehman.com/blog/2026/12/google-dorks-for-defenders</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/google-dorks-for-defenders/"><![CDATA[<p>Most exposures I have cleaned up over the years were not clever attacks. They were a spreadsheet in the wrong folder, a staging site nobody shut down, or a backup file sitting in a web directory. No one broke in. The file was simply public, and a search engine had already indexed it.</p>
+
+<p>That is the whole idea behind Google dorking: a search query that uses advanced operators to narrow results to one site, one file type or one exact phrase. It breaks into nothing. It only surfaces what is already out there. Attackers use it as free reconnaissance that never touches your systems. MITRE ATT&amp;CK even tracks it as its own technique (T1593.002, Search Engines). You cannot block it. What you can do is run the same searches against your own domains first.</p>
+
+<p>Brandefense recently published a thorough guide on this, <a href="https://brandefense.io/knowledge-hub/guides/google-dorking-101/">Google Dorks 101</a>, and it is the best current reference I have seen. Below is my condensed take on it, focused on what a small team can actually run and act on.</p>
+
+<h2 id="a-little-history">A little history</h2>
+
+<p>Johnny Long popularized the technique around 2000 and started cataloguing the queries that became the Google Hacking Database. His word for it, “Googledork,” was aimed at the people who left things exposed, not at Google. He handed the database to OffSec in 2010, and it now lives inside the Exploit Database. The point still holds: the fault is almost always a misconfiguration on our side.</p>
+
+<h2 id="which-operators-still-work">Which operators still work</h2>
+
+<p>Old cheat sheets are full of operators that no longer do anything. Google’s own documentation now lists only a short set:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">"exact phrase"</code>: match a phrase exactly</li>
+  <li><code class="language-plaintext highlighter-rouge">site:</code>: limit results to a domain, subdomain or URL prefix</li>
+  <li><code class="language-plaintext highlighter-rouge">-</code> (minus): exclude a term, or a host such as <code class="language-plaintext highlighter-rouge">-site:www.example.com</code></li>
+  <li><code class="language-plaintext highlighter-rouge">filetype:</code>: limit results to one file type</li>
+  <li><code class="language-plaintext highlighter-rouge">before:</code> and <code class="language-plaintext highlighter-rouge">after:</code>: limit results by last-updated date</li>
+</ul>
+
+<p>Operators like <code class="language-plaintext highlighter-rouge">intitle:</code>, <code class="language-plaintext highlighter-rouge">inurl:</code> and <code class="language-plaintext highlighter-rouge">intext:</code> still show up in the OWASP testing guide and often work, but Google does not document them. Before you rely on one, compare it against the same query without it. If the filtered list is shorter and every result actually matches, it worked that day.</p>
+
+<p>Drop <code class="language-plaintext highlighter-rouge">cache:</code> and <code class="language-plaintext highlighter-rouge">related:</code> entirely. Google retired <code class="language-plaintext highlighter-rouge">related:</code> in 2023 and <code class="language-plaintext highlighter-rouge">cache:</code> in 2024. For an old copy of a page, use the Wayback Machine instead.</p>
+
+<p>Three syntax habits save time:</p>
+
+<ol>
+  <li>No space after the colon. <code class="language-plaintext highlighter-rouge">site:example.com</code> works; <code class="language-plaintext highlighter-rouge">site: example.com</code> does not.</li>
+  <li>Group alternatives with parentheses and <code class="language-plaintext highlighter-rouge">OR</code> in capitals, e.g. <code class="language-plaintext highlighter-rouge">(filetype:sql OR filetype:bak)</code>. If a combined query looks off on Google, split it into one query per file type.</li>
+  <li>Treat every result list as a sample, not an inventory. Google itself says <code class="language-plaintext highlighter-rouge">site:</code> results are not exhaustive.</li>
+</ol>
+
+<h2 id="build-a-dork-one-step-at-a-time">Build a dork one step at a time</h2>
+
+<p>Start broad and narrow down, so you can see what each piece removes.</p>
+
+<ol>
+  <li>
+    <p>This shows what is indexed for the domain and its subdomains:</p>
+
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>This hides the main site so test, staging and old portals stand out:</p>
+
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com -site:www.example.com
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Add <code class="language-plaintext highlighter-rouge">filetype:pdf</code> to keep only PDFs on those hosts:</p>
+
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com -site:www.example.com filetype:pdf
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Add <code class="language-plaintext highlighter-rouge">"confidential"</code> to keep the ones carrying your own marker word:</p>
+
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com -site:www.example.com filetype:pdf "confidential"
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Add <code class="language-plaintext highlighter-rouge">after:2026-11-01</code> to see only what changed since your last check:</p>
+
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com -site:www.example.com filetype:pdf "confidential" after:2026-11-01
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h2 id="my-short-list-to-run-against-your-own-domain">My short list to run against your own domain</h2>
+
+<p>Replace <code class="language-plaintext highlighter-rouge">example.com</code> with a domain you own. Run these only against your own organization, or with written permission. Opening, downloading or logging into something on someone else’s system can be illegal even when the search result is public.</p>
+
+<p><strong>Inventory</strong></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com -site:www.example.com
+site:example.com (inurl:test OR inurl:dev OR inurl:staging)
+</code></pre></div></div>
+
+<p>The first query finds hosts nobody listed. Those are shadow IT, and nobody patches them.</p>
+
+<p><strong>Documents that should not be public</strong></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com filetype:pdf ("confidential" OR "internal use only")
+site:example.com (filetype:xlsx OR filetype:csv)
+"@example.com" filetype:xlsx -site:example.com
+</code></pre></div></div>
+
+<p>The last query finds staff lists sitting on other people’s sites.</p>
+
+<p><strong>Dumps, backups and logs</strong></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com (filetype:sql OR filetype:bak OR filetype:log)
+site:example.com (filetype:zip OR filetype:gz)
+</code></pre></div></div>
+
+<p><strong>Secrets and config</strong></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com filetype:env
+site:example.com "BEGIN RSA PRIVATE KEY"
+site:example.com ("api_key" OR "secret_key")
+</code></pre></div></div>
+
+<p><strong>Login pages and admin panels</strong></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com (inurl:admin OR inurl:wp-login.php OR inurl:phpmyadmin)
+site:example.com (inurl:jenkins OR inurl:grafana OR inurl:kibana)
+</code></pre></div></div>
+
+<p><strong>Listings and error pages</strong></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com intitle:"index of"
+site:example.com ("stack trace" OR "Fatal error")
+</code></pre></div></div>
+
+<p><strong>You, on other sites</strong></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>"example.com" (site:pastebin.com OR site:github.com OR site:trello.com)
+</code></pre></div></div>
+
+<p>An indexed login page is not a leak by itself, but it tells an attacker exactly where to try stolen passwords. Each one should need to be public, and each one should require MFA.</p>
+
+<h2 id="make-it-a-routine-not-a-one-off">Make it a routine, not a one-off</h2>
+
+<p>A dork only pays off when it runs on a schedule, by someone who owns the results. Monthly works for most teams, plus a run after any launch, migration or new file-sharing tool.</p>
+
+<ol>
+  <li><strong>Prepare:</strong> list every domain you own and the marker words you use (project code names, “confidential”).</li>
+  <li><strong>Search:</strong> run the list on Google, then on Bing. Engines crawl at different times, and Bing documents a few extra operators such as <code class="language-plaintext highlighter-rouge">inbody:</code> and <code class="language-plaintext highlighter-rouge">ip:</code>.</li>
+  <li><strong>Record:</strong> one row per hit: date, query, address, type of data, owner, action and date closed.</li>
+  <li><strong>Fix and confirm:</strong> repeat the same query a week later to make sure it is gone.</li>
+</ol>
+
+<p>If you were planning to script this against Google’s Custom Search JSON API, check its status first. Google has closed it to new customers, and existing customers have until January 1, 2027 to move off it.</p>
+
+<h2 id="found-something-fix-it-in-this-order">Found something? Fix it in this order</h2>
+
+<ol>
+  <li><strong>Take the file offline or put it behind a login.</strong> It is the only step that stops new downloads.</li>
+  <li><strong>Rotate every secret it held.</strong> Once a password, key or token has been public, treat it as burned.</li>
+  <li><strong>Check your web server logs</strong> for earlier requests to that address, so you know whether it was taken.</li>
+  <li><strong>Then remove the search result.</strong> Search Console’s Removals tool hides a URL for about six months. It will come back unless the page is gone, password-protected or marked <code class="language-plaintext highlighter-rouge">noindex</code>.</li>
+  <li><strong>Fix the cause:</strong> the upload setting, folder permission or deploy script that published it.</li>
+</ol>
+
+<p>One thing I want to call out because I still see it often: <strong>robots.txt hides nothing.</strong> Google says plainly that it is not a way to keep a page out of results, and the file is public. Listing your sensitive paths there just hands someone a map. Use a login, or <code class="language-plaintext highlighter-rouge">noindex</code> for pages that must stay public.</p>
+
+<h2 id="what-dorking-will-never-show-you">What dorking will never show you</h2>
+
+<p>A clean result is not a clean bill of health. Search engines only show what they have indexed. Three big categories sit outside that view:</p>
+
+<ul>
+  <li><strong>Open services with no page linking to them:</strong> a database port, a forgotten VPN gateway, a test server. A scanner will find these; a search will not.</li>
+  <li>
+    <p><strong>Public code repositories.</strong> MITRE tracks this separately (T1593.003). Use GitHub’s own code search on your org, for example:</p>
+
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>org:your-org path:*.env
+</code></pre></div>    </div>
+  </li>
+  <li><strong>Paste sites, Telegram channels and criminal forums</strong>, where leaked credentials actually travel.</li>
+</ul>
+
+<p>So treat dorking as what it is: a fast, free, manual check. It belongs in your routine next to continuous attack-surface monitoring, not in place of it.</p>
+
+<p>If you want to go deeper, the full <a href="https://brandefense.io/knowledge-hub/guides/google-dorking-101/">Brandefense guide</a> has a 40-query cheat sheet with what each hit means and what to do about it. Pick one domain this week, run the inventory queries, and see what comes back. You may be surprised.</p>
+
+<p><em>Source: <a href="https://brandefense.io/knowledge-hub/guides/google-dorking-101/">Google Dorks 101: Commands and a Cheat Sheet for Defenders</a>, Brandefense Research Team, updated November 2026. Further reading: <a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/01-Conduct_Search_Engine_Discovery_Reconnaissance_for_Information_Leakage/">OWASP WSTG-INFO-01</a>, <a href="https://attack.mitre.org/techniques/T1593/002/">MITRE ATT&amp;CK T1593.002</a>, <a href="https://www.exploit-db.com/google-hacking-database">Google Hacking Database</a>.</em></p>]]></content><author><name>P. R. Manjee</name></author><category term="security" /><category term="osint" /><category term="defense" /><summary type="html"><![CDATA[What Google dorking is, which operators still work in 2026, and a short monthly routine for finding your own exposed files, logins and keys.]]></summary></entry><entry><title type="html">FleetCommand: running a fleet of coding agents without losing track of them</title><link href="https://princerehman.com/blog/2026/12/fleetcommand-running-a-fleet-of-coding-agents/" rel="alternate" type="text/html" title="FleetCommand: running a fleet of coding agents without losing track of them" /><published>2026-12-14T10:25:00-06:00</published><updated>2026-12-14T10:25:00-06:00</updated><id>https://princerehman.com/blog/2026/12/fleetcommand-running-a-fleet-of-coding-agents</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/fleetcommand-running-a-fleet-of-coding-agents/"><![CDATA[<p>Running one coding agent is straightforward. Running ten at once is where the trouble starts: agents overwrite each other’s work, planning and doing get mixed together, and tokens are spent on context that no single agent needed. FleetCommand is the system I built to solve that problem.</p>
 
 <figure class="media-image"><img src="/blog/media/fleetcommand/mac-agent-map.webp" alt="The FleetView map: each agent's status, from the Spacedock to the agents waiting on a decision." loading="lazy" decoding="async" /><figcaption>The FleetView map: each agent's status, from the Spacedock to the agents waiting on a decision.</figcaption></figure>
 
