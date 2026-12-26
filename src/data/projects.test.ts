@@ -41,4 +41,11 @@ describe("projects data", () => {
     expect(g?.repoUrl).toBeUndefined();
     expect(JSON.stringify(g)).not.toMatch(/github\.com/i);
   });
+
+  it("links DeskCam to its page and names no other product", () => {
+    const d = projects.find((p) => p.slug === "deskcam");
+    expect(d?.homepageUrl).toBe("https://cv.princerehman.com/DeskCam/");
+    expect(d?.repoUrl).toBe("https://github.com/princemanjee/DeskCam");
+    expect(JSON.stringify(d)).not.toMatch(/zoom|discord|skype|slack|webex|\bteams\b|\bobs\b/i);
+  });
 });
