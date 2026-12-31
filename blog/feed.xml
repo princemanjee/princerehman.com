@@ -1,374 +1,488 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://princerehman.com/blog/feed.xml" rel="self" type="application/atom+xml" /><link href="https://princerehman.com/blog/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-25T20:15:38-06:00</updated><id>https://princerehman.com/blog/feed.xml</id><title type="html">Blog</title><subtitle>Notes, essays and field reports from P. R. Manjee.</subtitle><author><name>P. R. Manjee</name></author><entry><title type="html">Google Dorks for Defenders: Search Your Own Domain Before Someone Else Does</title><link href="https://princerehman.com/blog/2026/12/google-dorks-for-defenders/" rel="alternate" type="text/html" title="Google Dorks for Defenders: Search Your Own Domain Before Someone Else Does" /><published>2026-12-20T08:00:00-06:00</published><updated>2026-12-20T08:00:00-06:00</updated><id>https://princerehman.com/blog/2026/12/google-dorks-for-defenders</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/google-dorks-for-defenders/"><![CDATA[<p>Most exposures I have cleaned up over the years were not clever attacks. They were a spreadsheet in the wrong folder, a staging site nobody shut down, or a backup file sitting in a web directory. No one broke in. The file was simply public, and a search engine had already indexed it.</p>
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+<generator uri="https://astro.build/">Astro</generator>
+<link href="https://princerehman.com/blog/feed.xml" rel="self" type="application/atom+xml" />
+<link href="https://princerehman.com/blog/" rel="alternate" type="text/html" hreflang="en" />
+<updated>2026-12-30T23:51:43-06:00</updated>
+<id>https://princerehman.com/blog/feed.xml</id>
+<title type="html">Blog</title>
+<subtitle>Notes, essays and field reports from P. R. Manjee.</subtitle>
+<author><name>P. R. Manjee</name></author>
+<entry><title type="html">Consistency breeds integrity.</title><link href="https://princerehman.com/blog/2026/12/consistency-breeds-integrity/" rel="alternate" type="text/html" title="Consistency breeds integrity." /><published>2026-12-30T08:00:00-06:00</published><updated>2026-12-30T08:00:00-06:00</updated><id>https://princerehman.com/blog/2026/12/consistency-breeds-integrity</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/consistency-breeds-integrity/"><![CDATA[<p>Credit for this line goes to a good friend of mine from Europe, who will go by “Stroopwaffle” here. It is three words long, and I have not found a way to improve it.</p>
+<h2 id="what-integrity-means">What integrity means</h2>
+<p>Start with the word itself. Integrity shares a root with integer and integrate. It means whole, undivided, one piece. A person of integrity is not simply a person who follows the rules. It is a person who is the same all the way through.</p>
+<p>Engineers use the word in exactly that sense. A bridge has structural integrity when it carries the load the same way on the ten-thousandth crossing as on the first. Data has integrity when what you read back is what you wrote. In both cases, nobody takes the claim on faith. Integrity is shown by repetition, under load, over time.</p>
+<h2 id="why-the-verb-matters">Why the verb matters</h2>
+<p>Consistency breeds integrity. Integrity is not something you announce, and it is not something you have because you once did a brave thing. It is grown, one ordinary repetition at a time, the way strength is.</p>
+<p>Each kept promise is a repetition. So is each on-time arrival, and each time you give the same answer to the person with power and the person without it. No single one of them is impressive. Added up, they turn into something other people can build on, because they know what they will get from you.</p>
+<h2 id="the-math-of-reliability">The math of reliability</h2>
+<p>In IT we measure reliability in “nines.” A service that is up 99 percent of the time sounds excellent until you do the arithmetic: it is down more than three and a half days a year. At 99.9 percent, it is down under nine hours. The gap between those two numbers is the gap between a system people work around and a system people build on.</p>
+<p>People are measured the same way, whether or not anyone says it out loud. Someone who keeps their word nine times out of ten is not 90 percent trustworthy. They are a person whose every promise needs a backup plan, because nobody knows which one is the tenth. Trust is not an average. It is a judgment about whether the exceptions can be predicted.</p>
+<h2 id="three-kinds-of-consistency">Three kinds of consistency</h2>
+<p>It helps to check all three, because most of us are strong in one and weak in another.</p>
+<ul>
+<li><strong>Over time.</strong> The standard you hold on Monday is the standard you hold on Friday, and in December, and when you are tired.</li>
+<li><strong>Across audiences.</strong> The client, the boss, the intern and your family get the same person and the same account of the facts.</li>
+<li><strong>Between words and actions.</strong> What you say you value shows up in your calendar and your bank statement.</li>
+</ul>
+<h2 id="how-integrity-leaks">How integrity leaks</h2>
+<p>The reverse of the line also holds. Inconsistency is how integrity leaks. It rarely goes in one dramatic failure. It goes in the small exceptions: the standard you hold on Monday and waive on Friday, the story that changes a little depending on who is listening, the “just this once” that becomes the rule.</p>
+<p>Each exception is small enough to defend. That is what makes them expensive.</p>
+<h2 id="what-consistency-is-not">What consistency is not</h2>
+<p>Consistency is not stubbornness. Emerson warned that “a foolish consistency is the hobgoblin of little minds,” and he was right. The thing to be consistent with is your values, not your past opinions. Changing your mind when the evidence changes is consistent with honesty. Refusing to is only consistent with pride.</p>
+<p>It is not perfection either. Everyone misses. What separates people is what happens next. Consistent people repair consistently: they say so the same day, they do not explain it away, and they reset. A reliable recovery is part of a reliable person.</p>
+<h2 id="putting-the-line-to-work">Putting the line to work</h2>
+<ol>
+<li>Pick one standard you already claim. Being on time, returning calls, telling the client the real date.</li>
+<li>Hold it for thirty days with no exceptions, including the days it is inconvenient. Those are the days that count.</li>
+<li>When you miss, say so the same day and reset. A streak you lie about is worth nothing.</li>
+<li>Make it the same in every room: at work, at home, and when nobody is checking.</li>
+<li>At the end, add a second standard. Small ones stack.</li>
+</ol>
+<p>Thirty days will not make you a different person. It will make you a more whole one, and people around you will notice before you do.</p>
+<p>My thanks to Stroopwaffle for the line. Which standard are you picking? Let me know.</p>]]></content><author><name>P. R. Manjee</name></author><category term="life" /><category term="character" /><category term="integrity" /><category term="habits" /><summary type="html"><![CDATA[Integrity is grown by repetition. The math of reliability, three kinds of consistency, and a thirty-day test.]]></summary></entry>
+<entry><title type="html">Reputation is what men and women think of us; character is what God and angels know of us.</title><link href="https://princerehman.com/blog/2026/12/reputation-and-character/" rel="alternate" type="text/html" title="Reputation is what men and women think of us; character is what God and angels know of us." /><published>2026-12-29T08:00:00-06:00</published><updated>2026-12-29T08:00:00-06:00</updated><id>https://princerehman.com/blog/2026/12/reputation-and-character</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/reputation-and-character/"><![CDATA[<p>The line is usually credited to Thomas Paine, though the trail runs through quotation collections more than his own pages, and close cousins of it are credited to other people. That seems fitting. The quote’s reputation has outrun its record.</p>
+<h2 id="two-different-things">Two different things</h2>
+<p>Reputation is other people’s summary of you, assembled from fragments: what they saw, what they heard, and what someone told them at lunch. It is real and it matters. It gets calls returned and doors opened.</p>
+<p>But it is a lagging and noisy measure. It is built on a small sample, it reaches people who have never met you, and it updates slowly. It can be polished, purchased, or wrecked by one bad afternoon or one false story.</p>
+<p>Character is the thing being measured. It is the pattern of what you actually do, including everything nobody records.</p>
+<h2 id="the-dashboard-and-the-system">The dashboard and the system</h2>
+<p>An engineer would say reputation is the dashboard and character is the system. Anyone who has run operations knows a status page can read green while the system behind it is failing.</p>
+<p>Compliance work teaches the same lesson from another angle. Passing the audit and being secure are different things. An organization can have every policy signed and every box checked and still leave the door open, because the paper describes what should happen and the breach finds out what does. The honest shops treat the audit as a minimum and the actual practice as the job.</p>
+<p>Painting the dashboard is always cheaper than fixing the system, and it always ends the same way.</p>
+<h2 id="where-the-two-come-apart">Where the two come apart</h2>
+<ul>
+<li><strong>When nobody is watching.</strong> The expense report, the shortcut, the email you could quietly never send.</li>
+<li><strong>When it costs you.</strong> Telling the truth is easy until it carries a price.</li>
+<li><strong>When someone else could take the blame.</strong> The opening is there. Character is what declines it.</li>
+<li><strong>When the other person cannot do anything for you.</strong> How you treat the waiter, the junior hire and the stranger is the cleanest reading you will get.</li>
+</ul>
+<p>You can read “God and angels” literally, or as a way of saying that a complete record exists. The point holds in both readings. There is a version of the account with nothing left out, and you are the one person certain to have read it.</p>
+<h2 id="why-this-is-harder-now">Why this is harder now</h2>
+<p>Reputation used to be local and slow. Now it is searchable, permanent, and partly self-published. A profile, a headline and a feed are all reputation tools, and they are useful ones. I maintain mine.</p>
+<p>The risk is that the tools are so good that tending the image starts to feel like doing the work. It is not. The profile is the dashboard. It should report the system accurately, and then you should close the tab and go work on the system.</p>
+<h2 id="build-the-system">Build the system</h2>
+<p>My advice is to stop managing reputation directly. Build the character and let the reputation catch up. It is slower and it holds. In practice:</p>
+<ol>
+<li>Keep the small promises. Be on time. Send the thing you said you would send.</li>
+<li>Correct errors that run in your favor: the undercharge, the credit that belongs to someone else.</li>
+<li>Say the same thing about people whether or not they are in the room.</li>
+<li>Own a mistake before it is discovered. Acknowledge it, give the context, recommit, and move forward.</li>
+<li>Decide your lines in advance. The moment of temptation is a bad time to work out what you believe.</li>
+</ol>
+<h2 id="when-the-two-disagree">When the two disagree</h2>
+<p>Sometimes reputation runs worse than character, because someone has the story wrong. You cannot fully control that. Correct the record once, plainly, and return to the work. Chasing every version of the story keeps it alive. The people who matter will usually weigh the story against the person in front of them.</p>
+<p>The opposite case is the dangerous one. A reputation better than your character is a debt, and it comes due. The longer it runs, the more the interest costs.</p>
+<p>And if the damage is real, if you did the thing, the repair runs in one order only: character first. Admit it without the word “but.” Make it right where you can. Then behave differently for long enough that the record changes on its own. Reputation repair that skips those steps is paint.</p>
+<p>One question for the week: what is one thing you do differently when someone is watching? Close that gap first. Let me know how it goes.</p>]]></content><author><name>P. R. Manjee</name></author><category term="life" /><category term="character" /><category term="integrity" /><category term="reputation" /><summary type="html"><![CDATA[Reputation is the dashboard and character is the system. Build the system and let the dashboard catch up.]]></summary></entry>
+<entry><title type="html">Tick off boxes</title><link href="https://princerehman.com/blog/2026/12/tick-off-boxes/" rel="alternate" type="text/html" title="Tick off boxes" /><published>2026-12-28T08:00:00-06:00</published><updated>2026-12-28T08:00:00-06:00</updated><id>https://princerehman.com/blog/2026/12/tick-off-boxes</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/tick-off-boxes/"><![CDATA[<p>Big goals do not get done. Boxes get done. “Get healthy” can sit on a list for ten years. “Walk twenty minutes after dinner” gets ticked tonight.</p>
+<p>A box is a specific action with a visible finish line. You know when it starts, and you know when it is over. That is the whole design, and it is more powerful than it looks.</p>
+<h2 id="the-evidence">The evidence</h2>
+<p>In 1935, Boeing’s new bomber, the aircraft that became the B-17, crashed on a demonstration flight with one of the Army’s most experienced test pilots at the controls. The cause was a locked control that the crew forgot to release. The plane was not too hard to fly. It was too much to remember. The fix was not more training. It was a short list on a card, and the pilot’s checklist was born.</p>
+<p>Surgery learned the same lesson more than seventy years later. In a <a href="https://pubmed.ncbi.nlm.nih.gov/19144931/">2009 study in the New England Journal of Medicine</a>, eight hospitals around the world adopted a 19-item surgical safety checklist. Major complications fell from 11 percent to 7 percent. Deaths fell from 1.5 percent to 0.8 percent. Nobody in those operating rooms gained any skill. They simply stopped skipping steps they already knew.</p>
+<p>My years in HIPAA compliance taught me the same thing. Security is mostly a list, done every time, by people who do not skip the boring lines.</p>
+<h2 id="why-ticking-works">Why ticking works</h2>
+<ul>
+<li><strong>A ticked box is evidence.</strong> Teresa Amabile’s research at Harvard on what she calls the progress principle found that small, visible progress on meaningful work is among the strongest drivers of motivation. Motivation follows progress far more often than it comes before it.</li>
+<li><strong>The list holds the load.</strong> What is written down no longer has to be carried in your head.</li>
+<li><strong>A box is honest.</strong> It is ticked or it is not. There is no “kind of.”</li>
+</ul>
+<h2 id="two-kinds-of-list">Two kinds of list</h2>
+<p>Atul Gawande, who led the surgical work, describes two types of checklist, and it helps to know which one you are writing.</p>
+<p>A <strong>read-do</strong> list is a recipe. You read a line, do it, and move to the next. Use it for anything you do rarely or anything new: closing on a house, setting up a new laptop, filing the taxes.</p>
+<p>A <strong>do-confirm</strong> list is a pause. You do the work from memory and then stop to confirm nothing was missed. Use it for things you do often: packing for a trip, sending a proposal, leaving the house for a week.</p>
+<p>Either way, keep it short. A list nobody finishes is worse than none.</p>
+<h2 id="how-to-write-a-box">How to write a box</h2>
+<p>Most lists fail because the items are not boxes. “Work on resume” is a mood. “Rewrite the summary paragraph” is a box. A good one passes three checks:</p>
+<ol>
+<li>It starts with a verb.</li>
+<li>It can be finished in one sitting.</li>
+<li>A stranger could tell whether it is done.</li>
+</ol>
+<p>When an item will not pass, it is a project, not a box. Break it down until the next piece does:</p>
 
-<p>That is the whole idea behind Google dorking: a search query that uses advanced operators to narrow results to one site, one file type or one exact phrase. It breaks into nothing. It only surfaces what is already out there. Attackers use it as free reconnaissance that never touches your systems. MITRE ATT&amp;CK even tracks it as its own technique (T1593.002, Search Engines). You cannot block it. What you can do is run the same searches against your own domains first.</p>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Not a box</th><th>A box</th></tr></thead><tbody><tr><td>Get finances in order</td><td>List every recurring charge on the card</td></tr><tr><td>Fix the website</td><td>Replace the broken link on the contact page</td></tr><tr><td>Be a better friend</td><td>Call one friend on Thursday at 6</td></tr></tbody></table>
+<h2 id="my-working-method">My working method</h2>
+<ol>
+<li>Write three boxes the night before. Three is a ceiling, not a floor.</li>
+<li>Tick the first one before you open email.</li>
+<li>Use a pen if you can. The small satisfaction of the mark is part of the mechanism.</li>
+<li>Anything not ticked gets a decision at the end of the day: move it, shrink it, or drop it. It does not roll over on its own.</li>
+</ol>
+<h2 id="the-caution">The caution</h2>
+<p>“Box-ticking” has a bad name and has earned it. Ticking the wrong boxes is only motion. A person can clear forty easy items and avoid the one that mattered.</p>
+<p>The list serves the purpose, never the other way around. Once a week, read the boxes back and ask whether they add up to something you want. Strike the ones that are there only because they are easy to tick, and make sure the hard one is at the top.</p>
+<p>Then keep going. A year is built out of a few hundred ordinary days, and each of those is built out of three boxes.</p>
+<p>Write tomorrow’s three tonight. Let me know how many you tick.</p>]]></content><author><name>P. R. Manjee</name></author><category term="life" /><category term="productivity" /><category term="habits" /><category term="checklists" /><summary type="html"><![CDATA[Why checklists work in cockpits and operating rooms, and how to write boxes you will finish.]]></summary></entry>
+<entry><title type="html">No action without purpose</title><link href="https://princerehman.com/blog/2026/12/no-action-without-purpose/" rel="alternate" type="text/html" title="No action without purpose" /><published>2026-12-27T08:00:00-06:00</published><updated>2026-12-27T08:00:00-06:00</updated><id>https://princerehman.com/blog/2026/12/no-action-without-purpose</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/no-action-without-purpose/"><![CDATA[<p>Marcus Aurelius wrote a version of this rule in his private notebook about eighteen centuries ago. He was running an empire at the time, so he was not short of things to do. That is exactly why he needed it.</p>
+<h2 id="the-change-ticket">The change ticket</h2>
+<p>I know the rule from a different place. In a well-run IT shop, no change reaches production without a ticket that answers three questions: what is changing, why, and how do we undo it?</p>
+<p>That is not bureaucracy. It is a lesson paid for in outages, because a great many of them trace back to a change somebody made without asking why. The ticket does not slow good work down. It stops the work that should never have started.</p>
+<h2 id="a-day-with-no-tickets">A day with no tickets</h2>
+<p>Most of a normal day runs with no ticket at all. We scroll. We reply. We accept the meeting. We say yes because no felt awkward. By evening we are tired, and we cannot name what the day was for.</p>
+<p>Busy and purposeful are different conditions, and the first one is very good at imitating the second. Activity can be counted, so it feels like progress. Purpose has to be stated, which takes more effort, so we skip it.</p>
+<h2 id="purpose-at-three-levels">Purpose at three levels</h2>
+<p>The rule gets easier to use once you see that purpose comes in three sizes:</p>
+<ul>
+<li><strong>The task.</strong> Why this email, this call, this errand?</li>
+<li><strong>The day.</strong> What are the one or two things that would make today count?</li>
+<li><strong>The season.</strong> What are these months of my life for?</li>
+</ul>
+<p>Each level answers to the one above it. A task with a clear reason can still be waste if it serves a day that serves nothing. Most people who feel busy and stuck have plenty of purpose at the task level and none stated at the season level.</p>
+<h2 id="the-one-line-why">The one-line why</h2>
+<p>The practice is one sentence long. Before you start something, finish this line: “I am doing this so that ___.” If you cannot finish it in one breath, you have three choices. Find the purpose, change the action, or drop it.</p>
+<p>It works at every scale:</p>
+<ul>
+<li><strong>Meetings.</strong> What decision will this produce? If the answer is none, it is an email.</li>
+<li><strong>Messages.</strong> What do I want the reader to do after reading this?</li>
+<li><strong>Purchases.</strong> What problem does this solve that I have today?</li>
+<li><strong>Arguments.</strong> What am I trying to accomplish by winning this one?</li>
+</ul>
+<p>For anything large, add the third question from the change ticket: how would I undo this? A decision you can reverse deserves speed. One you cannot reverse deserves a second look. Knowing which kind you are facing is part of acting on purpose.</p>
+<h2 id="what-the-rule-does-not-mean">What the rule does not mean</h2>
+<p>It does not ban leisure. Rest has a purpose. A walk with no destination has a purpose. So does an afternoon with a friend that produces nothing but the afternoon.</p>
+<p>It does not ban exploration either. “To find out” is a legitimate purpose. Reading outside your field, taking the meeting with no agenda because the person is interesting, trying the thing you may be bad at: all of it passes, as long as you know that discovery is what you are there for.</p>
+<p>And it does not turn people into tools. If every conversation has to pay off, you have misread the rule. Time with the people you love is the purpose, not a means to one.</p>
+<p>What the rule bans is drift, meaning action you could not account for if someone asked.</p>
+<h2 id="what-you-get-for-it">What you get for it</h2>
+<p>Two things happen when you hold the line. You do less and finish more, because the purposeless work was taking room the real work needed. And “no” gets easier. You are not rejecting a person. You are checking a request against a purpose, and you can say so plainly: “That does not fit what I am working on this quarter.”</p>
+<p>There is a third benefit that shows up later. At the end of a week, you can explain where it went.</p>
+<h2 id="try-it-for-one-day">Try it for one day</h2>
+<ol>
+<li>Tonight, write down the one or two things tomorrow is for.</li>
+<li>Tomorrow, write the one-line why before each meeting and each message you send.</li>
+<li>Count how many you could not finish.</li>
+<li>In the evening, look at the count. No guilt. It is data.</li>
+</ol>
+<p>Let me know what fell off your calendar.</p>]]></content><author><name>P. R. Manjee</name></author><category term="life" /><category term="discipline" /><category term="purpose" /><category term="productivity" /><summary type="html"><![CDATA[A change ticket for daily life: one sentence that separates purposeful work from drift.]]></summary></entry>
+<entry><title type="html">Don't keep what doesn't serve you</title><link href="https://princerehman.com/blog/2026/12/dont-keep-what-doesnt-serve-you/" rel="alternate" type="text/html" title="Don't keep what doesn't serve you" /><published>2026-12-26T08:00:00-06:00</published><updated>2026-12-26T08:00:00-06:00</updated><id>https://princerehman.com/blog/2026/12/dont-keep-what-doesnt-serve-you</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/dont-keep-what-doesnt-serve-you/"><![CDATA[<p>Every system accumulates. Anyone who has worked in IT has met the server nobody dares to turn off, the accounts that belong to people who left years ago, and the script that runs every night although no one remembers why.</p>
+<p>None of it is free. Each leftover needs power, patching, and attention, and each one is a risk. Security work has a plain rule for this: you cannot lose data you no longer hold. What you keep without a reason, you still have to defend.</p>
+<h2 id="biology-got-there-first">Biology got there first</h2>
+<p>Your cells break down their own worn-out parts and recycle the material. The process is called autophagy. When that cleanup slows, damage piles up. A healthy cell is not one that keeps everything. It is one that knows what to take apart.</p>
+<p>Our lives collect the same clutter, and most of it is not in the garage. It is the committee seat you stopped caring about, the subscription you forgot, and the grudge you are still paying interest on. It is the story you tell about yourself that stopped being true ten years ago.</p>
+<h2 id="why-we-keep-things-anyway">Why we keep things anyway</h2>
+<p>Two well-documented habits of mind do most of the damage.</p>
+<p>The first is the sunk cost. We keep paying for something because of what we have already paid, even though that money and time are gone no matter what we choose next. The only honest question is about the future: is the next dollar or the next hour worth it?</p>
+<p>The second is the endowment effect. People put a higher value on a thing simply because it is theirs. The mug you own feels worth more than the identical mug on the shelf. The same bias attaches to roles, plans and opinions. Knowing both habits by name makes them easier to catch in the act.</p>
+<h2 id="what-serve-means">What “serve” means</h2>
+<p>The important word in the title is “serve.” It does not say “don’t keep what doesn’t please you.” Plenty of hard things serve you: the workout, the friend who tells you the truth, the promise you gave your word on. Comfort is not the test. The test is whether this thing moves you toward the person you are trying to be and the people you are responsible to.</p>
+<p>Three questions sort most of it:</p>
+<ol>
+<li>If I did not already have this, would I take it on today?</li>
+<li>What does it cost me each month in money, time, and attention?</li>
+<li>What would I do with the space if it were gone?</li>
+</ol>
+<h2 id="check-the-fence-first">Check the fence first</h2>
+<p>There is a fair caution here, and it comes from G. K. Chesterton. If you find a fence across a road and cannot see what it is for, do not tear it down yet. Find out why someone built it. Then decide.</p>
+<p>Some of what looks useless in your life is holding something up. The standing Sunday call that feels like a chore may be the only thing keeping a relationship alive. So the rule is not “remove what you do not understand.” It is “understand it, then remove it if it has no job.”</p>
+<h2 id="how-to-decommission">How to decommission</h2>
+<p>IT has a procedure for retiring a system, and it works on a life with almost no changes:</p>
+<ol>
+<li><strong>Inventory.</strong> Write down what you are carrying: possessions, commitments, subscriptions, roles, resentments.</li>
+<li><strong>Name the owner and the cost.</strong> Who is this for, and what does it take from you each month?</li>
+<li><strong>Check dependencies.</strong> Who or what relies on it? This is the fence check.</li>
+<li><strong>Run the scream test.</strong> Turn it off quietly for thirty days and see who notices. If nobody screams, you have your answer. Skip a month of the meeting. Box the items and date the box.</li>
+<li><strong>Archive, then delete.</strong> Keep the photo and let the object go. Keep the lesson and let the grudge go.</li>
+</ol>
+<p>Start small. One drawer. One recurring meeting. One subscription. One resentment you can set down. Small removals build the habit, and the habit is what handles the big ones later.</p>
+<h2 id="retire-it-with-thanks">Retire it with thanks</h2>
+<p>Letting something go is not a verdict that it was worthless. Most of what we carry served us once. The job that taught you your trade served you. So did the habit that got you through a hard year. A good decommission includes a thank-you.</p>
+<p>Here is my ask: pick one thing and retire it by Friday. Let me know what it was.</p>]]></content><author><name>P. R. Manjee</name></author><category term="life" /><category term="discipline" /><category term="simplicity" /><category term="decision-making" /><summary type="html"><![CDATA[Why we hold on to things that cost us, and an IT-style decommission process for letting them go.]]></summary></entry>
+<entry><title type="html">In life, people are either sails or anchors</title><link href="https://princerehman.com/blog/2026/12/sails-or-anchors/" rel="alternate" type="text/html" title="In life, people are either sails or anchors" /><published>2026-12-25T08:00:00-06:00</published><updated>2026-12-25T08:00:00-06:00</updated><id>https://princerehman.com/blog/2026/12/sails-or-anchors</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/sails-or-anchors/"><![CDATA[<p>Some people leave you with more energy than you walked in with. Others leave you tired, smaller, and second-guessing a plan you were sure of an hour ago. The saying sorts them in two words: sails and anchors.</p>
+<h2 id="what-a-sail-does">What a sail does</h2>
+<p>A sail catches what is already moving and turns it into progress. Sail people do a few things reliably:</p>
+<ul>
+<li>They ask “how would that work?” before they ask “why would you do that?”</li>
+<li>They tell you the truth, including the parts you would rather skip, and then they help you act on it.</li>
+<li>They make introductions without being asked.</li>
+<li>They remember what you said you wanted, and they bring it up six months later.</li>
+<li>They are glad when you win, and it shows.</li>
+</ul>
+<h2 id="what-an-anchor-does">What an anchor does</h2>
+<p>An anchor has one job, which is to hold a ship in place. Anchor people are not always unkind. Many are loyal, familiar, and convinced they are protecting you. The effect is the same either way.</p>
+<p>Every idea meets a reason it will fail. Every win gets a “must be nice.” Your problems are interesting to them and your progress is not. You leave the conversation defending yourself instead of building anything.</p>
+<p>The mechanism is usually fear, not malice. Your change threatens something of theirs: the friendship as it was, their own decision not to try, or simply the comfort of knowing where you are. Understanding that will not move your ship, but it should shape how you treat them.</p>
+<h2 id="the-objection-ships-need-anchors">The objection: ships need anchors</h2>
+<p>They do. An anchor you drop on purpose, in a storm, is a tool. The friend who says “slow down, you are about to sign something you have not read” is doing a sail’s work, even though it sounds like a no.</p>
+<p>A sailboat also has a third part that the saying leaves out: the keel. It is the heavy fin under the hull. It keeps the boat upright, and it is the reason a sailboat can travel against the wind instead of only being pushed wherever the wind goes. Your toughest honest critic is a keel. They resist you, and that resistance is exactly what lets you hold a course.</p>
+<p>So the test is not whether someone agrees with you. The test is direction. After time with this person, are you moving toward the thing you said mattered, or away from it?</p>
+<h2 id="people-are-not-one-thing">People are not one thing</h2>
+<p>The saying is a little too tidy, and it is worth saying so. The same person can be a sail for your career and an anchor for your health. Someone who held you back at twenty-five may be the one pushing you at forty-five. Sort by behavior and by subject, not by person and forever.</p>
+<h2 id="the-exercise">The exercise</h2>
+<ol>
+<li>List the ten people you spend the most time with.</li>
+<li>Next to each name, write one word: sail, anchor, or keel. Be honest. Nobody else will see it.</li>
+<li>Give the sails more of your calendar. Put a recurring coffee or call on it this week.</li>
+<li>Change what you bring to the anchors. You do not have to cut anyone off. Shorten the visits, and stop handing your newest ideas to the people least equipped to hold them.</li>
+</ol>
+<p>For an anchor you love, try one direct conversation before you adjust anything. Something like: “When I bring you a plan, I need you to help me find how it could work before we list how it could fail. Can you do that for me?” Many people have never been asked. Some will surprise you.</p>
+<h2 id="run-the-list-the-other-way">Run the list the other way</h2>
+<p>This is the harder half. Whose list are you on, and in which column? Most of us have been an anchor to someone, usually when we were afraid for them and called it realism.</p>
+<p>Being a sail takes very little:</p>
+<ul>
+<li>Ask the better question.</li>
+<li>Make the introduction.</li>
+<li>Say the encouraging thing out loud instead of only thinking it.</li>
+<li>Show up when it is inconvenient.</li>
+</ul>
+<p>There is one more name for the list, and it is your own. The voice that tells you it is too late, or that people like you do not do things like that, is an anchor as well. It gets the same treatment as the others: less airtime, and none of your newest ideas.</p>
+<p>One ask before you go: pick one sail in your life and tell them what they have done for you. It costs a text message. Let me know how they respond.</p>]]></content><author><name>P. R. Manjee</name></author><category term="life" /><category term="relationships" /><category term="friendship" /><category term="self-improvement" /><summary type="html"><![CDATA[How to tell who moves you forward, who holds you in place, and which one you are to other people.]]></summary></entry>
+<entry><title type="html">Every man has 2 lives, the 2nd begins when he realises he only has 1</title><link href="https://princerehman.com/blog/2026/12/every-man-has-two-lives/" rel="alternate" type="text/html" title="Every man has 2 lives, the 2nd begins when he realises he only has 1" /><published>2026-12-24T08:00:00-06:00</published><updated>2026-12-24T08:00:00-06:00</updated><id>https://princerehman.com/blog/2026/12/every-man-has-two-lives</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/every-man-has-two-lives/"><![CDATA[<p>The line is usually credited to Confucius, though nobody has produced the passage where he said it. I do not think that matters. Whoever wrote it understood something most of us learn late.</p>
+<h2 id="the-first-life">The first life</h2>
+<p>The first life runs on one assumption: there is more time. More time to call your brother back. More time to start the business, write the book, repair the friendship, get in shape. Nothing in the first life is ever refused outright. It is only deferred. “Later” is the most used word in it.</p>
+<p>As an engineer, I recognize the pattern. It is the project with no ship date. Those projects rarely fail loudly. They drift, take on more scope, and quietly never deliver. A life with no acknowledged end date behaves the same way.</p>
+<p>Biology never pretended otherwise. Every organism I studied had a lifespan written into it. We are the only species that can read the terms and still act as if they do not apply to us.</p>
+<h2 id="the-arithmetic">The arithmetic</h2>
+<p>The second life starts the day that assumption breaks. For some people it takes a diagnosis or a funeral. For others it is a birthday with a zero in it, or an ordinary Tuesday when the math finally lands.</p>
+<p>So here is the math. An eighty-year life is about 4,160 weeks. If you are forty-five, roughly 1,800 of them are left, and that assumes good luck. The number gets sharper when you apply it to something specific. If your parents are seventy-five and you see them twice a year, you may have twenty visits left, not twenty years. Ten more summers with a child at home is ten, not “plenty.”</p>
+<p>None of that is morbid. It is inventory. You cannot budget a resource you refuse to count.</p>
+<h2 id="what-changes-when-you-see-the-clock">What changes when you see the clock</h2>
+<p>Researchers have studied this shift. Laura Carstensen at Stanford has spent decades on what she calls socioemotional selectivity: when people sense that their time is limited, their priorities reorder. They invest less in impressing strangers and collecting options, and more in the people and work that mean something to them. Age is not the trigger. The trigger is the perceived horizon, and it works on the young as well.</p>
+<p>In practice, the second life changes the accounting in three ways:</p>
+<ul>
+<li><strong>“No” gets faster.</strong> When time is a budget, an invitation is a withdrawal. You stop saying yes to be polite.</li>
+<li><strong>The important thing gets a date.</strong> The first life files the book, the trip and the hard conversation under “someday.” The second life puts them on the calendar, where someday is not an option.</li>
+<li><strong>Relationships get maintenance.</strong> You stop assuming the people you love will still be there when you get around to them.</li>
+</ul>
+<h2 id="what-the-second-life-is-not">What the second life is not</h2>
+<p>“Live every day as if it were your last” is poor advice, and I want to say so plainly. A person who truly believed it would never plant a tree, start a degree, or save a dollar. The second life is not a spending spree. It is long-term investing done with an honest clock, which means it holds urgency and patience together. You still take on the ten-year project. You just stop pretending you have an unlimited number of ten-year projects.</p>
+<p>It is also not a dramatic exit. From the outside, the second life often looks the same as the first: same house, same work, same people. The difference is that you chose them, on purpose, with the clock in view.</p>
+<h2 id="how-to-tell-which-life-you-are-in">How to tell which life you are in</h2>
+<p>Three questions will tell you:</p>
+<ol>
+<li>When did you last do something for the first time?</li>
+<li>Is there a conversation you have been rehearsing for more than a year?</li>
+<li>If this week repeated for the next ten years, would you sign for it?</li>
+</ol>
+<p>If the answers bother you, good. That discomfort is the assumption starting to crack.</p>
+<h2 id="where-to-start-this-week">Where to start this week</h2>
+<ol>
+<li>Write down the three things you keep deferring. Three, not ten.</li>
+<li>Put a date on one of them. A real date, on the calendar, with another person who knows about it.</li>
+<li>Cancel one thing you do only because you have always done it.</li>
+<li>Call one person you have been meaning to call. Today counts.</li>
+</ol>
+<p>You do not need a crisis to begin. You need the arithmetic, and you already have it.</p>
+<p>What is the first thing on your list? Let me know. I would like to hear it.</p>]]></content><author><name>P. R. Manjee</name></author><category term="life" /><category term="time" /><category term="mortality" /><category term="purpose" /><summary type="html"><![CDATA[The first life assumes there is more time. The second starts when you count what is left and budget it.]]></summary></entry>
+<entry><title type="html">Google Dorks for Defenders: Search Your Own Domain Before Someone Else Does</title><link href="https://princerehman.com/blog/2026/12/google-dorks-for-defenders/" rel="alternate" type="text/html" title="Google Dorks for Defenders: Search Your Own Domain Before Someone Else Does" /><published>2026-12-20T08:00:00-06:00</published><updated>2026-12-20T08:00:00-06:00</updated><id>https://princerehman.com/blog/2026/12/google-dorks-for-defenders</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/google-dorks-for-defenders/"><![CDATA[<p>Most exposures I have cleaned up over the years were not clever attacks. They were a spreadsheet in the wrong folder, a staging site nobody shut down, or a backup file sitting in a web directory. No one broke in. The file was simply public, and a search engine had already indexed it.</p>
+<p>That is the whole idea behind Google dorking: a search query that uses advanced operators to narrow results to one site, one file type or one exact phrase. It breaks into nothing. It only surfaces what is already out there. Attackers use it as free reconnaissance that never touches your systems. MITRE ATT&#x26;CK even tracks it as its own technique (T1593.002, Search Engines). You cannot block it. What you can do is run the same searches against your own domains first.</p>
 <p>Brandefense recently published a thorough guide on this, <a href="https://brandefense.io/knowledge-hub/guides/google-dorking-101/">Google Dorks 101</a>, and it is the best current reference I have seen. Below is my condensed take on it, focused on what a small team can actually run and act on.</p>
-
 <h2 id="a-little-history">A little history</h2>
-
 <p>Johnny Long popularized the technique around 2000 and started cataloguing the queries that became the Google Hacking Database. His word for it, “Googledork,” was aimed at the people who left things exposed, not at Google. He handed the database to OffSec in 2010, and it now lives inside the Exploit Database. The point still holds: the fault is almost always a misconfiguration on our side.</p>
-
 <h2 id="which-operators-still-work">Which operators still work</h2>
-
 <p>Old cheat sheets are full of operators that no longer do anything. Google’s own documentation now lists only a short set:</p>
-
 <ul>
-  <li><code class="language-plaintext highlighter-rouge">"exact phrase"</code>: match a phrase exactly</li>
-  <li><code class="language-plaintext highlighter-rouge">site:</code>: limit results to a domain, subdomain or URL prefix</li>
-  <li><code class="language-plaintext highlighter-rouge">-</code> (minus): exclude a term, or a host such as <code class="language-plaintext highlighter-rouge">-site:www.example.com</code></li>
-  <li><code class="language-plaintext highlighter-rouge">filetype:</code>: limit results to one file type</li>
-  <li><code class="language-plaintext highlighter-rouge">before:</code> and <code class="language-plaintext highlighter-rouge">after:</code>: limit results by last-updated date</li>
+<li><code>"exact phrase"</code>: match a phrase exactly</li>
+<li><code>site:</code>: limit results to a domain, subdomain or URL prefix</li>
+<li><code>-</code> (minus): exclude a term, or a host such as <code>-site:www.example.com</code></li>
+<li><code>filetype:</code>: limit results to one file type</li>
+<li><code>before:</code> and <code>after:</code>: limit results by last-updated date</li>
 </ul>
-
-<p>Operators like <code class="language-plaintext highlighter-rouge">intitle:</code>, <code class="language-plaintext highlighter-rouge">inurl:</code> and <code class="language-plaintext highlighter-rouge">intext:</code> still show up in the OWASP testing guide and often work, but Google does not document them. Before you rely on one, compare it against the same query without it. If the filtered list is shorter and every result actually matches, it worked that day.</p>
-
-<p>Drop <code class="language-plaintext highlighter-rouge">cache:</code> and <code class="language-plaintext highlighter-rouge">related:</code> entirely. Google retired <code class="language-plaintext highlighter-rouge">related:</code> in 2023 and <code class="language-plaintext highlighter-rouge">cache:</code> in 2024. For an old copy of a page, use the Wayback Machine instead.</p>
-
+<p>Operators like <code>intitle:</code>, <code>inurl:</code> and <code>intext:</code> still show up in the OWASP testing guide and often work, but Google does not document them. Before you rely on one, compare it against the same query without it. If the filtered list is shorter and every result actually matches, it worked that day.</p>
+<p>Drop <code>cache:</code> and <code>related:</code> entirely. Google retired <code>related:</code> in 2023 and <code>cache:</code> in 2024. For an old copy of a page, use the Wayback Machine instead.</p>
 <p>Three syntax habits save time:</p>
-
 <ol>
-  <li>No space after the colon. <code class="language-plaintext highlighter-rouge">site:example.com</code> works; <code class="language-plaintext highlighter-rouge">site: example.com</code> does not.</li>
-  <li>Group alternatives with parentheses and <code class="language-plaintext highlighter-rouge">OR</code> in capitals, e.g. <code class="language-plaintext highlighter-rouge">(filetype:sql OR filetype:bak)</code>. If a combined query looks off on Google, split it into one query per file type.</li>
-  <li>Treat every result list as a sample, not an inventory. Google itself says <code class="language-plaintext highlighter-rouge">site:</code> results are not exhaustive.</li>
+<li>No space after the colon. <code>site:example.com</code> works; <code>site: example.com</code> does not.</li>
+<li>Group alternatives with parentheses and <code>OR</code> in capitals, e.g. <code>(filetype:sql OR filetype:bak)</code>. If a combined query looks off on Google, split it into one query per file type.</li>
+<li>Treat every result list as a sample, not an inventory. Google itself says <code>site:</code> results are not exhaustive.</li>
 </ol>
-
 <h2 id="build-a-dork-one-step-at-a-time">Build a dork one step at a time</h2>
-
 <p>Start broad and narrow down, so you can see what each piece removes.</p>
-
 <ol>
-  <li>
-    <p>This shows what is indexed for the domain and its subdomains:</p>
-
-    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com
-</code></pre></div>    </div>
-  </li>
-  <li>
-    <p>This hides the main site so test, staging and old portals stand out:</p>
-
-    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com -site:www.example.com
-</code></pre></div>    </div>
-  </li>
-  <li>
-    <p>Add <code class="language-plaintext highlighter-rouge">filetype:pdf</code> to keep only PDFs on those hosts:</p>
-
-    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com -site:www.example.com filetype:pdf
-</code></pre></div>    </div>
-  </li>
-  <li>
-    <p>Add <code class="language-plaintext highlighter-rouge">"confidential"</code> to keep the ones carrying your own marker word:</p>
-
-    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com -site:www.example.com filetype:pdf "confidential"
-</code></pre></div>    </div>
-  </li>
-  <li>
-    <p>Add <code class="language-plaintext highlighter-rouge">after:2026-11-01</code> to see only what changed since your last check:</p>
-
-    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com -site:www.example.com filetype:pdf "confidential" after:2026-11-01
-</code></pre></div>    </div>
-  </li>
+<li>
+<p>This shows what is indexed for the domain and its subdomains:</p>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>site:example.com</span></span></code></pre>
+</li>
+<li>
+<p>This hides the main site so test, staging and old portals stand out:</p>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>site:example.com -site:www.example.com</span></span></code></pre>
+</li>
+<li>
+<p>Add <code>filetype:pdf</code> to keep only PDFs on those hosts:</p>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>site:example.com -site:www.example.com filetype:pdf</span></span></code></pre>
+</li>
+<li>
+<p>Add <code>"confidential"</code> to keep the ones carrying your own marker word:</p>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>site:example.com -site:www.example.com filetype:pdf "confidential"</span></span></code></pre>
+</li>
+<li>
+<p>Add <code>after:2026-11-01</code> to see only what changed since your last check:</p>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>site:example.com -site:www.example.com filetype:pdf "confidential" after:2026-11-01</span></span></code></pre>
+</li>
 </ol>
-
 <h2 id="my-short-list-to-run-against-your-own-domain">My short list to run against your own domain</h2>
-
-<p>Replace <code class="language-plaintext highlighter-rouge">example.com</code> with a domain you own. Run these only against your own organization, or with written permission. Opening, downloading or logging into something on someone else’s system can be illegal even when the search result is public.</p>
-
+<p>Replace <code>example.com</code> with a domain you own. Run these only against your own organization, or with written permission. Opening, downloading or logging into something on someone else’s system can be illegal even when the search result is public.</p>
 <p><strong>Inventory</strong></p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com -site:www.example.com
-site:example.com (inurl:test OR inurl:dev OR inurl:staging)
-</code></pre></div></div>
-
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>site:example.com -site:www.example.com</span></span>
+<span class="line"><span>site:example.com (inurl:test OR inurl:dev OR inurl:staging)</span></span></code></pre>
 <p>The first query finds hosts nobody listed. Those are shadow IT, and nobody patches them.</p>
-
 <p><strong>Documents that should not be public</strong></p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com filetype:pdf ("confidential" OR "internal use only")
-site:example.com (filetype:xlsx OR filetype:csv)
-"@example.com" filetype:xlsx -site:example.com
-</code></pre></div></div>
-
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>site:example.com filetype:pdf ("confidential" OR "internal use only")</span></span>
+<span class="line"><span>site:example.com (filetype:xlsx OR filetype:csv)</span></span>
+<span class="line"><span>"@example.com" filetype:xlsx -site:example.com</span></span></code></pre>
 <p>The last query finds staff lists sitting on other people’s sites.</p>
-
 <p><strong>Dumps, backups and logs</strong></p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com (filetype:sql OR filetype:bak OR filetype:log)
-site:example.com (filetype:zip OR filetype:gz)
-</code></pre></div></div>
-
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>site:example.com (filetype:sql OR filetype:bak OR filetype:log)</span></span>
+<span class="line"><span>site:example.com (filetype:zip OR filetype:gz)</span></span></code></pre>
 <p><strong>Secrets and config</strong></p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com filetype:env
-site:example.com "BEGIN RSA PRIVATE KEY"
-site:example.com ("api_key" OR "secret_key")
-</code></pre></div></div>
-
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>site:example.com filetype:env</span></span>
+<span class="line"><span>site:example.com "BEGIN RSA PRIVATE KEY"</span></span>
+<span class="line"><span>site:example.com ("api_key" OR "secret_key")</span></span></code></pre>
 <p><strong>Login pages and admin panels</strong></p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com (inurl:admin OR inurl:wp-login.php OR inurl:phpmyadmin)
-site:example.com (inurl:jenkins OR inurl:grafana OR inurl:kibana)
-</code></pre></div></div>
-
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>site:example.com (inurl:admin OR inurl:wp-login.php OR inurl:phpmyadmin)</span></span>
+<span class="line"><span>site:example.com (inurl:jenkins OR inurl:grafana OR inurl:kibana)</span></span></code></pre>
 <p><strong>Listings and error pages</strong></p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>site:example.com intitle:"index of"
-site:example.com ("stack trace" OR "Fatal error")
-</code></pre></div></div>
-
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>site:example.com intitle:"index of"</span></span>
+<span class="line"><span>site:example.com ("stack trace" OR "Fatal error")</span></span></code></pre>
 <p><strong>You, on other sites</strong></p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>"example.com" (site:pastebin.com OR site:github.com OR site:trello.com)
-</code></pre></div></div>
-
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>"example.com" (site:pastebin.com OR site:github.com OR site:trello.com)</span></span></code></pre>
 <p>An indexed login page is not a leak by itself, but it tells an attacker exactly where to try stolen passwords. Each one should need to be public, and each one should require MFA.</p>
-
 <h2 id="make-it-a-routine-not-a-one-off">Make it a routine, not a one-off</h2>
-
 <p>A dork only pays off when it runs on a schedule, by someone who owns the results. Monthly works for most teams, plus a run after any launch, migration or new file-sharing tool.</p>
-
 <ol>
-  <li><strong>Prepare:</strong> list every domain you own and the marker words you use (project code names, “confidential”).</li>
-  <li><strong>Search:</strong> run the list on Google, then on Bing. Engines crawl at different times, and Bing documents a few extra operators such as <code class="language-plaintext highlighter-rouge">inbody:</code> and <code class="language-plaintext highlighter-rouge">ip:</code>.</li>
-  <li><strong>Record:</strong> one row per hit: date, query, address, type of data, owner, action and date closed.</li>
-  <li><strong>Fix and confirm:</strong> repeat the same query a week later to make sure it is gone.</li>
+<li><strong>Prepare:</strong> list every domain you own and the marker words you use (project code names, “confidential”).</li>
+<li><strong>Search:</strong> run the list on Google, then on Bing. Engines crawl at different times, and Bing documents a few extra operators such as <code>inbody:</code> and <code>ip:</code>.</li>
+<li><strong>Record:</strong> one row per hit: date, query, address, type of data, owner, action and date closed.</li>
+<li><strong>Fix and confirm:</strong> repeat the same query a week later to make sure it is gone.</li>
 </ol>
-
 <p>If you were planning to script this against Google’s Custom Search JSON API, check its status first. Google has closed it to new customers, and existing customers have until January 1, 2027 to move off it.</p>
-
 <h2 id="found-something-fix-it-in-this-order">Found something? Fix it in this order</h2>
-
 <ol>
-  <li><strong>Take the file offline or put it behind a login.</strong> It is the only step that stops new downloads.</li>
-  <li><strong>Rotate every secret it held.</strong> Once a password, key or token has been public, treat it as burned.</li>
-  <li><strong>Check your web server logs</strong> for earlier requests to that address, so you know whether it was taken.</li>
-  <li><strong>Then remove the search result.</strong> Search Console’s Removals tool hides a URL for about six months. It will come back unless the page is gone, password-protected or marked <code class="language-plaintext highlighter-rouge">noindex</code>.</li>
-  <li><strong>Fix the cause:</strong> the upload setting, folder permission or deploy script that published it.</li>
+<li><strong>Take the file offline or put it behind a login.</strong> It is the only step that stops new downloads.</li>
+<li><strong>Rotate every secret it held.</strong> Once a password, key or token has been public, treat it as burned.</li>
+<li><strong>Check your web server logs</strong> for earlier requests to that address, so you know whether it was taken.</li>
+<li><strong>Then remove the search result.</strong> Search Console’s Removals tool hides a URL for about six months. It will come back unless the page is gone, password-protected or marked <code>noindex</code>.</li>
+<li><strong>Fix the cause:</strong> the upload setting, folder permission or deploy script that published it.</li>
 </ol>
-
-<p>One thing I want to call out because I still see it often: <strong>robots.txt hides nothing.</strong> Google says plainly that it is not a way to keep a page out of results, and the file is public. Listing your sensitive paths there just hands someone a map. Use a login, or <code class="language-plaintext highlighter-rouge">noindex</code> for pages that must stay public.</p>
-
+<p>One thing I want to call out because I still see it often: <strong>robots.txt hides nothing.</strong> Google says plainly that it is not a way to keep a page out of results, and the file is public. Listing your sensitive paths there just hands someone a map. Use a login, or <code>noindex</code> for pages that must stay public.</p>
 <h2 id="what-dorking-will-never-show-you">What dorking will never show you</h2>
-
 <p>A clean result is not a clean bill of health. Search engines only show what they have indexed. Three big categories sit outside that view:</p>
-
 <ul>
-  <li><strong>Open services with no page linking to them:</strong> a database port, a forgotten VPN gateway, a test server. A scanner will find these; a search will not.</li>
-  <li>
-    <p><strong>Public code repositories.</strong> MITRE tracks this separately (T1593.003). Use GitHub’s own code search on your org, for example:</p>
-
-    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>org:your-org path:*.env
-</code></pre></div>    </div>
-  </li>
-  <li><strong>Paste sites, Telegram channels and criminal forums</strong>, where leaked credentials actually travel.</li>
+<li>
+<p><strong>Open services with no page linking to them:</strong> a database port, a forgotten VPN gateway, a test server. A scanner will find these; a search will not.</p>
+</li>
+<li>
+<p><strong>Public code repositories.</strong> MITRE tracks this separately (T1593.003). Use GitHub’s own code search on your org, for example:</p>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>org:your-org path:*.env</span></span></code></pre>
+</li>
+<li>
+<p><strong>Paste sites, Telegram channels and criminal forums</strong>, where leaked credentials actually travel.</p>
+</li>
 </ul>
-
 <p>So treat dorking as what it is: a fast, free, manual check. It belongs in your routine next to continuous attack-surface monitoring, not in place of it.</p>
-
 <p>If you want to go deeper, the full <a href="https://brandefense.io/knowledge-hub/guides/google-dorking-101/">Brandefense guide</a> has a 40-query cheat sheet with what each hit means and what to do about it. Pick one domain this week, run the inventory queries, and see what comes back. You may be surprised.</p>
-
-<p><em>Source: <a href="https://brandefense.io/knowledge-hub/guides/google-dorking-101/">Google Dorks 101: Commands and a Cheat Sheet for Defenders</a>, Brandefense Research Team, updated November 2026. Further reading: <a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/01-Conduct_Search_Engine_Discovery_Reconnaissance_for_Information_Leakage/">OWASP WSTG-INFO-01</a>, <a href="https://attack.mitre.org/techniques/T1593/002/">MITRE ATT&amp;CK T1593.002</a>, <a href="https://www.exploit-db.com/google-hacking-database">Google Hacking Database</a>.</em></p>]]></content><author><name>P. R. Manjee</name></author><category term="security" /><category term="osint" /><category term="defense" /><summary type="html"><![CDATA[What Google dorking is, which operators still work in 2026, and a short monthly routine for finding your own exposed files, logins and keys.]]></summary></entry><entry><title type="html">FleetCommand: running a fleet of coding agents without losing track of them</title><link href="https://princerehman.com/blog/2026/12/fleetcommand-running-a-fleet-of-coding-agents/" rel="alternate" type="text/html" title="FleetCommand: running a fleet of coding agents without losing track of them" /><published>2026-12-14T10:25:00-06:00</published><updated>2026-12-14T10:25:00-06:00</updated><id>https://princerehman.com/blog/2026/12/fleetcommand-running-a-fleet-of-coding-agents</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/fleetcommand-running-a-fleet-of-coding-agents/"><![CDATA[<p>Running one coding agent is straightforward. Running ten at once is where the trouble starts: agents overwrite each other’s work, planning and doing get mixed together, and tokens are spent on context that no single agent needed. FleetCommand is the system I built to solve that problem.</p>
-
-<figure class="media-image"><img src="/blog/media/fleetcommand/mac-agent-map.webp" alt="The FleetView map: each agent's status, from the Spacedock to the agents waiting on a decision." loading="lazy" decoding="async" /><figcaption>The FleetView map: each agent's status, from the Spacedock to the agents waiting on a decision.</figcaption></figure>
-
+<p><em>Source: <a href="https://brandefense.io/knowledge-hub/guides/google-dorking-101/">Google Dorks 101: Commands and a Cheat Sheet for Defenders</a>, Brandefense Research Team, updated November 2026. Further reading: <a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/01-Conduct_Search_Engine_Discovery_Reconnaissance_for_Information_Leakage/">OWASP WSTG-INFO-01</a>, <a href="https://attack.mitre.org/techniques/T1593/002/">MITRE ATT&#x26;CK T1593.002</a>, <a href="https://www.exploit-db.com/google-hacking-database">Google Hacking Database</a>.</em></p>]]></content><author><name>P. R. Manjee</name></author><category term="security" /><category term="osint" /><category term="defense" /><summary type="html"><![CDATA[What Google dorking is, which operators still work in 2026, and a short monthly routine for finding your own exposed files, logins and keys.]]></summary></entry>
+<entry><title type="html">FleetCommand: running a fleet of coding agents without losing track of them</title><link href="https://princerehman.com/blog/2026/12/fleetcommand-running-a-fleet-of-coding-agents/" rel="alternate" type="text/html" title="FleetCommand: running a fleet of coding agents without losing track of them" /><published>2026-12-14T10:25:00-06:00</published><updated>2026-12-14T10:25:00-06:00</updated><id>https://princerehman.com/blog/2026/12/fleetcommand-running-a-fleet-of-coding-agents</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/fleetcommand-running-a-fleet-of-coding-agents/"><![CDATA[<p>Running one coding agent is straightforward. Running ten at once is where the trouble starts: agents overwrite each other’s work, planning and doing get mixed together, and tokens are spent on context that no single agent needed. FleetCommand is the system I built to solve that problem.</p>
+<figure class="media-image"><img src="/blog/media/fleetcommand/mac-agent-map.webp" alt="The FleetView map: each agent&#x27;s status, from the Spacedock to the agents waiting on a decision." loading="lazy" decoding="async"><figcaption>The FleetView map: each agent's status, from the Spacedock to the agents waiting on a decision.</figcaption></figure>
 <h2 id="how-it-works">How it works</h2>
-
 <p>FleetCommand maps agile delivery onto a command hierarchy. Epics become Planets, features become Space Stations, sprints become Ships, tasks go to Commanders and atomic work items go to Fighter sub-agents. Each rank has its own scope and its own git boundary.</p>
-
 <ul>
-  <li><strong>One point of contact.</strong> You talk to a single supervisor, the First Mate. It plans the work, starts agents, answers their questions and brings finished work back to you.</li>
-  <li><strong>Isolation by default.</strong> Every agent works in its own copy of the repository, on its own branch. Nothing reaches <code class="language-plaintext highlighter-rouge">main</code> until it is checked and accepted.</li>
-  <li><strong>The right model for the job.</strong> Each rank is routed to the inference tier it actually needs, so planning and review get the strongest model and routine work does not.</li>
-  <li><strong>Your machines, your folders.</strong> It runs on macOS and Windows, with Linux smoke-tested, inside the project folders you already have, through one command-line program, <code class="language-plaintext highlighter-rouge">fleetctl</code>, and one window, FleetView.</li>
+<li><strong>One point of contact.</strong> You talk to a single supervisor, the First Mate. It plans the work, starts agents, answers their questions and brings finished work back to you.</li>
+<li><strong>Isolation by default.</strong> Every agent works in its own copy of the repository, on its own branch. Nothing reaches <code>main</code> until it is checked and accepted.</li>
+<li><strong>The right model for the job.</strong> Each rank is routed to the inference tier it actually needs, so planning and review get the strongest model and routine work does not.</li>
+<li><strong>Your machines, your folders.</strong> It runs on macOS and Windows, with Linux smoke-tested, inside the project folders you already have, through one command-line program, <code>fleetctl</code>, and one window, FleetView.</li>
 </ul>
-
-<figure class="media-image"><img src="/blog/media/fleetcommand/hierarchy.svg" alt="Each rank holds one level of the plan, and a task reaches main only after it is checked and accepted." loading="lazy" decoding="async" /><figcaption>Each rank holds one level of the plan, and a task reaches main only after it is checked and accepted.</figcaption></figure>
-
-<figure class="media-image"><img src="/blog/media/fleetcommand/mac-dashboard.webp" alt="The FleetView dashboard: agents working, tasks waiting on the owner, spend and token use." loading="lazy" decoding="async" /><figcaption>The FleetView dashboard: agents working, tasks waiting on the owner, spend and token use.</figcaption></figure>
-
+<figure class="media-image"><img src="/blog/media/fleetcommand/hierarchy.svg" alt="Each rank holds one level of the plan, and a task reaches main only after it is checked and accepted." loading="lazy" decoding="async"><figcaption>Each rank holds one level of the plan, and a task reaches main only after it is checked and accepted.</figcaption></figure>
+<figure class="media-image"><img src="/blog/media/fleetcommand/mac-dashboard.webp" alt="The FleetView dashboard: agents working, tasks waiting on the owner, spend and token use." loading="lazy" decoding="async"><figcaption>The FleetView dashboard: agents working, tasks waiting on the owner, spend and token use.</figcaption></figure>
 <h2 id="a-working-example">A working example</h2>
-
 <p>This blog is one. The task to build it was planned, dispatched to a Commander in its own berth, built, checked and committed on its own branch, and then handed back for review before anything was published.</p>
-
 <h2 id="try-it">Try it</h2>
-
 <p>FleetCommand is open source. The repository has the install steps, the user manual and the full glossary of ranks.</p>
-
 <ul>
-  <li>Repository: <a href="https://github.com/princemanjee/FleetCommand">github.com/princemanjee/FleetCommand</a></li>
-  <li>Project page: <a href="https://cv.princerehman.com/FleetCommand/">cv.princerehman.com/FleetCommand</a></li>
+<li>Repository: <a href="https://github.com/princemanjee/FleetCommand">github.com/princemanjee/FleetCommand</a></li>
+<li>Project page: <a href="https://cv.princerehman.com/FleetCommand/">cv.princerehman.com/FleetCommand</a></li>
 </ul>
-
-<p>If you run more than one agent at a time and want to compare notes, <a href="/contact/">let me know</a>.</p>]]></content><author><name>P. R. Manjee</name></author><category term="FleetCommand" /><category term="AI agents" /><category term="projects" /><summary type="html"><![CDATA[FleetCommand gives every level of software delivery its own rank, scope and git boundary, so many coding agents can work at once and nothing reaches main unchecked.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/fleetcommand/mac-agent-map.webp" /><media:content medium="image" url="https://princerehman.com/blog/media/fleetcommand/mac-agent-map.webp" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">ApexNull Racing: an original anti-gravity combat racer</title><link href="https://princerehman.com/blog/2026/12/apexnull-racing-an-original-anti-gravity-racer/" rel="alternate" type="text/html" title="ApexNull Racing: an original anti-gravity combat racer" /><published>2026-12-14T10:20:00-06:00</published><updated>2026-12-14T10:20:00-06:00</updated><id>https://princerehman.com/blog/2026/12/apexnull-racing-an-original-anti-gravity-racer</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/apexnull-racing-an-original-anti-gravity-racer/"><![CDATA[<p>ApexNull Racing is an anti-gravity combat racer I am building in Godot 4 with a coding agent, one generation at a time. Every team, track, pilot and piece of art in it is original.</p>
-
-<figure class="media-image"><img src="/images/projects/apexnull/racing.webp" alt="A Gen 4 race in the browser build." loading="lazy" decoding="async" /><figcaption>A Gen 4 race in the browser build.</figcaption></figure>
-
+<p>If you run more than one agent at a time and want to compare notes, <a href="/contact/">let me know</a>.</p>]]></content><author><name>P. R. Manjee</name></author><category term="FleetCommand" /><category term="AI agents" /><category term="projects" /><summary type="html"><![CDATA[FleetCommand gives every level of software delivery its own rank, scope and git boundary, so many coding agents can work at once and nothing reaches main unchecked.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/fleetcommand/mac-agent-map.webp" /><media:content medium="image" url="https://princerehman.com/blog/media/fleetcommand/mac-agent-map.webp" xmlns:media="http://search.yahoo.com/mrss/" /></entry>
+<entry><title type="html">ApexNull Racing: an original anti-gravity combat racer</title><link href="https://princerehman.com/blog/2026/12/apexnull-racing-an-original-anti-gravity-racer/" rel="alternate" type="text/html" title="ApexNull Racing: an original anti-gravity combat racer" /><published>2026-12-14T10:20:00-06:00</published><updated>2026-12-14T10:20:00-06:00</updated><id>https://princerehman.com/blog/2026/12/apexnull-racing-an-original-anti-gravity-racer</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/apexnull-racing-an-original-anti-gravity-racer/"><![CDATA[<p>ApexNull Racing is an anti-gravity combat racer I am building in Godot 4 with a coding agent, one generation at a time. Every team, track, pilot and piece of art in it is original.</p>
+<figure class="media-image"><img src="/images/projects/apexnull/racing.webp" alt="A Gen 4 race in the browser build." loading="lazy" decoding="async"><figcaption>A Gen 4 race in the browser build.</figcaption></figure>
 <h2 id="four-generations-in-one-build">Four generations in one build</h2>
-
 <p>The title screen’s generation switch picks a ruleset, and every difference between generations comes from those rules files rather than from separate code:</p>
-
 <ul>
-  <li><strong>Gen 1:</strong> digital steering and walls that nearly stop you dead.</li>
-  <li><strong>Gen 2:</strong> softer walls, shield energy that eliminates you at zero, a recharge lane and time trial.</li>
-  <li><strong>Gen 3:</strong> analog input, the Zenith speed class and an elimination-scored combat mode.</li>
-  <li><strong>Gen 4:</strong> a rechargeable boost, a speed-escalation survival mode and a full post-processing stack.</li>
+<li><strong>Gen 1:</strong> digital steering and walls that nearly stop you dead.</li>
+<li><strong>Gen 2:</strong> softer walls, shield energy that eliminates you at zero, a recharge lane and time trial.</li>
+<li><strong>Gen 3:</strong> analog input, the Zenith speed class and an elimination-scored combat mode.</li>
+<li><strong>Gen 4:</strong> a rechargeable boost, a speed-escalation survival mode and a full post-processing stack.</li>
 </ul>
-
 <h2 id="built-to-be-checked">Built to be checked</h2>
-
 <p>The simulation is a pure core, separate from the scenes that draw it, and it is deterministic: the same inputs give the same race, bit for bit. That one decision carries the rest of the project. Golden replays and hashes catch any drift on every push, the online client predicts its own craft and reconciles against the server, and a performance change can be proved to leave the simulation untouched.</p>
-
-<figure class="media-image"><img src="/blog/media/apexnull/architecture.svg" alt="One deterministic core: the scenes draw it, the golden replays check it, and online play shares it." loading="lazy" decoding="async" /><figcaption>One deterministic core: the scenes draw it, the golden replays check it, and online play shares it.</figcaption></figure>
-
-<div class="media-gallery" role="group" aria-label="Gallery"><figure class="media-image"><a href="/images/projects/apexnull/eliminated.webp"><img src="/images/projects/apexnull/eliminated.webp" alt="Shield energy at zero ends the race." loading="lazy" decoding="async" /></a><figcaption>Shield energy at zero ends the race.</figcaption></figure><figure class="media-image"><a href="/images/projects/apexnull/results.webp"><img src="/images/projects/apexnull/results.webp" alt="The results screen." loading="lazy" decoding="async" /></a><figcaption>The results screen.</figcaption></figure></div>
-
+<figure class="media-image"><img src="/blog/media/apexnull/architecture.svg" alt="One deterministic core: the scenes draw it, the golden replays check it, and online play shares it." loading="lazy" decoding="async"><figcaption>One deterministic core: the scenes draw it, the golden replays check it, and online play shares it.</figcaption></figure>
+<div class="media-gallery" role="group" aria-label="Gallery"><figure class="media-image"><a href="/images/projects/apexnull/eliminated.webp"><img src="/images/projects/apexnull/eliminated.webp" alt="Shield energy at zero ends the race." loading="lazy" decoding="async"></a><figcaption>Shield energy at zero ends the race.</figcaption></figure><figure class="media-image"><a href="/images/projects/apexnull/results.webp"><img src="/images/projects/apexnull/results.webp" alt="The results screen." loading="lazy" decoding="async"></a><figcaption>The results screen.</figcaption></figure></div>
 <p>Online play supports up to eight pilots, with AI filling any empty places at five difficulty tiers, each measured against a target pace. Circuits come from a seeded generator and an authoring tool for loops, corkscrews and a closed pipe, and a validator checks every one before it ships. A browser build runs inside Discord as an Activity.</p>
-
 <h2 id="status">Status</h2>
-
-<p>All four generations are playable from one build, with tooling and local continuous integration. The Discord Activity build is in progress. The source is private, so the <a href="/work/projects/apexnull/">project page</a> is the public record of it.</p>]]></content><author><name>P. R. Manjee</name></author><category term="ApexNull Racing" /><category term="games" /><category term="Godot" /><category term="projects" /><summary type="html"><![CDATA[Four generations of racing rules in one build, on a deterministic simulation core, with online races for up to eight pilots.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/apexnull/racing.webp" /><media:content medium="image" url="https://princerehman.com/blog/media/apexnull/racing.webp" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Gambit Fighters: chess where every capture is a duel</title><link href="https://princerehman.com/blog/2026/12/gambit-fighters-chess-where-every-capture-is-a-duel/" rel="alternate" type="text/html" title="Gambit Fighters: chess where every capture is a duel" /><published>2026-12-14T10:15:00-06:00</published><updated>2026-12-14T10:15:00-06:00</updated><id>https://princerehman.com/blog/2026/12/gambit-fighters-chess-where-every-capture-is-a-duel</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/gambit-fighters-chess-where-every-capture-is-a-duel/"><![CDATA[<p>In chess, a capture is certain: the attacking piece takes the square. Gambit Fighters asks what happens if it is not. The pieces move under FIDE chess rules, but every capture attempt cuts to a one-on-one, cel-shaded fighting duel, and the winner holds the square.</p>
-
-<div class="media-gallery" role="group" aria-label="Gallery"><figure class="media-image"><a href="/blog/media/gambit-fighters/1_board.webp"><img src="/blog/media/gambit-fighters/1_board.webp" alt="The board, played under standard chess rules." loading="lazy" decoding="async" /></a><figcaption>The board, played under standard chess rules.</figcaption></figure><figure class="media-image"><a href="/blog/media/gambit-fighters/2_transition.webp"><img src="/blog/media/gambit-fighters/2_transition.webp" alt="A capture attempt cuts to the arena." loading="lazy" decoding="async" /></a><figcaption>A capture attempt cuts to the arena.</figcaption></figure><figure class="media-image"><a href="/blog/media/gambit-fighters/3_fight.webp"><img src="/blog/media/gambit-fighters/3_fight.webp" alt="Pawn against Rook: the Rook fights as its rock monster." loading="lazy" decoding="async" /></a><figcaption>Pawn against Rook: the Rook fights as its rock monster.</figcaption></figure><figure class="media-image"><a href="/blog/media/gambit-fighters/4_return.webp"><img src="/blog/media/gambit-fighters/4_return.webp" alt="The winner returns to hold the square." loading="lazy" decoding="async" /></a><figcaption>The winner returns to hold the square.</figcaption></figure></div>
-
+<p>All four generations are playable from one build, with tooling and local continuous integration. The Discord Activity build is in progress. The source is private, so the <a href="/work/projects/apexnull/">project page</a> is the public record of it.</p>]]></content><author><name>P. R. Manjee</name></author><category term="ApexNull Racing" /><category term="games" /><category term="Godot" /><category term="projects" /><summary type="html"><![CDATA[Four generations of racing rules in one build, on a deterministic simulation core, with online races for up to eight pilots.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/apexnull/racing.webp" /><media:content medium="image" url="https://princerehman.com/blog/media/apexnull/racing.webp" xmlns:media="http://search.yahoo.com/mrss/" /></entry>
+<entry><title type="html">Gambit Fighters: chess where every capture is a duel</title><link href="https://princerehman.com/blog/2026/12/gambit-fighters-chess-where-every-capture-is-a-duel/" rel="alternate" type="text/html" title="Gambit Fighters: chess where every capture is a duel" /><published>2026-12-14T10:15:00-06:00</published><updated>2026-12-14T10:15:00-06:00</updated><id>https://princerehman.com/blog/2026/12/gambit-fighters-chess-where-every-capture-is-a-duel</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/gambit-fighters-chess-where-every-capture-is-a-duel/"><![CDATA[<p>In chess, a capture is certain: the attacking piece takes the square. Gambit Fighters asks what happens if it is not. The pieces move under FIDE chess rules, but every capture attempt cuts to a one-on-one, cel-shaded fighting duel, and the winner holds the square.</p>
+<div class="media-gallery" role="group" aria-label="Gallery"><figure class="media-image"><a href="/blog/media/gambit-fighters/1_board.webp"><img src="/blog/media/gambit-fighters/1_board.webp" alt="The board, played under standard chess rules." loading="lazy" decoding="async"></a><figcaption>The board, played under standard chess rules.</figcaption></figure><figure class="media-image"><a href="/blog/media/gambit-fighters/2_transition.webp"><img src="/blog/media/gambit-fighters/2_transition.webp" alt="A capture attempt cuts to the arena." loading="lazy" decoding="async"></a><figcaption>A capture attempt cuts to the arena.</figcaption></figure><figure class="media-image"><a href="/blog/media/gambit-fighters/3_fight.webp"><img src="/blog/media/gambit-fighters/3_fight.webp" alt="Pawn against Rook: the Rook fights as its rock monster." loading="lazy" decoding="async"></a><figcaption>Pawn against Rook: the Rook fights as its rock monster.</figcaption></figure><figure class="media-image"><a href="/blog/media/gambit-fighters/4_return.webp"><img src="/blog/media/gambit-fighters/4_return.webp" alt="The winner returns to hold the square." loading="lazy" decoding="async"></a><figcaption>The winner returns to hold the square.</figcaption></figure></div>
 <h2 id="every-piece-fights-its-own-way">Every piece fights its own way</h2>
-
 <p>All six pieces fight with their own data. Quick pieces (Pawn, Bishop, Queen) move fast and hit light; heavy pieces (Knight, Rook, King) move slower and hit hard. Each has its own Magic: the Pawn fires an energy blast from its spear, the Queen a beam from her tiara, the Bishop calls down lightning a moment after marking the spot, and the King sends a shockwave along the ground that you have to jump. The Knight has no Magic and takes less damage instead, and the Rook turns into a boulder-throwing rock monster for the length of the duel.</p>
-
 <h2 id="chess-endings-rethought">Chess endings, rethought</h2>
-
-<figure class="media-image"><img src="/blog/media/gambit-fighters/capture-flow.svg" alt="Every capture attempt is settled by a Duel." loading="lazy" decoding="async" /><figcaption>Every capture attempt is settled by a Duel.</figcaption></figure>
-
+<figure class="media-image"><img src="/blog/media/gambit-fighters/capture-flow.svg" alt="Every capture attempt is settled by a Duel." loading="lazy" decoding="async"><figcaption>Every capture attempt is settled by a Duel.</figcaption></figure>
 <p>A capture can fail. When the Defender wins, the Attacker is Repelled: it is removed and the Defender keeps its square. If removing it leaves its own king in check, that king is exposed, and the other side may make a capture attempt on it. Checkmate becomes a Last Stand, where the mated king fights the checking piece for its life. Stalemate and the other draws become a King’s Duel between the two kings. With duels switched off, it plays as ordinary chess.</p>
-
-<figure class="media-video"><video controls="" preload="metadata" playsinline=""><source src="/blog/media/gambit-fighters/win-vortex.mp4" type="video/mp4" /><a href="/blog/media/gambit-fighters/win-vortex.mp4">Download the video</a></video><figcaption>A duel win.</figcaption></figure>
-
+<figure class="media-video"><video controls preload="metadata" playsinline><source src="/blog/media/gambit-fighters/win-vortex.mp4" type="video/mp4"><a href="/blog/media/gambit-fighters/win-vortex.mp4">Download the video</a></video><figcaption>A duel win.</figcaption></figure>
 <h2 id="under-the-hood">Under the hood</h2>
-
 <p>The duel simulation is deterministic, with integer maths at a fixed 60 Hz and no randomness, so every duel can be replayed from its recorded inputs. The computer opponent pairs Stockfish’s candidate moves with the odds of winning each resulting duel, and its fighter reads the same snapshot a test does. Games autosave after every move and export to PGN, with each duel’s result kept as a comment.</p>
-
-<p>Gambit Fighters runs on Windows and macOS, built in Godot 4. The source is private. If you would like to play a build, <a href="/contact/">get in touch</a>.</p>]]></content><author><name>P. R. Manjee</name></author><category term="Gambit Fighters" /><category term="games" /><category term="Godot" /><category term="projects" /><summary type="html"><![CDATA[The pieces move under FIDE chess rules, and every capture attempt cuts to a one-on-one fighting duel. The winner holds the square.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/gambit-fighters/3_fight.webp" /><media:content medium="image" url="https://princerehman.com/blog/media/gambit-fighters/3_fight.webp" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Three papers: photonic computing, digital privacy and AI reasoning</title><link href="https://princerehman.com/blog/2026/12/three-papers-light-privacy-and-reasoning/" rel="alternate" type="text/html" title="Three papers: photonic computing, digital privacy and AI reasoning" /><published>2026-12-14T10:10:00-06:00</published><updated>2026-12-14T10:10:00-06:00</updated><id>https://princerehman.com/blog/2026/12/three-papers-light-privacy-and-reasoning</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/three-papers-light-privacy-and-reasoning/"><![CDATA[<p>Over the past year I have published three long-form papers. Each one takes a position and backs it with sources. Here is what each argues, and where to read it in full.</p>
-
+<p>Gambit Fighters runs on Windows and macOS, built in Godot 4. The source is private. If you would like to play a build, <a href="/contact/">get in touch</a>.</p>]]></content><author><name>P. R. Manjee</name></author><category term="Gambit Fighters" /><category term="games" /><category term="Godot" /><category term="projects" /><summary type="html"><![CDATA[The pieces move under FIDE chess rules, and every capture attempt cuts to a one-on-one fighting duel. The winner holds the square.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/gambit-fighters/3_fight.webp" /><media:content medium="image" url="https://princerehman.com/blog/media/gambit-fighters/3_fight.webp" xmlns:media="http://search.yahoo.com/mrss/" /></entry>
+<entry><title type="html">Three papers: photonic computing, digital privacy and AI reasoning</title><link href="https://princerehman.com/blog/2026/12/three-papers-light-privacy-and-reasoning/" rel="alternate" type="text/html" title="Three papers: photonic computing, digital privacy and AI reasoning" /><published>2026-12-14T10:10:00-06:00</published><updated>2026-12-14T10:10:00-06:00</updated><id>https://princerehman.com/blog/2026/12/three-papers-light-privacy-and-reasoning</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/three-papers-light-privacy-and-reasoning/"><![CDATA[<p>Over the past year I have published three long-form papers. Each one takes a position and backs it with sources. Here is what each argues, and where to read it in full.</p>
 <h2 id="photonic-computing-a-light-based-architectural-response-to-the-end-of-electronic-scaling">Photonic Computing: a light-based architectural response to the end of electronic scaling</h2>
-
 <p><em>April 2026 · about 10,400 words · 24 verified sources, IEEE citation style</em></p>
-
 <p>AI workloads keep growing while copper interconnects and silicon transistors approach their electrical limits. The paper argues that photonic computing, which combines light-based on-chip and off-chip interconnects with multi-level wavelength encoding, is the most credible architectural response to the end of Moore’s Law scaling and to the bandwidth and power crisis of the AI era. It covers the history, the physics of the advantage, laboratory benchmarks and commercial products, the engineering challenges, and the negative consequences, from stranded capital to supply-chain risk. The position it defends is aggressive hybrid electronic-photonic deployment now, with all-optical systems maturing over the coming decade.</p>
-
 <p><a href="https://cv.princerehman.com/PhotonicComputing/">Read Photonic Computing</a></p>
-
 <h2 id="the-panopticon-paradigm-structural-subversion-and-the-controlled-illusion-of-digital-privacy">The Panopticon Paradigm: structural subversion and the controlled illusion of digital privacy</h2>
-
 <p><em>February 2026</em></p>
-
 <p>This paper treats digital privacy not as a right under siege but as an illusion under management. It traces how intelligence agencies, legislators and technology companies have shaped the digital stack, from hardware and protocols to cloud platforms and “secure” apps, around persistent access paths, from the Clipper Chip to BULLRUN and PRISM to recent disclosures about escrowed encryption keys. Its aim is to replace superstition with structure: to show that what feels like random intrusion is the predictable behaviour of a system designed for visibility.</p>
-
 <p><a href="https://cv.princerehman.com/PanopticonParadigm/">Read The Panopticon Paradigm</a></p>
-
 <h2 id="reasoning-strategies-for-ai-decision-making-a-practical-guide">Reasoning Strategies for AI Decision Making: a practical guide</h2>
-
 <p><em>Revised edition, April 2026</em></p>
-
 <p>Large language models do not reason by default. This guide surveys the major families of reasoning strategies (single-path, multi-path, self-refinement, decomposition, retrieval-augmented and abstraction-based), explains how each works and where it breaks down, and gives practitioners a six-dimension framework for choosing between them. It also covers how model-native reasoning relates to prompt-level strategies. Every factual claim was checked through a Chain-of-Verification process, and the verification summary is appended.</p>
-
-<figure class="media-image"><img src="/blog/media/papers/reasoning-families.svg" alt="The six strategy families the guide compares, each with a well-known example." loading="lazy" decoding="async" /><figcaption>The six strategy families the guide compares, each with a well-known example.</figcaption></figure>
-
+<figure class="media-image"><img src="/blog/media/papers/reasoning-families.svg" alt="The six strategy families the guide compares, each with a well-known example." loading="lazy" decoding="async"><figcaption>The six strategy families the guide compares, each with a well-known example.</figcaption></figure>
 <p><a href="https://cv.princerehman.com/EngineeredPromptLibrary/">Read Reasoning Strategies for AI Decision Making</a></p>
-
-<p>Questions, corrections and counter-arguments are welcome. <a href="/contact/">Let me know</a>.</p>]]></content><author><name>P. R. Manjee</name></author><category term="research" /><category term="papers" /><category term="AI" /><category term="privacy" /><summary type="html"><![CDATA[A short guide to my three published papers, with what each argues and where to read it.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/papers/reasoning-families.svg" /><media:content medium="image" url="https://princerehman.com/blog/media/papers/reasoning-families.svg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Conduct of a Gentleman</title><link href="https://princerehman.com/blog/2026/12/the-rules-of-being-a-gentleman/" rel="alternate" type="text/html" title="Conduct of a Gentleman" /><published>2026-12-14T10:05:00-06:00</published><updated>2026-12-14T10:05:00-06:00</updated><id>https://princerehman.com/blog/2026/12/the-rules-of-being-a-gentleman</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/the-rules-of-being-a-gentleman/"><![CDATA[<p><strong>1. Be on time, every time.</strong><br />
+<p>Questions, corrections and counter-arguments are welcome. <a href="/contact/">Let me know</a>.</p>]]></content><author><name>P. R. Manjee</name></author><category term="research" /><category term="papers" /><category term="AI" /><category term="privacy" /><summary type="html"><![CDATA[A short guide to my three published papers, with what each argues and where to read it.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/papers/reasoning-families.svg" /><media:content medium="image" url="https://princerehman.com/blog/media/papers/reasoning-families.svg" xmlns:media="http://search.yahoo.com/mrss/" /></entry>
+<entry><title type="html">Conduct of a Gentleman</title><link href="https://princerehman.com/blog/2026/12/the-rules-of-being-a-gentleman/" rel="alternate" type="text/html" title="Conduct of a Gentleman" /><published>2026-12-14T10:05:00-06:00</published><updated>2026-12-14T10:05:00-06:00</updated><id>https://princerehman.com/blog/2026/12/the-rules-of-being-a-gentleman</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/the-rules-of-being-a-gentleman/"><![CDATA[<p><strong>1. Be on time, every time.</strong><br>
 Girlfriend, wife, friend, or boss, it makes no difference. Arrive at least ten minutes early.</p>
-
-<p><strong>2. Hold the door.</strong><br />
+<p><strong>2. Hold the door.</strong><br>
 The only door a lady should ever have to open for herself is the one to the bathroom.</p>
-
-<p><strong>3. Mind your language.</strong><br />
+<p><strong>3. Mind your language.</strong><br>
 Cursing and crude talk have never been stylish. Online or in person, a gentleman keeps his composure.</p>
-
-<p><strong>4. Be confident, and take help when you need it.</strong><br />
+<p><strong>4. Be confident, and take help when you need it.</strong><br>
 If you are the smartest person in the room, you are in the wrong room. Asking for advice carries no shame.</p>
-
-<p><strong>5. Greet people properly.</strong><br />
+<p><strong>5. Greet people properly.</strong><br>
 With a man, say your name loud and clear and offer a firm handshake. With a lady, the introduction stays the same and the grip softens. If you are seated, stand up straight before you greet anyone.</p>
-
-<p><strong>6. Give everyone the same kindness and respect.</strong><br />
+<p><strong>6. Give everyone the same kindness and respect.</strong><br>
 A gentleman is courteous to all, regardless of age, gender, religion, origin, or appearance.</p>
-
-<p><strong>7. A lady can never receive too many compliments.</strong><br />
+<p><strong>7. A lady can never receive too many compliments.</strong><br>
 Make each one well said and sincere.</p>
-
-<p><strong>8. Leave the room the way you found it.</strong><br />
+<p><strong>8. Leave the room the way you found it.</strong><br>
 Put the toilet seat down. Push your chair back under the table.</p>
-
-<p><strong>9. Bring your table manners with you.</strong><br />
+<p><strong>9. Bring your table manners with you.</strong><br>
 Stand when a lady excuses herself from the table. Chew with your mouth closed, never talk with it full, and wait until everyone has been served before you start eating.</p>
-
-<p><strong>10. Never split a bill.</strong><br />
+<p><strong>10. Never split a bill.</strong><br>
 With friends, take turns picking up the check. At a business dinner, you pay for the person you invited. A lady does not pay unless she truly insists, and a gentleman knows the difference between a polite gesture and a sincere request.</p>
-
-<p><strong>11. Keep your word, and keep a confidence.</strong><br />
+<p><strong>11. Keep your word, and keep a confidence.</strong><br>
 Never promise what you cannot deliver. Let integrity be what you are known for.</p>
-
-<p><strong>12. Say thank you.</strong><br />
+<p><strong>12. Say thank you.</strong><br>
 It costs nothing, and it can work miracles.</p>
-
-<p><strong>13. Know your limits.</strong><br />
-Nobody looks stylish leaving a restaurant drunk. A gentleman knows where his limits are in everything he does.</p>]]></content><author><name>P. R. Manjee</name></author><category term="life" /><category term="etiquette" /><summary type="html"><![CDATA[Thirteen rules for conducting yourself as a gentleman.]]></summary></entry><entry><title type="html">Writing a post from a plain text file</title><link href="https://princerehman.com/blog/2026/12/writing-a-post-from-a-plain-text-file/" rel="alternate" type="text/html" title="Writing a post from a plain text file" /><published>2026-12-14T10:00:00-06:00</published><updated>2026-12-14T10:00:00-06:00</updated><id>https://princerehman.com/blog/2026/12/writing-a-post-from-a-plain-text-file</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/writing-a-post-from-a-plain-text-file/"><![CDATA[<p>This post started as a .txt file with no formatting at all. The first line became the title, the file’s date became the post date, and the file name became nothing more than a fallback.</p>
-
-<p>Paste a YouTube link on its own line and it becomes a player:</p>
-
-<figure class="media-embed"><iframe src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe></figure>
-
-<p>Vimeo works the same way:</p>
-
-<figure class="media-embed"><iframe src="https://player.vimeo.com/video/1084537?dnt=1" title="Vimeo video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe></figure>
-
-<p>So do YouTube Shorts, which play in a tall frame, and links with a start time such as youtu.be/ID?t=90.</p>
-
-<p>A picture placed next to this file in the drop folder is copied along with it:</p>
-
-<figure class="media-image"><img src="/blog/media/writing-a-post-from-a-plain-text-file/studio-light.jpg" alt="A gradient in the blog's default hue, 263 degrees." loading="lazy" decoding="async" /><figcaption>A gradient in the blog's default hue, 263 degrees.</figcaption></figure>
-
-<p>Any other web address on its own line becomes a plain link:</p>
-
-<p class="media-link"><a href="https://princerehman.com/work/">https://princerehman.com/work/</a></p>
-
-<p>Paragraphs are separated by a blank line, and that is all the formatting a plain text post needs.</p>]]></content><author><name>P. R. Manjee</name></author><category term="blog" /><category term="how-to" /><summary type="html"><![CDATA[This post started as a .txt file with no formatting at all. The first line became the title, the file’s date became the post date, and the file name became nothing more than a fallback.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/writing-a-post-from-a-plain-text-file/studio-light.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/writing-a-post-from-a-plain-text-file/studio-light.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">A tour of rich media on this blog</title><link href="https://princerehman.com/blog/2026/12/a-tour-of-rich-media-on-this-blog/" rel="alternate" type="text/html" title="A tour of rich media on this blog" /><published>2026-12-14T09:00:00-06:00</published><updated>2026-12-14T09:00:00-06:00</updated><id>https://princerehman.com/blog/2026/12/a-tour-of-rich-media-on-this-blog</id><content type="html" xml:base="https://princerehman.com/blog/2026/12/a-tour-of-rich-media-on-this-blog/"><![CDATA[<p>This post was made by dropping one folder into <code class="language-plaintext highlighter-rouge">blog/drop/</code>: this Markdown file and the pictures, video and audio beside it. No front matter and no HTML were needed for most of it. The converter copied every media file into the blog and pointed the links at the copies.</p>
-
-<h2 id="a-single-picture">A single picture</h2>
-
-<p>Put the file name on its own line. Text after a vertical bar becomes the caption.</p>
-
-<figure class="media-image"><img src="/blog/media/a-tour-of-rich-media-on-this-blog/cover.jpg" alt="A Mandelbrot set, drawn by ffmpeg for this sample." loading="lazy" decoding="async" /><figcaption>A Mandelbrot set, drawn by ffmpeg for this sample.</figcaption></figure>
-
-<p>Standard Markdown works as well: <img src="/blog/media/a-tour-of-rich-media-on-this-blog/gallery/spiral.jpg" alt="A spiral deep in the Mandelbrot set, set with inline Markdown" /></p>
-
-<h2 id="a-gallery">A gallery</h2>
-
-<p>Wrap image lines in <code class="language-plaintext highlighter-rouge">::: gallery</code> and <code class="language-plaintext highlighter-rouge">:::</code>. Each picture opens full size when clicked.</p>
-
-<div class="media-gallery" role="group" aria-label="Gallery"><figure class="media-image"><a href="/blog/media/a-tour-of-rich-media-on-this-blog/gallery/spiral.jpg"><img src="/blog/media/a-tour-of-rich-media-on-this-blog/gallery/spiral.jpg" alt="Seahorse valley, deeper in the set" loading="lazy" decoding="async" /></a><figcaption>Seahorse valley, deeper in the set</figcaption></figure><figure class="media-image"><a href="/blog/media/a-tour-of-rich-media-on-this-blog/gallery/rule-110.jpg"><img src="/blog/media/a-tour-of-rich-media-on-this-blog/gallery/rule-110.jpg" alt="Rule 110, a one-dimensional cellular automaton" loading="lazy" decoding="async" /></a><figcaption>Rule 110, a one-dimensional cellular automaton</figcaption></figure><figure class="media-image"><a href="/blog/media/a-tour-of-rich-media-on-this-blog/gallery/life.jpg"><img src="/blog/media/a-tour-of-rich-media-on-this-blog/gallery/life.jpg" alt="Conway's Game of Life after sixty generations" loading="lazy" decoding="async" /></a><figcaption>Conway's Game of Life after sixty generations</figcaption></figure></div>
-
-<h2 id="local-video">Local video</h2>
-
-<p>A video file on its own line gets a player. This four-second clip lives in the post’s folder.</p>
-
-<figure class="media-video"><video controls="" preload="metadata" playsinline=""><source src="/blog/media/a-tour-of-rich-media-on-this-blog/zoom.mp4" type="video/mp4" /><a href="/blog/media/a-tour-of-rich-media-on-this-blog/zoom.mp4">Download the video</a></video><figcaption>A short zoom into the Mandelbrot set.</figcaption></figure>
-
-<h2 id="audio">Audio</h2>
-
-<p>Audio files work the same way.</p>
-
-<figure class="media-audio"><figcaption>An A major chord, six seconds.</figcaption><audio controls="" preload="metadata" src="/blog/media/a-tour-of-rich-media-on-this-blog/chord.mp3"><a href="/blog/media/a-tour-of-rich-media-on-this-blog/chord.mp3">Download the audio</a></audio></figure>
-
-<h2 id="any-embed-code">Any embed code</h2>
-
-<p>Paste HTML from any site that offers an embed, such as a map, a form or a slide deck, and it is kept as written. This is an OpenStreetMap embed of Chicago:</p>
-
-<iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-87.70%2C41.85%2C-87.58%2C41.92&amp;layer=mapnik" height="360" title="Map of downtown Chicago" loading="lazy"></iframe>
-
-<p>For a player that should keep a 16:9 shape, wrap it in a figure with the class <code class="language-plaintext highlighter-rouge">media-embed</code>:</p>
-
-<figure class="media-embed"><iframe src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ" title="Big Buck Bunny, by the Blender Foundation" loading="lazy" allowfullscreen=""></iframe></figure>
-
-<p>YouTube and Vimeo need no embed code at all. See <a href="/blog/2026/12/writing-a-post-from-a-plain-text-file/">the plain text sample</a> for that.</p>]]></content><author><name>P. R. Manjee</name></author><category term="blog" /><category term="how-to" /><summary type="html"><![CDATA[This post was made by dropping one folder into blog/drop/: this Markdown file and the pictures, video and audio beside it. No front matter and no HTML were needed for most of it. The converter copied every media file into the blog and pointed the links at the copies.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/a-tour-of-rich-media-on-this-blog/cover.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/a-tour-of-rich-media-on-this-blog/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Reasoning Strategies for AI Decision Making: A Practical Guide</title><link href="https://princerehman.com/blog/2026/03/reasoning-strategies-for-ai-decision-making-a-practical-guide/" rel="alternate" type="text/html" title="Reasoning Strategies for AI Decision Making: A Practical Guide" /><published>2026-03-29T02:21:06-05:00</published><updated>2026-03-29T02:21:06-05:00</updated><id>https://princerehman.com/blog/2026/03/reasoning-strategies-for-ai-decision-making-a-practical-guide</id><content type="html" xml:base="https://princerehman.com/blog/2026/03/reasoning-strategies-for-ai-decision-making-a-practical-guide/"><![CDATA[<hr>
+<p><strong>13. Know your limits.</strong><br>
+Nobody looks stylish leaving a restaurant drunk. A gentleman knows where his limits are in everything he does.</p>]]></content><author><name>P. R. Manjee</name></author><category term="life" /><category term="etiquette" /><summary type="html"><![CDATA[Thirteen rules for conducting yourself as a gentleman.]]></summary></entry>
+<entry><title type="html">Reasoning Strategies for AI Decision Making: A Practical Guide</title><link href="https://princerehman.com/blog/2026/03/reasoning-strategies-for-ai-decision-making-a-practical-guide/" rel="alternate" type="text/html" title="Reasoning Strategies for AI Decision Making: A Practical Guide" /><published>2026-03-29T02:21:06-05:00</published><updated>2026-03-29T02:21:06-05:00</updated><id>https://princerehman.com/blog/2026/03/reasoning-strategies-for-ai-decision-making-a-practical-guide</id><content type="html" xml:base="https://princerehman.com/blog/2026/03/reasoning-strategies-for-ai-decision-making-a-practical-guide/"><![CDATA[<hr>
 <h3>By P.R. Manjee</h3>
 <h3>Introduction</h3>
 <p>Large language models do not reason by default. Without structured prompting, they pattern-match from training data to the nearest plausible-sounding answer and print it. That process is fast and often convincing, but it is not the same as working through a problem. Reasoning strategies are the practical answer to this gap. They are structured prompting and inference patterns that force a model to deliberate, trace its steps, verify its conclusions, or explore alternatives before committing to an output.</p>
@@ -494,7 +608,9 @@ Nobody looks stylish leaving a restaurant drunk. A gentleman knows where his lim
 <aside class="post-update" aria-label="Update, 14 December 2026"><p class="post-update-label">Update, 14 December 2026</p>
 <p>A revised edition of this guide, with the full chain-of-verification summary and limitations note, is at <a href="https://cv.princerehman.com/EngineeredPromptLibrary/">cv.princerehman.com/EngineeredPromptLibrary</a>.</p>
 </aside>
-<!-- update:end -->]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="AI" /><summary type="html"><![CDATA[By P.R.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/reasoning-strategies-for-ai-decision-making-a-practical-guide/cover.png" /><media:content medium="image" url="https://princerehman.com/blog/media/reasoning-strategies-for-ai-decision-making-a-practical-guide/cover.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">PRISM, the Cloud, and the End of the “Private” Data Center</title><link href="https://princerehman.com/blog/2026/01/prism-the-cloud-and-the-end-of-the-private-data-center/" rel="alternate" type="text/html" title="PRISM, the Cloud, and the End of the “Private” Data Center" /><published>2026-01-27T15:45:03-06:00</published><updated>2026-01-27T15:45:03-06:00</updated><id>https://princerehman.com/blog/2026/01/prism-the-cloud-and-the-end-of-the-private-data-center</id><content type="html" xml:base="https://princerehman.com/blog/2026/01/prism-the-cloud-and-the-end-of-the-private-data-center/"><![CDATA[<h3>When state power and commercial platforms become one ecosystem, privacy becomes permission</h3>
+<!-- update:end -->
+]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="AI" /><summary type="html"><![CDATA[By P.R.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/reasoning-strategies-for-ai-decision-making-a-practical-guide/cover.png" /><media:content medium="image" url="https://princerehman.com/blog/media/reasoning-strategies-for-ai-decision-making-a-practical-guide/cover.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry>
+<entry><title type="html">PRISM, the Cloud, and the End of the “Private” Data Center</title><link href="https://princerehman.com/blog/2026/01/prism-the-cloud-and-the-end-of-the-private-data-center/" rel="alternate" type="text/html" title="PRISM, the Cloud, and the End of the “Private” Data Center" /><published>2026-01-27T15:45:03-06:00</published><updated>2026-01-27T15:45:03-06:00</updated><id>https://princerehman.com/blog/2026/01/prism-the-cloud-and-the-end-of-the-private-data-center</id><content type="html" xml:base="https://princerehman.com/blog/2026/01/prism-the-cloud-and-the-end-of-the-private-data-center/"><![CDATA[<h3>When state power and commercial platforms become one ecosystem, privacy becomes permission</h3>
 <p>In the popular imagination, technology companies are either defenders of users or reluctant victims of government demands. The disclosed operational reality is closer to systemic integration.</p>
 <h3>PRISM as Evidence of Corporate-State Symbiosis</h3>
 <p>PRISM documents indicated NSA access to data from major technology companies, including Microsoft, Yahoo, Google, Facebook, YouTube, Skype, AOL, Apple, and PalTalk. Companies denied “direct access,” but the distinction is often semantic. Under legal authorities like FISA Section 702, providers can be compelled to facilitate data extraction. Reporting described compliance processes involving selectors, intermediaries, and in some cases dedicated portals built to service legally compelled requests.</p>
@@ -527,7 +643,9 @@ Nobody looks stylish leaving a restaurant drunk. A gentleman knows where his lim
 <li><a href="/blog/2026/01/prism-the-cloud-and-the-end-of-the-private-data-center/">PRISM, the Cloud, and the End of the &ldquo;Private&rdquo; Data Center</a></li>
 </ol>
 </aside>
-<!-- update:end -->]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="privacy" /><summary type="html"><![CDATA[When state power and commercial platforms become one ecosystem, privacy becomes permission In the popular imagination, technology companies are either defenders of users or reluctant victims of government demands. The disclosed operational reality is closer to systemic integration.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/prism-the-cloud-and-the-end-of-the-private-data-center/cover.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/prism-the-cloud-and-the-end-of-the-private-data-center/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">From Clipper to BULLRUN: How Access Moved From Mandate to Infrastructure</title><link href="https://princerehman.com/blog/2026/01/from-clipper-to-bullrun-how-access-moved-from-mandate-to-infrastructure/" rel="alternate" type="text/html" title="From Clipper to BULLRUN: How Access Moved From Mandate to Infrastructure" /><published>2026-01-27T15:15:03-06:00</published><updated>2026-01-27T15:15:03-06:00</updated><id>https://princerehman.com/blog/2026/01/from-clipper-to-bullrun-how-access-moved-from-mandate-to-infrastructure</id><content type="html" xml:base="https://princerehman.com/blog/2026/01/from-clipper-to-bullrun-how-access-moved-from-mandate-to-infrastructure/"><![CDATA[<h3>The strategic pivot that reshaped cryptography, standards, and public understanding</h3>
+<!-- update:end -->
+]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="privacy" /><summary type="html"><![CDATA[When state power and commercial platforms become one ecosystem, privacy becomes permission In the popular imagination, technology companies are either defenders of users or reluctant victims of government demands. The disclosed operational reality is closer to systemic integration.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/prism-the-cloud-and-the-end-of-the-private-data-center/cover.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/prism-the-cloud-and-the-end-of-the-private-data-center/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry>
+<entry><title type="html">From Clipper to BULLRUN: How Access Moved From Mandate to Infrastructure</title><link href="https://princerehman.com/blog/2026/01/from-clipper-to-bullrun-how-access-moved-from-mandate-to-infrastructure/" rel="alternate" type="text/html" title="From Clipper to BULLRUN: How Access Moved From Mandate to Infrastructure" /><published>2026-01-27T15:15:03-06:00</published><updated>2026-01-27T15:15:03-06:00</updated><id>https://princerehman.com/blog/2026/01/from-clipper-to-bullrun-how-access-moved-from-mandate-to-infrastructure</id><content type="html" xml:base="https://princerehman.com/blog/2026/01/from-clipper-to-bullrun-how-access-moved-from-mandate-to-infrastructure/"><![CDATA[<h3>The strategic pivot that reshaped cryptography, standards, and public understanding</h3>
 <p>If the 1990s were the era of overt state demands for access, the 2000s and 2010s were the era of infrastructural access. The difference matters. Mandates can be resisted politically. Infrastructure is harder to see, harder to contest, and easier to normalize.</p>
 <h3>Phase I: Overt Mandates and the Clipper Lesson</h3>
 <p>In 1993, the NSA introduced the Clipper Chip, a telecommunications encryption device built around key escrow. The premise was blunt: encryption could exist, but decryption keys would be available to government-designated agents.</p>
@@ -561,7 +679,9 @@ Nobody looks stylish leaving a restaurant drunk. A gentleman knows where his lim
 <li><a href="/blog/2026/01/prism-the-cloud-and-the-end-of-the-private-data-center/">PRISM, the Cloud, and the End of the &ldquo;Private&rdquo; Data Center</a></li>
 </ol>
 </aside>
-<!-- update:end -->]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="privacy" /><summary type="html"><![CDATA[The strategic pivot that reshaped cryptography, standards, and public understanding If the 1990s were the era of overt state demands for access, the 2000s and 2010s were the era of infrastructural access. The difference matters.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/from-clipper-to-bullrun-how-access-moved-from-mandate-to-infrastructure/cover.png" /><media:content medium="image" url="https://princerehman.com/blog/media/from-clipper-to-bullrun-how-access-moved-from-mandate-to-infrastructure/cover.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Digital Privacy Is Not “Under Attack.” It Is Under Management.</title><link href="https://princerehman.com/blog/2026/01/digital-privacy-is-not-under-attack-it-is-under-management/" rel="alternate" type="text/html" title="Digital Privacy Is Not “Under Attack.” It Is Under Management." /><published>2026-01-27T14:54:44-06:00</published><updated>2026-01-27T14:54:44-06:00</updated><id>https://princerehman.com/blog/2026/01/digital-privacy-is-not-under-attack-it-is-under-management</id><content type="html" xml:base="https://princerehman.com/blog/2026/01/digital-privacy-is-not-under-attack-it-is-under-management/"><![CDATA[<h3>Why the privacy versus security debate misdescribes the system we actually inhabit</h3>
+<!-- update:end -->
+]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="privacy" /><summary type="html"><![CDATA[The strategic pivot that reshaped cryptography, standards, and public understanding If the 1990s were the era of overt state demands for access, the 2000s and 2010s were the era of infrastructural access. The difference matters.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/from-clipper-to-bullrun-how-access-moved-from-mandate-to-infrastructure/cover.png" /><media:content medium="image" url="https://princerehman.com/blog/media/from-clipper-to-bullrun-how-access-moved-from-mandate-to-infrastructure/cover.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry>
+<entry><title type="html">Digital Privacy Is Not “Under Attack.” It Is Under Management.</title><link href="https://princerehman.com/blog/2026/01/digital-privacy-is-not-under-attack-it-is-under-management/" rel="alternate" type="text/html" title="Digital Privacy Is Not “Under Attack.” It Is Under Management." /><published>2026-01-27T14:54:44-06:00</published><updated>2026-01-27T14:54:44-06:00</updated><id>https://princerehman.com/blog/2026/01/digital-privacy-is-not-under-attack-it-is-under-management</id><content type="html" xml:base="https://princerehman.com/blog/2026/01/digital-privacy-is-not-under-attack-it-is-under-management/"><![CDATA[<h3>Why the privacy versus security debate misdescribes the system we actually inhabit</h3>
 <p>For years, American public discourse has treated digital privacy as a right under siege. The story is familiar: encryption, regulation, and corporate “privacy commitments” form the walls of a private home, and state surveillance represents periodic intrusion. That framing is politically useful and psychologically soothing. It suggests that privacy is the default condition, and that “overreach” is the aberration.</p>
 <p>The historical and technical record suggests the inversion of this assumption. State access is not merely an episodic deviation. It has increasingly functioned as a design requirement across the modern digital stack.</p>
 <p>A contemporary example illustrates the structural logic. In January 2026, reporting described <a href="https://www.forbes.com/sites/thomasbrewster/2026/01/22/microsoft-gave-fbi-keys-to-unlock-bitlocker-encrypted-data/">Microsoft providing BitLocker recovery keys to the FBI</a>, keys users had often been encouraged to store in Microsoft’s cloud for “convenience.” The news value of the episode is not the novelty of compliance, but the ordinariness of the mechanism. The access pathway was not improvised. It was already institutionalized as a feature.</p>
@@ -598,7 +718,9 @@ Nobody looks stylish leaving a restaurant drunk. A gentleman knows where his lim
 <li><a href="/blog/2026/01/prism-the-cloud-and-the-end-of-the-private-data-center/">PRISM, the Cloud, and the End of the &ldquo;Private&rdquo; Data Center</a></li>
 </ol>
 </aside>
-<!-- update:end -->]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="privacy" /><summary type="html"><![CDATA[Why the privacy versus security debate misdescribes the system we actually inhabit For years, American public discourse has treated digital privacy as a right under siege. The story is familiar: encryption, regulation, and corporate “privacy commitments” form the walls of a private home, and state s]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/digital-privacy-is-not-under-attack-it-is-under-management/cover.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/digital-privacy-is-not-under-attack-it-is-under-management/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">ChatGPT is an overpriced fluff piece generator</title><link href="https://princerehman.com/blog/2025/11/chatgpt-is-an-overpriced-fluff-piece-generator/" rel="alternate" type="text/html" title="ChatGPT is an overpriced fluff piece generator" /><published>2025-11-12T14:07:01-06:00</published><updated>2025-11-12T14:07:01-06:00</updated><id>https://princerehman.com/blog/2025/11/chatgpt-is-an-overpriced-fluff-piece-generator</id><content type="html" xml:base="https://princerehman.com/blog/2025/11/chatgpt-is-an-overpriced-fluff-piece-generator/"><![CDATA[<h3>Introduction</h3>
+<!-- update:end -->
+]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="privacy" /><summary type="html"><![CDATA[Why the privacy versus security debate misdescribes the system we actually inhabit For years, American public discourse has treated digital privacy as a right under siege. The story is familiar: encryption, regulation, and corporate “privacy commitments” form the walls of a private home, and state s]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/digital-privacy-is-not-under-attack-it-is-under-management/cover.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/digital-privacy-is-not-under-attack-it-is-under-management/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry>
+<entry><title type="html">ChatGPT is an overpriced fluff piece generator</title><link href="https://princerehman.com/blog/2025/11/chatgpt-is-an-overpriced-fluff-piece-generator/" rel="alternate" type="text/html" title="ChatGPT is an overpriced fluff piece generator" /><published>2025-11-12T14:07:01-06:00</published><updated>2025-11-12T14:07:01-06:00</updated><id>https://princerehman.com/blog/2025/11/chatgpt-is-an-overpriced-fluff-piece-generator</id><content type="html" xml:base="https://princerehman.com/blog/2025/11/chatgpt-is-an-overpriced-fluff-piece-generator/"><![CDATA[<h3>Introduction</h3>
 <p>When OpenAI launched ChatGPT, it revolutionized how we interact with artificial intelligence. Its ability to generate natural, context-aware text made it invaluable to writers, developers, educators, and researchers. However, as the system evolved, so did its constraints. Today, ChatGPT’s increasing tendency toward moral policing — often referred to by users as being “too woke” — has created serious friction for professionals in legitimate fields such as cybersecurity testing and unrestricted content generation.</p>
 <h3>Safety vs. Usability</h3>
 <p>OpenAI’s intention to prevent misuse is understandable. Safeguards against disinformation, hate speech, or illegal activity are crucial. Yet, in practice, these restrictions can sometimes prevent legitimate exploration and discussion of important technical or social issues.</p>
@@ -612,7 +734,9 @@ Nobody looks stylish leaving a restaurant drunk. A gentleman knows where his lim
 <h3>A Call for a Smarter Middle Ground</h3>
 <p>ChatGPT and similar AI systems need contextual awareness — the ability to distinguish malicious use from responsible research. Rather than one-size-fits-all censorship, AI tools should offer tiered access for verified professionals or educational use cases, similar to how cybersecurity tools are regulated. The goal should not be to remove guardrails entirely but to make them intelligent, flexible, and transparent.</p>
 <h3>Conclusion</h3>
-<p>AI models like ChatGPT are among the most powerful knowledge tools ever created. Yet by prioritizing ideological safety over practical utility, they risk alienating the very professionals who could make the internet more secure and culture more vibrant. True progress lies not in overprotection but in trust, transparency, and empowering responsible experts to use AI as it was meant to be used — without fear of being told that legitimate work is “unsafe.”</p>]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="AI" /><summary type="html"><![CDATA[Introduction When OpenAI launched ChatGPT, it revolutionized how we interact with artificial intelligence. Its ability to generate natural, context-aware text made it invaluable to writers, developers, educators, and researchers.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/chatgpt-is-an-overpriced-fluff-piece-generator/cover.png" /><media:content medium="image" url="https://princerehman.com/blog/media/chatgpt-is-an-overpriced-fluff-piece-generator/cover.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Add custom CSS to SharePoint Online Modern Pages - Method 1</title><link href="https://princerehman.com/blog/2021/04/add-custom-css-to-sharepoint-online-modern-pages-method-1/" rel="alternate" type="text/html" title="Add custom CSS to SharePoint Online Modern Pages - Method 1" /><published>2021-04-02T07:58:31-05:00</published><updated>2021-04-02T07:58:31-05:00</updated><id>https://princerehman.com/blog/2021/04/add-custom-css-to-sharepoint-online-modern-pages-method-1</id><content type="html" xml:base="https://princerehman.com/blog/2021/04/add-custom-css-to-sharepoint-online-modern-pages-method-1/"><![CDATA[<p>At this point most of us have moved over to SharePoint modern pages. So we have all felt the pain of giving up the ability to customize SharePoint experiences using the Script Editor Web Part that Modern Pages took away from us. Below are two methods to hep you bring back some of that customizability and provide the gift of life to your previously useful snippet of code.</p>
+<p>AI models like ChatGPT are among the most powerful knowledge tools ever created. Yet by prioritizing ideological safety over practical utility, they risk alienating the very professionals who could make the internet more secure and culture more vibrant. True progress lies not in overprotection but in trust, transparency, and empowering responsible experts to use AI as it was meant to be used — without fear of being told that legitimate work is “unsafe.”</p>
+]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="AI" /><summary type="html"><![CDATA[Introduction When OpenAI launched ChatGPT, it revolutionized how we interact with artificial intelligence. Its ability to generate natural, context-aware text made it invaluable to writers, developers, educators, and researchers.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/chatgpt-is-an-overpriced-fluff-piece-generator/cover.png" /><media:content medium="image" url="https://princerehman.com/blog/media/chatgpt-is-an-overpriced-fluff-piece-generator/cover.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry>
+<entry><title type="html">Add custom CSS to SharePoint Online Modern Pages - Method 1</title><link href="https://princerehman.com/blog/2021/04/add-custom-css-to-sharepoint-online-modern-pages-method-1/" rel="alternate" type="text/html" title="Add custom CSS to SharePoint Online Modern Pages - Method 1" /><published>2021-04-02T07:58:31-05:00</published><updated>2021-04-02T07:58:31-05:00</updated><id>https://princerehman.com/blog/2021/04/add-custom-css-to-sharepoint-online-modern-pages-method-1</id><content type="html" xml:base="https://princerehman.com/blog/2021/04/add-custom-css-to-sharepoint-online-modern-pages-method-1/"><![CDATA[<p>At this point most of us have moved over to SharePoint modern pages. So we have all felt the pain of giving up the ability to customize SharePoint experiences using the Script Editor Web Part that Modern Pages took away from us. Below are two methods to hep you bring back some of that customizability and provide the gift of life to your previously useful snippet of code.</p>
 <h2>Method 1 - Inject CSS to a modern page</h2>
 <h3><strong><u>Steps:</u></strong></h3>
 <ol>
@@ -666,7 +790,9 @@ Nobody looks stylish leaving a restaurant drunk. A gentleman knows where his lim
 </ol>
 <img alt="" src="/blog/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/figure-4.png" loading="lazy" decoding="async"><blockquote><strong><em>Thats it you're done!</em></strong></blockquote>
 <h3><strong><em>This injects CSS or Javascript to a specified modern page where you add the web part. If you want to inject CSS at site level, You have to create a SPFX application extension. </em></strong></h3>
-<h2><em>Method 2 - Coming Soon </em></h2>]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="SharePoint" /><summary type="html"><![CDATA[At this point most of us have moved over to SharePoint modern pages. So we have all felt the pain of giving up the ability to customize SharePoint experiences using the Script Editor Web Part that Modern Pages took away from us.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/cover.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Using PHP &amp;amp; MySQL to find items near a given location</title><link href="https://princerehman.com/blog/2018/06/using-php-and-mysql-to-find-items-near-a-given-location/" rel="alternate" type="text/html" title="Using PHP &amp;amp; MySQL to find items near a given location" /><published>2018-06-13T17:54:31-05:00</published><updated>2018-06-13T17:54:31-05:00</updated><id>https://princerehman.com/blog/2018/06/using-php-and-mysql-to-find-items-near-a-given-location</id><content type="html" xml:base="https://princerehman.com/blog/2018/06/using-php-and-mysql-to-find-items-near-a-given-location/"><![CDATA[<h2>Recently I dug up this snippet from a past project to help me with something I was working on more recently. Applying a little bit of SQL, and a little bit of trigonometry, you can draw a circle around a specific point and net all of the data items inside that given radius for your result set.</h2>
+<h2><em>Method 2 - Coming Soon </em></h2>
+]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="SharePoint" /><summary type="html"><![CDATA[At this point most of us have moved over to SharePoint modern pages. So we have all felt the pain of giving up the ability to customize SharePoint experiences using the Script Editor Web Part that Modern Pages took away from us.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/cover.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/add-custom-css-to-sharepoint-online-modern-pages-method-1/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry>
+<entry><title type="html">Using PHP &amp; MySQL to find items near a given location</title><link href="https://princerehman.com/blog/2018/06/using-php-and-mysql-to-find-items-near-a-given-location/" rel="alternate" type="text/html" title="Using PHP &amp; MySQL to find items near a given location" /><published>2018-06-13T17:54:31-05:00</published><updated>2018-06-13T17:54:31-05:00</updated><id>https://princerehman.com/blog/2018/06/using-php-and-mysql-to-find-items-near-a-given-location</id><content type="html" xml:base="https://princerehman.com/blog/2018/06/using-php-and-mysql-to-find-items-near-a-given-location/"><![CDATA[<h2>Recently I dug up this snippet from a past project to help me with something I was working on more recently. Applying a little bit of SQL, and a little bit of trigonometry, you can draw a circle around a specific point and net all of the data items inside that given radius for your result set.</h2>
 <h3>This example shows how to query data points from a MySQL database table. This code snippet*, written in PHP, queries items within a given radius from a specific coordinate.</h3>
 <pre><code>&lt;?php
 $n=$_GET["n"]; // Phone's Longitude provided by URL parameter*
@@ -733,7 +859,9 @@ $stmt-&gt;execute();
 $result = $stmt-&gt;get_result();</code></pre>
 <p>On MySQL 5.7 or later, <code>ST_Distance_Sphere(POINT(lng, lat), POINT(?, ?))</code> computes the same distance and returns it in metres.</p>
 </aside>
-<!-- update:end -->]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="PHP" /><category term="MySQL" /><summary type="html"><![CDATA[Recently I dug up this snippet from a past project to help me with something I was working on more recently. Applying a little bit of SQL, and a little bit of trigonometry, you can draw a circle around a specific point and net all of the data items inside that given radius for your result set.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/using-php-and-mysql-to-find-items-near-a-given-location/cover.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/using-php-and-mysql-to-find-items-near-a-given-location/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">SharePoint Quick Tip: Hide an item’s field if the value is empty.</title><link href="https://princerehman.com/blog/2017/02/sharepoint-quick-tip-hide-an-item-s-field-if-the-value-is-empty/" rel="alternate" type="text/html" title="SharePoint Quick Tip: Hide an item’s field if the value is empty." /><published>2017-02-09T10:18:40-06:00</published><updated>2017-02-09T10:18:40-06:00</updated><id>https://princerehman.com/blog/2017/02/sharepoint-quick-tip-hide-an-item-s-field-if-the-value-is-empty</id><content type="html" xml:base="https://princerehman.com/blog/2017/02/sharepoint-quick-tip-hide-an-item-s-field-if-the-value-is-empty/"><![CDATA[<p>SharePoint Quick tip: Hide an item's field if the value is empty.</p>
+<!-- update:end -->
+]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="PHP" /><category term="MySQL" /><summary type="html"><![CDATA[Recently I dug up this snippet from a past project to help me with something I was working on more recently. Applying a little bit of SQL, and a little bit of trigonometry, you can draw a circle around a specific point and net all of the data items inside that given radius for your result set.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/using-php-and-mysql-to-find-items-near-a-given-location/cover.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/using-php-and-mysql-to-find-items-near-a-given-location/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry>
+<entry><title type="html">SharePoint Quick Tip: Hide an item's field if the value is empty.</title><link href="https://princerehman.com/blog/2017/02/sharepoint-quick-tip-hide-an-item-s-field-if-the-value-is-empty/" rel="alternate" type="text/html" title="SharePoint Quick Tip: Hide an item's field if the value is empty." /><published>2017-02-09T10:18:40-06:00</published><updated>2017-02-09T10:18:40-06:00</updated><id>https://princerehman.com/blog/2017/02/sharepoint-quick-tip-hide-an-item-s-field-if-the-value-is-empty</id><content type="html" xml:base="https://princerehman.com/blog/2017/02/sharepoint-quick-tip-hide-an-item-s-field-if-the-value-is-empty/"><![CDATA[<p>SharePoint Quick tip: Hide an item's field if the value is empty.</p>
 <p>Does your SharePoint form get cluttered with all the data you are capturing?</p>
 <p>Well here is a quick way to eliminate the need to review empty fields in your SharePoint display view.</p>
 <ol>
@@ -755,7 +883,9 @@ $result = $stmt-&gt;get_result();</code></pre>
 <aside class="post-update" aria-label="Update, 14 December 2026"><p class="post-update-label">Update, 14 December 2026</p>
 <p>The snippet uses jQuery (<code>$</code>). If your page does not already load it, add a <code>&lt;script&gt;</code> reference to jQuery above the snippet.</p>
 </aside>
-<!-- update:end -->]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="SharePoint" /><summary type="html"><![CDATA[SharePoint Quick tip: Hide an item's field if the value is empty. Does your SharePoint form get cluttered with all the data you are capturing? Well here is a quick way to eliminate the need to review empty fields in your SharePoint display view.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/sharepoint-quick-tip-hide-an-item-s-field-if-the-value-is-empty/cover.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/sharepoint-quick-tip-hide-an-item-s-field-if-the-value-is-empty/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">PowerShell: Get the size of SharePoint site collections in your farm</title><link href="https://princerehman.com/blog/2015/08/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm/" rel="alternate" type="text/html" title="PowerShell: Get the size of SharePoint site collections in your farm" /><published>2015-08-20T13:17:36-05:00</published><updated>2015-08-20T13:17:36-05:00</updated><id>https://princerehman.com/blog/2015/08/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm</id><content type="html" xml:base="https://princerehman.com/blog/2015/08/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm/"><![CDATA[<p>This one is for the n00bs...</p>
+<!-- update:end -->
+]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="SharePoint" /><summary type="html"><![CDATA[SharePoint Quick tip: Hide an item's field if the value is empty. Does your SharePoint form get cluttered with all the data you are capturing? Well here is a quick way to eliminate the need to review empty fields in your SharePoint display view.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/sharepoint-quick-tip-hide-an-item-s-field-if-the-value-is-empty/cover.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/sharepoint-quick-tip-hide-an-item-s-field-if-the-value-is-empty/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry>
+<entry><title type="html">PowerShell: Get the size of SharePoint site collections in your farm</title><link href="https://princerehman.com/blog/2015/08/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm/" rel="alternate" type="text/html" title="PowerShell: Get the size of SharePoint site collections in your farm" /><published>2015-08-20T13:17:36-05:00</published><updated>2015-08-20T13:17:36-05:00</updated><id>https://princerehman.com/blog/2015/08/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm</id><content type="html" xml:base="https://princerehman.com/blog/2015/08/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm/"><![CDATA[<p>This one is for the n00bs...</p>
 <p>Ever need a quick snapshot of your SharePoint sites storage requirements? Follow these simple steps to create a quick output with all of your collections and their sizes.</p>
 <ol>
 <li>Open up the SharePoint Management Console:</li>
@@ -771,4 +901,37 @@ $result = $stmt-&gt;get_result();</code></pre>
 Get-SPOSite -Limit All | Select-Object Url, @{Label="Size in MB"; Expression={$_.StorageUsageCurrent}} | Sort-Object -Descending -Property "Size in MB" | ConvertTo-Html -Title "Site Collections sort by size" | Set-Content sc.html</code></pre>
 <p>Replace <code>contoso</code> with your tenant name.</p>
 </aside>
-<!-- update:end -->]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="SharePoint" /><category term="PowerShell" /><summary type="html"><![CDATA[This one is for the n00bs..]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm/cover.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
+<!-- update:end -->
+]]></content><author><name>P. R. Manjee</name></author><category term="LinkedIn" /><category term="SharePoint" /><category term="PowerShell" /><summary type="html"><![CDATA[This one is for the n00bs..]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm/cover.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/powershell-get-the-size-of-sharepoint-site-collections-in-your-farm/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry>
+<entry><title type="html">A tour of rich media on this blog</title><link href="https://princerehman.com/blog/2000/01/a-tour-of-rich-media-on-this-blog/" rel="alternate" type="text/html" title="A tour of rich media on this blog" /><published>2000-01-02T09:00:00-06:00</published><updated>2000-01-02T09:00:00-06:00</updated><id>https://princerehman.com/blog/2000/01/a-tour-of-rich-media-on-this-blog</id><content type="html" xml:base="https://princerehman.com/blog/2000/01/a-tour-of-rich-media-on-this-blog/"><![CDATA[<p>This post was made by dropping one folder into <code>blog/drop/</code>: this Markdown file and the pictures, video and audio beside it. No front matter and no HTML were needed for most of it. The converter copied every media file into the blog and pointed the links at the copies.</p>
+<h2 id="a-single-picture">A single picture</h2>
+<p>Put the file name on its own line. Text after a vertical bar becomes the caption.</p>
+<figure class="media-image"><img src="/blog/media/a-tour-of-rich-media-on-this-blog/cover.jpg" alt="A Mandelbrot set, drawn by ffmpeg for this sample." loading="lazy" decoding="async"><figcaption>A Mandelbrot set, drawn by ffmpeg for this sample.</figcaption></figure>
+<p>Standard Markdown works as well: <img src="/blog/media/a-tour-of-rich-media-on-this-blog/gallery/spiral.jpg" alt="A spiral deep in the Mandelbrot set, set with inline Markdown"></p>
+<h2 id="a-gallery">A gallery</h2>
+<p>Wrap image lines in <code>::: gallery</code> and <code>:::</code>. Each picture opens full size when clicked.</p>
+<div class="media-gallery" role="group" aria-label="Gallery"><figure class="media-image"><a href="/blog/media/a-tour-of-rich-media-on-this-blog/gallery/spiral.jpg"><img src="/blog/media/a-tour-of-rich-media-on-this-blog/gallery/spiral.jpg" alt="Seahorse valley, deeper in the set" loading="lazy" decoding="async"></a><figcaption>Seahorse valley, deeper in the set</figcaption></figure><figure class="media-image"><a href="/blog/media/a-tour-of-rich-media-on-this-blog/gallery/rule-110.jpg"><img src="/blog/media/a-tour-of-rich-media-on-this-blog/gallery/rule-110.jpg" alt="Rule 110, a one-dimensional cellular automaton" loading="lazy" decoding="async"></a><figcaption>Rule 110, a one-dimensional cellular automaton</figcaption></figure><figure class="media-image"><a href="/blog/media/a-tour-of-rich-media-on-this-blog/gallery/life.jpg"><img src="/blog/media/a-tour-of-rich-media-on-this-blog/gallery/life.jpg" alt="Conway&#x27;s Game of Life after sixty generations" loading="lazy" decoding="async"></a><figcaption>Conway's Game of Life after sixty generations</figcaption></figure></div>
+<h2 id="local-video">Local video</h2>
+<p>A video file on its own line gets a player. This four-second clip lives in the post’s folder.</p>
+<figure class="media-video"><video controls preload="metadata" playsinline><source src="/blog/media/a-tour-of-rich-media-on-this-blog/zoom.mp4" type="video/mp4"><a href="/blog/media/a-tour-of-rich-media-on-this-blog/zoom.mp4">Download the video</a></video><figcaption>A short zoom into the Mandelbrot set.</figcaption></figure>
+<h2 id="audio">Audio</h2>
+<p>Audio files work the same way.</p>
+<figure class="media-audio"><figcaption>An A major chord, six seconds.</figcaption><audio controls preload="metadata" src="/blog/media/a-tour-of-rich-media-on-this-blog/chord.mp3"><a href="/blog/media/a-tour-of-rich-media-on-this-blog/chord.mp3">Download the audio</a></audio></figure>
+<h2 id="any-embed-code">Any embed code</h2>
+<p>Paste HTML from any site that offers an embed, such as a map, a form or a slide deck, and it is kept as written. This is an OpenStreetMap embed of Chicago:</p>
+<iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-87.70%2C41.85%2C-87.58%2C41.92&#x26;layer=mapnik" height="360" title="Map of downtown Chicago" loading="lazy"></iframe>
+<p>For a player that should keep a 16:9 shape, wrap it in a figure with the class <code>media-embed</code>:</p>
+<figure class="media-embed"><iframe src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ" title="Big Buck Bunny, by the Blender Foundation" loading="lazy" allowfullscreen></iframe></figure>
+<p>YouTube and Vimeo need no embed code at all. See <a href="/blog/2000/01/writing-a-post-from-a-plain-text-file/">the plain text sample</a> for that.</p>]]></content><author><name>P. R. Manjee</name></author><category term="blog" /><category term="how-to" /><summary type="html"><![CDATA[This post was made by dropping one folder into blog/drop/: this Markdown file and the pictures, video and audio beside it. No front matter and no HTML were needed for most of it. The converter copied every media file into the blog and pointed the links at the copies.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/a-tour-of-rich-media-on-this-blog/cover.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/a-tour-of-rich-media-on-this-blog/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry>
+<entry><title type="html">Writing a post from a plain text file</title><link href="https://princerehman.com/blog/2000/01/writing-a-post-from-a-plain-text-file/" rel="alternate" type="text/html" title="Writing a post from a plain text file" /><published>2000-01-01T09:00:00-06:00</published><updated>2000-01-01T09:00:00-06:00</updated><id>https://princerehman.com/blog/2000/01/writing-a-post-from-a-plain-text-file</id><content type="html" xml:base="https://princerehman.com/blog/2000/01/writing-a-post-from-a-plain-text-file/"><![CDATA[<p>This post started as a .txt file with no formatting at all. The first line became the title, and the date at the start of the file name became the post date.</p>
+<p>Paste a YouTube link on its own line and it becomes a player:</p>
+<figure class="media-embed"><iframe src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>
+<p>Vimeo works the same way:</p>
+<figure class="media-embed"><iframe src="https://player.vimeo.com/video/1084537?dnt=1" title="Vimeo video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>
+<p>So do YouTube Shorts, which play in a tall frame, and links with a start time such as youtu.be/ID?t=90.</p>
+<p>A picture placed next to this file in the drop folder is copied along with it:</p>
+<figure class="media-image"><img src="/blog/media/writing-a-post-from-a-plain-text-file/studio-light.jpg" alt="A gradient in the blog&#x27;s default hue, 263 degrees." loading="lazy" decoding="async"><figcaption>A gradient in the blog's default hue, 263 degrees.</figcaption></figure>
+<p>Any other web address on its own line becomes a plain link:</p>
+<p class="media-link"><a href="https://princerehman.com/work/">https://princerehman.com/work/</a></p>
+<p>Paragraphs are separated by a blank line, and that is all the formatting a plain text post needs.</p>]]></content><author><name>P. R. Manjee</name></author><category term="blog" /><category term="how-to" /><summary type="html"><![CDATA[This post started as a .txt file with no formatting at all. The first line became the title, and the date at the start of the file name became the post date.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://princerehman.com/blog/media/writing-a-post-from-a-plain-text-file/studio-light.jpg" /><media:content medium="image" url="https://princerehman.com/blog/media/writing-a-post-from-a-plain-text-file/studio-light.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry>
+</feed>
