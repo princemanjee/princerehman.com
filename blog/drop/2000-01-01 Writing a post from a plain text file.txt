@@ -1,6 +1,6 @@
 Writing a post from a plain text file
 
-This post started as a .txt file with no formatting at all. The first line became the title, the file's date became the post date, and the file name became nothing more than a fallback.
+This post started as a .txt file with no formatting at all. The first line became the title, and the date at the start of the file name became the post date.
 
 Paste a YouTube link on its own line and it becomes a player:
 

@@ -2,7 +2,7 @@
 title: "Tick off boxes"
 description: "Why checklists work in cockpits and operating rooms, and how to write boxes you will finish."
 date: 2026-12-28 08:00:00 -0600
-tags: [life, productivity]
+tags: [life, productivity, habits, checklists]
 ---
 
 Big goals do not get done. Boxes get done. "Get healthy" can sit on a list for ten years. "Walk twenty minutes after dinner" gets ticked tonight.

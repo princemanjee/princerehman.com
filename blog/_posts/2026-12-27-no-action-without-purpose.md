@@ -2,7 +2,7 @@
 title: "No action without purpose"
 description: "A change ticket for daily life: one sentence that separates purposeful work from drift."
 date: 2026-12-27 08:00:00 -0600
-tags: [life, discipline]
+tags: [life, discipline, purpose, productivity]
 ---
 
 Marcus Aurelius wrote a version of this rule in his private notebook about eighteen centuries ago. He was running an empire at the time, so he was not short of things to do. That is exactly why he needed it.

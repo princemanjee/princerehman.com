@@ -2,7 +2,7 @@
 title: "Every man has 2 lives, the 2nd begins when he realises he only has 1"
 description: "The first life assumes there is more time. The second starts when you count what is left and budget it."
 date: 2026-12-24 08:00:00 -0600
-tags: [life, time]
+tags: [life, time, mortality, purpose]
 ---
 
 The line is usually credited to Confucius, though nobody has produced the passage where he said it. I do not think that matters. Whoever wrote it understood something most of us learn late.

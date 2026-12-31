@@ -2,7 +2,7 @@
 title: "Reputation is what men and women think of us; character is what God and angels know of us."
 description: "Reputation is the dashboard and character is the system. Build the system and let the dashboard catch up."
 date: 2026-12-29 08:00:00 -0600
-tags: [life, character]
+tags: [life, character, integrity, reputation]
 ---
 
 The line is usually credited to Thomas Paine, though the trail runs through quotation collections more than his own pages, and close cousins of it are credited to other people. That seems fitting. The quote's reputation has outrun its record.

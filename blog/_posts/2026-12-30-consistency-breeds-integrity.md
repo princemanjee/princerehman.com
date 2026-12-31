@@ -2,7 +2,7 @@
 title: "Consistency breeds integrity."
 description: "Integrity is grown by repetition. The math of reliability, three kinds of consistency, and a thirty-day test."
 date: 2026-12-30 08:00:00 -0600
-tags: [life, character]
+tags: [life, character, integrity, habits]
 ---
 
 Credit for this line goes to a good friend of mine from Europe, who will go by "Stroopwaffle" here. It is three words long, and I have not found a way to improve it.

@@ -1,10 +1,10 @@
 ---
 title: "Writing a post from a plain text file"
-date: 2026-12-14 10:00:00 -0600
+date: 2000-01-01 09:00:00 -0600
 tags: ["blog", "how-to"]
-source: "drop/Writing a post from a plain text file.txt"
+source: "drop/2000-01-01 Writing a post from a plain text file.txt"
 ---
-This post started as a .txt file with no formatting at all. The first line became the title, the file's date became the post date, and the file name became nothing more than a fallback.
+This post started as a .txt file with no formatting at all. The first line became the title, and the date at the start of the file name became the post date.
 
 Paste a YouTube link on its own line and it becomes a player:
 
