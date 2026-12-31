@@ -1,11 +1,15 @@
 #!/usr/bin/env node
 /**
- * blog.mjs: the blog's build pipeline, beside the Astro site.
+ * blog.mjs: the blog's pipeline.
  *
- *   npm run blog:convert    blog/drop/ -> blog/_posts/ (+ media)
- *   npm run blog:build      astro build into dist/, then Jekyll into dist/blog/
+ * The blog is part of the Astro site (src/pages/blog, posts in blog/_posts),
+ * so one `astro build` builds everything. These commands add the steps
+ * around that build:
+ *
+ *   npm run blog:convert    blog/drop/ -> blog/_posts/ (+ public/blog/media/)
+ *   npm run blog:build      astro build into dist/ (the blog is dist/blog/)
  *   npm run blog:check      blog:build, then check every page, post and link
- *   npm run blog:serve      Jekyll preview of the blog alone at :4000/blog/
+ *   npm run blog:serve      convert, then the dev server with live reload
  *   npm run blog:publish    convert, commit the new posts, build, check, then
  *                           publish dist/ to gh-pages with scripts/deploy-pages.mjs
  *
@@ -13,19 +17,20 @@
  *        --no-commit (publish: do not commit converted posts; deploy needs a
  *        clean tree, so this implies --allow-dirty), --prune (convert).
  *
- * Jekyll needs Ruby 3.1 or newer. The system Ruby on macOS is 2.6, so this
- * looks for Homebrew's (brew install ruby), then rbenv, then RUBY_BIN.
+ * Pure Node built-ins plus the git CLI. No Ruby: the blog used to be a
+ * Jekyll site (archived in archive/blog-hyperreal/).
  */
 
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BLOG = path.join(REPO, "blog");
 const DIST = path.join(REPO, "dist");
+// Converted posts land in blog/, their media in public/blog/media/.
+const BLOG_PATHS = ["blog", "public/blog"];
 
 const [command = "build", ...rest] = process.argv.slice(2);
 const flags = new Set(rest);
@@ -33,66 +38,24 @@ const log = (...a) => console.log("[blog]", ...a);
 
 function run(cmd, args, opts = {}) {
   log(`$ ${[cmd, ...args].join(" ")}`);
-  const r = spawnSync(cmd, args, { cwd: REPO, stdio: "inherit", ...opts });
+  // shell: true so `npx` resolves on Windows (npx.cmd) as well as macOS and Linux.
+  const r = spawnSync(cmd, args, { cwd: REPO, stdio: "inherit", shell: process.platform === "win32", ...opts });
   if (r.status !== 0) throw new Error(`${cmd} ${args.join(" ")} failed (${r.status ?? r.signal})`);
 }
 
-function rubyVersionOk(bin) {
-  try {
-    const v = execFileSync(path.join(bin, "ruby"), ["-e", "print RUBY_VERSION"], { encoding: "utf8" });
-    const [maj, min] = v.split(".").map(Number);
-    return maj > 3 || (maj === 3 && min >= 1);
-  } catch { return false; }
-}
-
-/** PATH with a modern Ruby first. */
-function rubyEnv() {
-  const home = process.env.HOME || "";
-  const candidates = [
-    process.env.RUBY_BIN,
-    "/opt/homebrew/opt/ruby/bin",
-    "/usr/local/opt/ruby/bin",
-    path.join(home, ".rbenv", "shims"),
-    path.join(home, ".rubies", "current", "bin"),
-    ...(process.env.PATH || "").split(path.delimiter),
-  ].filter(Boolean);
-  const bin = candidates.find((d) => existsSync(path.join(d, "ruby")) && rubyVersionOk(d));
-  if (!bin) {
-    throw new Error("Jekyll needs Ruby 3.1+. Install it with `brew install ruby` (or rbenv), or set RUBY_BIN to its bin folder.");
-  }
-  const env = { ...process.env, PATH: [bin, process.env.PATH].join(path.delimiter), BUNDLE_GEMFILE: path.join(BLOG, "Gemfile") };
-  return env;
-}
-
-function bundle(args, env) {
-  run("bundle", args, { cwd: BLOG, env });
-}
-
-function ensureGems(env) {
-  const r = spawnSync("bundle", ["check"], { cwd: BLOG, env, stdio: "ignore" });
-  if (r.status !== 0) {
-    bundle(["config", "set", "--local", "path", "vendor/bundle"], env);
-    bundle(["install"], env);
-  }
-}
+const load = (file) => import(pathToFileURL(path.join(BLOG, "scripts", file)).href);
 
 async function convert() {
-  const { convert: doConvert } = await import(path.join(BLOG, "scripts", "convert-drop.mjs"));
+  const { convert: doConvert } = await load("convert-drop.mjs");
   return doConvert({ prune: flags.has("--prune") });
 }
 
-function buildAstro() {
+function build() {
   run("npx", ["astro", "build"]);
 }
 
-function buildJekyll() {
-  const env = rubyEnv();
-  ensureGems(env);
-  bundle(["exec", "jekyll", "build", "--source", BLOG, "--destination", path.join(DIST, "blog"), "--strict_front_matter"], { ...env, JEKYLL_ENV: "production" });
-}
-
 async function check() {
-  const { checkSite } = await import(path.join(BLOG, "scripts", "check-blog.mjs"));
+  const { checkSite } = await load("check-blog.mjs");
   const ok = checkSite({ dist: DIST, blog: BLOG });
   if (!ok) throw new Error("Blog check failed.");
 }
@@ -104,31 +67,29 @@ function git(...args) {
 async function publish() {
   const dryRun = flags.has("--dry-run");
   await convert();
-  let allowDirty = flags.has("--allow-dirty") || flags.has("--no-commit");
-  const changed = git("status", "--porcelain", "--", "blog");
+  const allowDirty = flags.has("--allow-dirty") || flags.has("--no-commit");
+  const changed = git("status", "--porcelain", "--", ...BLOG_PATHS);
   if (changed && !flags.has("--no-commit")) {
-    git("add", "--", "blog");
+    git("add", "--", ...BLOG_PATHS);
     git("commit", "-q", "-m", "Blog: convert dropped posts");
     log("Committed the converted posts.");
   }
-  buildAstro();
-  buildJekyll();
+  build();
   await check();
   const deployArgs = [path.join(REPO, "scripts", "deploy-pages.mjs"), "--no-build"];
   if (dryRun) deployArgs.push("--dry-run");
   if (allowDirty) deployArgs.push("--allow-dirty");
-  run(process.execPath, deployArgs);
+  run(process.execPath, deployArgs, { shell: false });
 }
 
 const commands = {
   convert,
-  build: async () => { buildAstro(); buildJekyll(); },
-  "build:jekyll": async () => buildJekyll(),
-  check: async () => { buildAstro(); buildJekyll(); await check(); },
+  build: async () => build(),
+  check: async () => { build(); await check(); },
   serve: async () => {
-    const env = rubyEnv();
-    ensureGems(env);
-    bundle(["exec", "jekyll", "serve", "--source", BLOG, "--livereload"], env);
+    await convert();
+    log("Starting the dev server. The blog is at http://localhost:4321/blog/");
+    run("npx", ["astro", "dev"]);
   },
   publish,
 };

@@ -161,7 +161,10 @@ const styleguideChildren = [
       CV
     </a>
 
-    <a href="/blog/" class="nav-item">
+    <a
+      href="/blog/"
+      class:list={["nav-item", isActiveSection("/blog") && "nav-item--active"]}
+      aria-current={isActive("/blog") ? "page" : undefined}>
       Blog
     </a>
 

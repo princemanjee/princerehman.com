@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * convert-drop.mjs: turn files dropped in blog/drop/ into Jekyll posts.
+ * convert-drop.mjs: turn files dropped in blog/drop/ into posts in blog/_posts/.
  *
  * What it accepts (see blog/README.md for the full guide):
  *   drop/My first post.md          Markdown        -> one post
@@ -37,7 +37,8 @@ const BLOG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const PATHS = {
   drop: path.join(BLOG, "drop"),
   posts: path.join(BLOG, "_posts"),
-  media: path.join(BLOG, "media"),
+  // Astro serves public/ as the site root, so this folder is /blog/media/.
+  media: path.join(BLOG, "..", "public", "blog", "media"),
   manifest: path.join(BLOG, "_data", "drop-manifest.json"),
 };
 const MEDIA_URL = "/blog/media";

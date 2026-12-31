@@ -2,7 +2,7 @@
 /**
  * deploy-pages.mjs
  *
- * Builds the site locally (Astro into dist/, the Jekyll blog into dist/blog/)
+ * Builds the site locally (Astro into dist/, the blog included at dist/blog/)
  * and publishes `dist/` to the `gh-pages` branch,
  * which GitHub Pages serves directly. This replaces the old GitHub Actions
  * deploy workflow: nothing about the build runs in CI any more.
@@ -72,9 +72,8 @@ const sourceBranch = git(REPO_ROOT, "rev-parse", "--abbrev-ref", "HEAD");
 // 2. Build. `astro build` directly skips the prebuild resume sync.
 if (!NO_BUILD) {
   if (SYNC) run("npm run sync:resume");
+  // The blog is part of the Astro build (src/pages/blog); see blog/README.md.
   run("npx astro build");
-  // The blog (Jekyll) builds into dist/blog; see blog/README.md.
-  if (existsSync(path.join(REPO_ROOT, "blog", "_config.yml"))) run("node scripts/blog.mjs build:jekyll");
 }
 if (!existsSync(path.join(DIST, "index.html"))) {
   throw new Error("dist/index.html is missing; the build did not produce a site.");
@@ -83,7 +82,7 @@ if (!existsSync(path.join(DIST, "CNAME"))) {
   throw new Error("dist/CNAME is missing; publishing without it would drop the custom domain.");
 }
 // gh-pages is replaced wholesale, so a build without the blog would unpublish it.
-if (existsSync(path.join(REPO_ROOT, "blog", "_config.yml")) && !existsSync(path.join(DIST, "blog", "index.html"))) {
+if (existsSync(path.join(REPO_ROOT, "blog", "_posts")) && !existsSync(path.join(DIST, "blog", "index.html"))) {
   throw new Error("dist/blog/index.html is missing; publishing now would take the blog down. Run npm run blog:build first.");
 }
 // Without this, Pages runs Jekyll and drops the `_astro/` asset folder.

@@ -1,5 +1,5 @@
 # Generates the blog's explanatory diagrams as static SVG (light plate, works in every mode).
-# Usage: OUT=blog/media python3 blog/scripts/diagrams.py
+# Usage: OUT=public/blog/media python3 blog/scripts/diagrams.py
 import os, html
 OUT = os.environ["OUT"]
 FONT = 'font-family="Segoe UI, system-ui, -apple-system, Helvetica Neue, Arial, sans-serif"'

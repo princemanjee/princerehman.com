@@ -1,0 +1,162 @@
+---
+/**
+ * PostCard: one post on the blog index.
+ *
+ * The same glass card as ProjectCard on /work: an eyebrow line (date and the
+ * kinds of media the post carries), the title in the display serif, the
+ * description, then the tags. A post with a picture shows it across the top.
+ *
+ * The title link is stretched over the whole card so the card is one click
+ * target, with the tag links raised above it so they stay clickable. That
+ * avoids nesting links inside a link.
+ */
+
+import TagList from "./TagList.astro";
+import { formatLong, toIsoInZone } from "../../lib/blog/dates";
+import { shortSummary, type Post } from "../../lib/blog/posts";
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { data } = post;
+const kinds = data.mediaKinds.join(", ");
+---
+
+<article class="post-card">
+  {data.image && (
+    <img class="post-card-thumb" src={data.image} alt="" loading="lazy" decoding="async" />
+  )}
+  <div class="post-card-text">
+    <p class="post-card-eyebrow">
+      <time datetime={toIsoInZone(data.date)}>{formatLong(data.date)}</time>{kinds && ` · ${kinds}`}
+    </p>
+    <h2 class="post-card-title">
+      <a class="post-card-link" href={data.url}>{data.title}</a>
+    </h2>
+    <p class="post-card-body">{shortSummary(post)}</p>
+    <div class="post-card-tags">
+      <TagList tags={data.tags} />
+    </div>
+  </div>
+</article>
+
+<style>
+  .post-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 -2px 1px var(--highlight-bottom),
+      0 4px 12px oklch(0 0 0 / 0.25),
+      0 12px 32px oklch(0 0 0 / 0.30);
+    transition:
+      transform var(--duration-slow) var(--easing-out),
+      background var(--duration-slow) var(--easing-out),
+      box-shadow var(--duration-slow) var(--easing-out);
+  }
+
+  .post-card:hover,
+  .post-card:focus-within {
+    transform: translateY(-3px);
+    background: var(--glass-bg-hover);
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 -2px 1px var(--highlight-bottom),
+      0 8px 20px oklch(0 0 0 / 0.35),
+      0 20px 48px oklch(0 0 0 / 0.40),
+      0 0 80px var(--brand-glow);
+  }
+
+  .post-card-thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .post-card-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    padding: var(--space-xl);
+  }
+
+  .post-card-eyebrow {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--color-fg-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-widest);
+    margin: 0 0 var(--space-xs) 0;
+  }
+
+  .post-card-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-xl);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-fg-primary);
+    margin: 0 0 var(--space-sm) 0;
+    overflow-wrap: anywhere;
+  }
+
+  .post-card-link {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: none;
+  }
+
+  /* The whole card is the link target. */
+  .post-card-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+  }
+
+  .post-card-link:focus-visible {
+    outline: none;
+  }
+
+  .post-card:has(.post-card-link:focus-visible) {
+    outline: 2px solid var(--accent-royal-bright);
+    outline-offset: 3px;
+  }
+
+  .post-card-body {
+    flex: 1 1 auto;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--leading-snug);
+    color: var(--color-fg-tertiary);
+    margin: 0 0 var(--space-lg) 0;
+  }
+
+  /* Tags sit above the stretched link so they stay clickable. */
+  .post-card-tags {
+    position: relative;
+    z-index: 1;
+    align-self: flex-start;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-card,
+    .post-card:hover,
+    .post-card:focus-within {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>
