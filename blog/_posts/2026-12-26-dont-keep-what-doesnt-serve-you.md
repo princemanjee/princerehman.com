@@ -2,7 +2,7 @@
 title: "Don't keep what doesn't serve you"
 description: "Why we hold on to things that cost us, and an IT-style decommission process for letting them go."
 date: 2026-12-26 08:00:00 -0600
-tags: [life, discipline]
+tags: [life, discipline, simplicity, decision-making]
 ---
 
 Every system accumulates. Anyone who has worked in IT has met the server nobody dares to turn off, the accounts that belong to people who left years ago, and the script that runs every night although no one remembers why.

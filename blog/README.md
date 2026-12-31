@@ -115,8 +115,8 @@ The first picture in a post becomes its card picture on the index and its social
 
 Two sample posts show every kind:
 
-- `drop/2026-12-14-a-tour-of-rich-media/`: a folder drop with a single picture, an inline Markdown picture, a gallery, local video, audio, a map iframe and a wrapped player.
-- `drop/Writing a post from a plain text file.txt`: a plain text drop with YouTube, Vimeo, a picture beside it and a plain link.
+- `drop/2000-01-02-a-tour-of-rich-media/`: a folder drop with a single picture, an inline Markdown picture, a gallery, local video, audio, a map iframe and a wrapped player.
+- `drop/2000-01-01 Writing a post from a plain text file.txt`: a plain text drop with YouTube, Vimeo, a picture beside it and a plain link.
 
 ## Publishing
 

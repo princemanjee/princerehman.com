@@ -2,7 +2,7 @@
 title: "In life, people are either sails or anchors"
 description: "How to tell who moves you forward, who holds you in place, and which one you are to other people."
 date: 2026-12-25 08:00:00 -0600
-tags: [life, relationships]
+tags: [life, relationships, friendship, self-improvement]
 ---
 
 Some people leave you with more energy than you walked in with. Others leave you tired, smaller, and second-guessing a plan you were sure of an hour ago. The saying sorts them in two words: sails and anchors.
