@@ -2,7 +2,7 @@
 
 The blog at **princerehman.com/blog** is part of the main Astro site. The posts live in this folder, the pages that show them live in `src/pages/blog/`, and one `astro build` builds the site and the blog together into `dist/`. It uses the main site's layout, navigation, footer, themes and Prism panel, so it always matches the rest of the site. Nothing runs in GitHub Actions; everything builds on your machine.
 
-The blog was a separate Jekyll site with its own look ("Hyperreal") until December 2026. That version is kept in [`archive/blog-hyperreal/`](../archive/blog-hyperreal/README.md) and under the git tag `blog-hyperreal-jekyll`.
+The blog was a separate Jekyll site with its own look ("Hyperreal") until December 2026. That version is kept in [`archive/blog-hyperreal/`](../archive/blog-hyperreal/README.md) and on the git branch `blog-hyperreal-jekyll`.
 
 - [Writing a post: the drop folder](#writing-a-post-the-drop-folder)
 - [Rich media](#rich-media)

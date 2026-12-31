@@ -20,7 +20,7 @@ The posts and their media were not archived, because the current blog uses the s
 
 ## Seeing it again
 
-The git tag `blog-hyperreal-jekyll` marks the last commit where this was the live blog, with every file in its original place:
+The git branch `blog-hyperreal-jekyll` stays at the last commit where this was the live blog, with every file in its original place:
 
 ```sh
 git worktree add ../princerehman-hyperreal blog-hyperreal-jekyll
