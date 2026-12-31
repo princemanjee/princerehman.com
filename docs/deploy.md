@@ -10,6 +10,8 @@ npm run ship
 
 `scripts/ship.mjs` does a whole publish from any machine that can push to GitHub: it checks you are on `main`, pulls (without ever opening an editor), installs new dependencies, converts the blog's drop folder, builds, runs the blog check, publishes to `gh-pages`, and pushes `main`. It stops with a plain message at the first step that fails. Local edits to files that are not part of the site, such as fleet state, do not block it. `npm run ship -- --dry-run` does everything except the two pushes.
 
+On Windows, `publish.bat` in the repo root does the same thing by double-click: it pulls the latest, runs `npm run ship`, and keeps the window open so you can read the result.
+
 The sections below describe the steps it runs.
 
 ## Publishing
