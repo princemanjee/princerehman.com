@@ -209,7 +209,11 @@ const styleguideChildren = [
             CV
           </a>
 
-          <a href="/blog/" class="mobile-nav-item" data-mobile-nav-link>
+          <a
+            href="/blog/"
+            class:list={["mobile-nav-item", isActiveSection("/blog") && "mobile-nav-item--active"]}
+            aria-current={isActive("/blog") ? "page" : undefined}
+            data-mobile-nav-link>
             Blog
           </a>
 

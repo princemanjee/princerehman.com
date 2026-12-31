@@ -1,0 +1,78 @@
+---
+/**
+ * TagList: a post's tags as small pills, each linking to that tag's section
+ * on the tags page. Optionally shows a count beside each name (used by the
+ * tag index at the top of /blog/tags/).
+ */
+
+import { tagHref } from "../../lib/blog/posts";
+
+interface Props {
+  tags: { name: string; count?: number }[] | string[];
+  label?: string;
+  /** Link within the current page (#id) instead of to /blog/tags/#id. */
+  local?: boolean;
+}
+
+const { tags, label = "Tags", local = false } = Astro.props;
+const items = tags.map((t) => (typeof t === "string" ? { name: t, count: undefined } : t));
+---
+
+{items.length > 0 && (
+  <ul class="tag-list" aria-label={label}>
+    {items.map((tag) => {
+      const href = tagHref(tag.name);
+      return (
+        <li>
+          <a class="tag" href={local ? href.slice(href.indexOf("#")) : href}>
+            {tag.name}{tag.count !== undefined && <span class="tag-count"> ({tag.count})</span>}
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+)}
+
+<style>
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Same pill as the "Built with" tags on the project pages. */
+  .tag {
+    display: inline-block;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-fg-secondary);
+    padding: 3px 10px;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    background: var(--glass-bg);
+    text-decoration: none;
+    transition:
+      background var(--duration-base) var(--easing-out),
+      color var(--duration-base) var(--easing-out),
+      border-color var(--duration-base) var(--easing-out);
+  }
+
+  .tag:hover {
+    background: var(--glass-bg-hover);
+    color: var(--color-fg-primary);
+    border-color: var(--glass-border-strong);
+  }
+
+  .tag:focus-visible {
+    outline: 2px solid var(--accent-royal-bright);
+    outline-offset: 2px;
+  }
+
+  .tag-count {
+    color: var(--color-fg-muted);
+  }
+</style>

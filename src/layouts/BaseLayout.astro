@@ -9,13 +9,21 @@ interface Props {
   title: string;
   description?: string;
   ogImage?: string;
+  /** Open Graph type. Blog posts pass "article"; everything else is a "website". */
+  ogType?: "website" | "article";
 }
+
+const DEFAULT_OG_IMAGE = "/social-card.png";
 
 const {
   title,
   description = "P. R. Manjee. Senior Technology Consultant. Workplace Modernization through AI Adoption and Digital Transformation for SMB, Mid-Market, and Enterprise.",
-  ogImage = "/social-card.png",
+  ogImage = DEFAULT_OG_IMAGE,
+  ogType = "website",
 } = Astro.props;
+
+// The stated 1200x630 size is the social card's; a post's own picture can be any size.
+const ogImageIsDefault = ogImage === DEFAULT_OG_IMAGE;
 
 const ogImageUrl = new URL(ogImage, Astro.url).href;
 const canonicalUrl = Astro.url.href;
@@ -44,11 +52,11 @@ const GTM_SNIPPET = `
     <!-- Open Graph (LinkedIn, Slack, Discord, iMessage, etc) -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    {ogImageIsDefault && <meta property="og:image:width" content="1200" />}
+    {ogImageIsDefault && <meta property="og:image:height" content="630" />}
     <meta property="og:image:alt" content="P. R. Manjee — Senior Technology Consultant" />
     <meta property="og:site_name" content="P. R. Manjee" />
     <meta property="og:locale" content="en_US" />
@@ -149,6 +157,9 @@ const GTM_SNIPPET = `
         "addressCountry": "US"
       }
     })} />
+
+    {/* Page-specific head tags: the blog adds its feed link and article data here. */}
+    <slot name="head" />
 
     <title>{title}</title>
   </head>

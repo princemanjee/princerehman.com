@@ -27,7 +27,7 @@ Built locally and published to the `gh-pages` branch with `npm run deploy` (no G
 
 ## Blog
 
-`/blog` is a Jekyll site in [blog/](blog/README.md), themed with the Hyperreal 3D design system. Drop a `.md`, `.txt` or `.html` file (or a folder with media) into `blog/drop/` and run `npm run blog:publish`.
+`/blog` is part of this Astro site: posts are Markdown (or HTML) files in [blog/](blog/README.md), shown with the same layout as every other page. Drop a `.md`, `.txt` or `.html` file (or a folder with media) into `blog/drop/` and run `npm run blog:publish`, or write a post straight into `blog/_posts/`. The blog's earlier Jekyll version and its Hyperreal 3D look are kept in [archive/blog-hyperreal/](archive/blog-hyperreal/README.md).
 
 ## Documentation
 

@@ -1,0 +1,58 @@
+---
+/**
+ * BlogLayout: the shell shared by every page under /blog/.
+ *
+ * Wraps BaseLayout, so the blog gets the site's navigation, footer, fonts,
+ * themes and Prism panel with nothing of its own to keep in step. On top of
+ * that it adds the feed's discovery link, the page column used by /work, the
+ * brand header on the index pages, and the blog's row of section links.
+ */
+
+import BaseLayout from "./BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import BlogSubnav from "../components/blog/BlogSubnav.astro";
+import { BLOG } from "../lib/blog/posts";
+import "../styles/blog.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  ogType?: "website" | "article";
+  /** Which section link is lit. Leave unset on a post page. */
+  current?: "latest" | "archive" | "tags";
+  /** Brand header shown on the index pages. Leave unset on a post page. */
+  header?: { pageTitle: string; meta?: string };
+}
+
+const { title, description = BLOG.description, ogImage, ogType, current, header } = Astro.props;
+const feedUrl = new URL(BLOG.feedPath, Astro.site).href;
+---
+
+<BaseLayout title={title} description={description} ogImage={ogImage} ogType={ogType}>
+  <Fragment slot="head">
+    <link rel="alternate" type="application/atom+xml" title={`${BLOG.title} · ${BLOG.author}`} href={feedUrl} />
+    <slot name="head" />
+  </Fragment>
+
+  <div class:list={["blog", !header && "blog--post"]}>
+    {header && <PageHeader pageTitle={header.pageTitle} meta={header.meta} />}
+    <BlogSubnav current={current} />
+    <slot />
+  </div>
+</BaseLayout>
+
+<style>
+  /* The same page column as /work. */
+  .blog {
+    max-width: var(--content-width-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-xl);
+  }
+
+  @media (max-width: 600px) {
+    .blog {
+      padding: 0 var(--space-xs);
+    }
+  }
+</style>
