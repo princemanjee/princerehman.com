@@ -44,4 +44,4 @@ For a player that should keep a 16:9 shape, wrap it in a figure with the class `
 
 <figure class="media-embed"><iframe src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ" title="Big Buck Bunny, by the Blender Foundation" loading="lazy" allowfullscreen></iframe></figure>
 
-YouTube and Vimeo need no embed code at all. See [the plain text sample](/blog/2026/12/writing-a-post-from-a-plain-text-file/) for that.
+YouTube and Vimeo need no embed code at all. See [the plain text sample](/blog/2000/01/writing-a-post-from-a-plain-text-file/) for that.

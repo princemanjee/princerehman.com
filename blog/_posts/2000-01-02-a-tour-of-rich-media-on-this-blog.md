@@ -1,8 +1,8 @@
 ---
 title: "A tour of rich media on this blog"
-date: 2026-12-14 09:00:00 -0600
+date: 2000-01-02 09:00:00 -0600
 tags: ["blog", "how-to"]
-source: "drop/2026-12-14-a-tour-of-rich-media/"
+source: "drop/2000-01-02-a-tour-of-rich-media/"
 ---
 This post was made by dropping one folder into `blog/drop/`: this Markdown file and the pictures, video and audio beside it. No front matter and no HTML were needed for most of it. The converter copied every media file into the blog and pointed the links at the copies.
 
@@ -46,4 +46,4 @@ For a player that should keep a 16:9 shape, wrap it in a figure with the class `
 
 <figure class="media-embed"><iframe src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ" title="Big Buck Bunny, by the Blender Foundation" loading="lazy" allowfullscreen></iframe></figure>
 
-YouTube and Vimeo need no embed code at all. See [the plain text sample](/blog/2026/12/writing-a-post-from-a-plain-text-file/) for that.
+YouTube and Vimeo need no embed code at all. See [the plain text sample](/blog/2000/01/writing-a-post-from-a-plain-text-file/) for that.

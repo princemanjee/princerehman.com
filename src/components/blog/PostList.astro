@@ -1,0 +1,121 @@
+---
+/**
+ * PostList: one titled group of posts as rows, used for each year on the
+ * archive page and each tag on the tags page. Each row is a link with the
+ * post's title on the left and its date on the right.
+ */
+
+import { formatDayMonth, formatLong, toIsoInZone } from "../../lib/blog/dates";
+import type { Post } from "../../lib/blog/posts";
+
+interface Props {
+  heading: string;
+  /** Anchor id for the section, so /blog/tags/#<id> lands on it. */
+  id: string;
+  posts: Post[];
+  /** "day" shows "30 December" (the year is the heading); "full" adds the year. */
+  dates?: "day" | "full";
+}
+
+const { heading, id, posts, dates = "full" } = Astro.props;
+const headingId = `${id}-heading`;
+---
+
+<section class="post-list" id={id} aria-labelledby={headingId}>
+  <h2 class="post-list-heading" id={headingId}>{heading}</h2>
+  <ul class="post-list-rows">
+    {posts.map((post) => (
+      <li>
+        <a class="post-row" href={post.data.url}>
+          <span class="post-row-title">{post.data.title}</span>
+          <time class="post-row-date" datetime={toIsoInZone(post.data.date)}>
+            {dates === "day" ? formatDayMonth(post.data.date) : formatLong(post.data.date)}
+          </time>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .post-list {
+    margin-bottom: var(--space-2xl);
+    scroll-margin-top: 96px;
+  }
+
+  .post-list-heading {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-2xl);
+    color: var(--color-fg-primary);
+    letter-spacing: var(--tracking-tight);
+    margin: 0 0 var(--space-md) 0;
+  }
+
+  .post-list-rows {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .post-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-lg);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      background var(--duration-base) var(--easing-out),
+      border-color var(--duration-base) var(--easing-out);
+  }
+
+  .post-row:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-strong);
+    color: inherit;
+  }
+
+  .post-row:focus-visible {
+    outline: 2px solid var(--accent-royal-bright);
+    outline-offset: 2px;
+  }
+
+  .post-row-title {
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    font-weight: 500;
+    line-height: var(--leading-snug);
+    color: var(--color-fg-primary);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .post-row-date {
+    flex-shrink: 0;
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    color: var(--color-fg-muted);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 600px) {
+    .post-row {
+      flex-direction: column;
+      gap: 2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-row {
+      transition: none;
+    }
+  }
+</style>

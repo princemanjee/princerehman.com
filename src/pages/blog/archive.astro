@@ -1,0 +1,40 @@
+---
+/**
+ * /blog/archive/: every post, grouped by year, newest first.
+ */
+
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import PostList from "../../components/blog/PostList.astro";
+import { getPosts, groupByYear } from "../../lib/blog/posts";
+
+const years = groupByYear(await getPosts());
+---
+
+<BlogLayout
+  title="Archive | Blog | P. R. Manjee"
+  description="Every post on the blog, newest first."
+  current="archive"
+  header={{ pageTitle: "Archive", meta: "Every post, newest first." }}>
+  <div class="blog-lists">
+    {years.length > 0 ? (
+      years.map((group) => (
+        <PostList heading={group.year} id={`y-${group.year}`} posts={group.posts} dates="day" />
+      ))
+    ) : (
+      <p class="blog-lists-empty">No posts yet.</p>
+    )}
+  </div>
+</BlogLayout>
+
+<style>
+  .blog-lists {
+    max-width: var(--content-width-md);
+    margin-bottom: var(--space-4xl);
+  }
+
+  .blog-lists-empty {
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    color: var(--color-fg-tertiary);
+  }
+</style>

@@ -203,6 +203,16 @@ The hard part is choosing selectors that still match on the next visit. Numbered
     homepageUrl: "https://gambit.port0.org",
     order: 6,
   },
+  {
+    slug: "deskcam",
+    name: "DeskCam",
+    kind: "Desktop app",
+    description:
+      "Turns one window into a webcam, so a call sees your work and not your whole desktop. Pick a window, a monitor or a camera, then choose DeskCam in your call app like any other camera. It leaves out the title bar, follows the window as it moves, and can send its picture to another of your computers over your private network. It is a camera on Windows 11 and on Ubuntu 26.04; the Mac app shows the same picture in a preview and can send it on. Free, open source and in public beta.",
+    repoUrl: "https://github.com/princemanjee/DeskCam",
+    homepageUrl: "https://cv.princerehman.com/DeskCam/",
+    order: 7,
+  },
 ];
 
 export const projectsByOrder = [...projects].sort((a, b) => a.order - b.order);

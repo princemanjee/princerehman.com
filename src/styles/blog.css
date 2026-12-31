@@ -1,0 +1,401 @@
+/*
+ * Long-form type and media for blog posts.
+ *
+ * A post's body is rendered HTML (from Markdown, or an HTML post used as
+ * written), so it cannot carry Astro's scoped class names. These rules are
+ * global and scoped by the .post-body wrapper instead. Every colour, space
+ * and radius is a site token, so posts follow the theme and the Prism panel
+ * like the rest of the site.
+ */
+
+.post-body {
+  font-family: var(--font-body);
+  color: var(--color-fg-secondary);
+  overflow-wrap: break-word;
+}
+
+.post-body > * {
+  margin: 0 0 var(--space-lg);
+}
+
+.post-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* Reading measure: text blocks stop near 72 characters; media may run wider. */
+.post-body > p,
+.post-body > ul,
+.post-body > ol,
+.post-body > blockquote,
+.post-body > h2,
+.post-body > h3,
+.post-body > h4,
+.post-body > h5,
+.post-body > h6 {
+  max-width: 72ch;
+}
+
+.post-body p,
+.post-body li {
+  font-size: var(--text-md);
+  line-height: var(--leading-relaxed);
+}
+
+.post-body h2,
+.post-body h3,
+.post-body h4,
+.post-body h5,
+.post-body h6 {
+  color: var(--color-fg-primary);
+  margin: var(--space-2xl) 0 var(--space-md);
+  scroll-margin-top: 96px;
+}
+
+.post-body > :first-child {
+  margin-top: 0;
+}
+
+.post-body h2 { font-size: var(--text-2xl); }
+.post-body h3 { font-size: var(--text-xl); }
+.post-body h4 { font-size: var(--text-lg); }
+.post-body h5,
+.post-body h6 {
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: 600;
+  letter-spacing: var(--tracking-normal);
+}
+
+.post-body strong {
+  color: var(--color-fg-primary);
+  font-weight: 600;
+}
+
+.post-body a {
+  color: var(--accent-royal-bright);
+  border-bottom: 1px solid color-mix(in oklch, var(--accent-royal-bright) 45%, transparent);
+  overflow-wrap: anywhere;
+}
+
+.post-body a:hover {
+  color: var(--color-fg-primary);
+  border-bottom-color: var(--color-fg-primary);
+}
+
+.post-body a:focus-visible {
+  outline: 2px solid var(--accent-royal-bright);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.post-body ul,
+.post-body ol {
+  padding-left: 1.5em;
+}
+
+.post-body li + li {
+  margin-top: var(--space-xs);
+}
+
+.post-body li > * + * {
+  margin-top: var(--space-sm);
+}
+
+.post-body li > ul,
+.post-body li > ol {
+  margin-top: var(--space-xs);
+}
+
+.post-body li::marker {
+  color: var(--color-fg-muted);
+}
+
+.post-body hr {
+  border: 0;
+  height: 1px;
+  background: var(--glass-border-strong);
+  margin: var(--space-2xl) 0;
+}
+
+.post-body blockquote {
+  padding: var(--space-md) var(--space-lg);
+  border-left: 3px solid var(--accent-royal-bright);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--glass-bg);
+}
+
+.post-body blockquote > * {
+  margin: 0 0 var(--space-sm);
+}
+
+.post-body blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* Code. Blocks are highlighted by Shiki's css-variables theme (astro.config.mjs). */
+.post-body {
+  --astro-code-foreground: var(--color-fg-primary);
+  --astro-code-background: transparent;
+  --astro-code-token-comment: var(--color-fg-muted);
+  --astro-code-token-punctuation: var(--color-fg-tertiary);
+  --astro-code-token-keyword: var(--accent-royal-bright);
+  --astro-code-token-function: var(--accent-royal-bright);
+  --astro-code-token-constant: var(--accent-emerald-bright);
+  --astro-code-token-string: var(--accent-emerald-bright);
+  --astro-code-token-string-expression: var(--accent-emerald-bright);
+  --astro-code-token-parameter: var(--color-fg-secondary);
+  --astro-code-token-link: var(--accent-royal-bright);
+}
+
+.post-body code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  color: var(--color-fg-primary);
+  background: var(--glass-bg-hover);
+  border: 1px solid var(--glass-border);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+.post-body pre {
+  overflow-x: auto;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+.post-body pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--text-sm);
+}
+
+.post-body pre:focus-visible {
+  outline: 2px solid var(--accent-royal-bright);
+  outline-offset: 2px;
+}
+
+/* Tables scroll sideways on a narrow screen instead of widening the page. */
+.post-body table {
+  display: block;
+  width: 100%;
+  max-width: max-content;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--text-base);
+}
+
+.post-body th,
+.post-body td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.post-body th {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  color: var(--color-fg-primary);
+  border-bottom-color: var(--glass-border-strong);
+}
+
+/* Rich media: figures, galleries, video, audio, embeds (see richMedia.ts). */
+.post-body img,
+.post-body video {
+  max-width: 100%;
+  height: auto;
+}
+
+.post-body figure {
+  margin: var(--space-xl) 0;
+}
+
+.post-body figure img,
+.post-body > p > img,
+.post-body figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 6px 16px oklch(0 0 0 / 0.30),
+    0 18px 48px oklch(0 0 0 / 0.35);
+}
+
+.post-body figure a {
+  border-bottom: 0;
+}
+
+.post-body figcaption {
+  margin-top: var(--space-sm);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-fg-muted);
+  text-align: center;
+}
+
+.post-body .media-gallery {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+}
+
+.post-body .media-gallery figure {
+  margin: 0;
+}
+
+.post-body .media-gallery a {
+  display: block;
+}
+
+.post-body .media-gallery img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.post-body .media-gallery figcaption {
+  text-align: left;
+}
+
+.post-body .media-audio {
+  padding: var(--space-md);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+}
+
+.post-body .media-audio audio {
+  display: block;
+  width: 100%;
+}
+
+.post-body .media-audio figcaption {
+  text-align: left;
+  margin: 0 0 var(--space-sm);
+}
+
+/*
+ * Any iframe in a post fills the column. .media-embed keeps 16:9 (or the
+ * ratio set in --ratio) for players; other iframes keep their own height.
+ */
+.post-body iframe {
+  max-width: 100%;
+  border: 0;
+}
+
+.post-body > p > iframe,
+.post-body > iframe {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border);
+}
+
+.post-body .media-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ratio, 16 / 9);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border);
+  overflow: hidden;
+  background: var(--glass-bg);
+  box-shadow:
+    0 6px 16px oklch(0 0 0 / 0.30),
+    0 18px 48px oklch(0 0 0 / 0.35);
+}
+
+.post-body .media-embed iframe,
+.post-body .media-embed video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.post-body .media-embed figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--surface-popover);
+}
+
+.post-body .media-embed--vertical {
+  --ratio: 9 / 16;
+  max-width: 360px;
+  margin-inline: auto;
+}
+
+.post-body .media-frame iframe {
+  width: 100%;
+  border-radius: var(--radius-lg);
+}
+
+.post-body .media-link a {
+  font-family: var(--font-ui);
+  font-weight: 500;
+}
+
+/* Marked additions to republished articles: <aside class="post-update">. */
+.post-body .post-update {
+  margin: var(--space-xl) 0;
+  padding: var(--space-lg);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-left: 3px solid var(--accent-emerald-bright);
+  border-radius: var(--radius-md);
+}
+
+.post-body .post-update > * {
+  margin: 0 0 var(--space-sm);
+}
+
+.post-body .post-update > :last-child {
+  margin-bottom: 0;
+}
+
+.post-body .post-update-label {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-widest);
+  color: var(--color-fg-primary);
+}
+
+.post-body .post-update figure {
+  margin: var(--space-md) 0;
+}
+
+@media (max-width: 600px) {
+  .post-body p,
+  .post-body li {
+    font-size: var(--text-base);
+  }
+
+  .post-body h2 { font-size: var(--text-xl); }
+  .post-body h3 { font-size: var(--text-lg); }
+
+  .post-body pre {
+    padding: var(--space-sm) var(--space-md);
+  }
+}
+
+@media print {
+  .blog-subnav,
+  .post-pager,
+  .nav,
+  .footer {
+    display: none !important;
+  }
+}

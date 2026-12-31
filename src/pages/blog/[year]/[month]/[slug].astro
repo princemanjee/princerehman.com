@@ -1,0 +1,258 @@
+---
+/**
+ * /blog/<year>/<month>/<slug>/: one post.
+ *
+ * The address is the one the blog has always used: the year and month of the
+ * post's date (read in the blog's time zone) and the slug from its file name.
+ */
+
+import { render } from "astro:content";
+import BlogLayout from "../../../../layouts/BlogLayout.astro";
+import GlassPanel from "../../../../components/GlassPanel.astro";
+import TagList from "../../../../components/blog/TagList.astro";
+import { formatLong, toIsoInZone } from "../../../../lib/blog/dates";
+import { BLOG, getPosts, shortSummary, type Post } from "../../../../lib/blog/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { year: post.data.year, month: post.data.month, slug: post.data.slug },
+    // Posts are newest first, so the newer neighbour is the one before.
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+}
+
+const { post, newer, older } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+
+const description = shortSummary(post);
+const published = toIsoInZone(data.date);
+const pageUrl = new URL(data.url, Astro.site).href;
+const imageUrl = data.image ? new URL(data.image, Astro.site).href : undefined;
+
+const articleData = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: data.title,
+  description,
+  datePublished: published,
+  dateModified: published,
+  url: pageUrl,
+  mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
+  author: { "@type": "Person", name: BLOG.author, url: new URL("/", Astro.site).href },
+  ...(imageUrl ? { image: imageUrl } : {}),
+  ...(data.tags.length ? { keywords: data.tags.join(", ") } : {}),
+};
+---
+
+<BlogLayout
+  title={`${data.title} | Blog | P. R. Manjee`}
+  description={description}
+  ogImage={data.image}
+  ogType="article">
+  <Fragment slot="head">
+    <meta property="article:published_time" content={published} />
+    <meta property="article:author" content={BLOG.author} />
+    {data.tags.map((tag) => <meta property="article:tag" content={tag} />)}
+    {data.originalUrl && <meta name="syndication-source" content={data.originalUrl} />}
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(articleData)} />
+  </Fragment>
+
+  <article class="post">
+    <GlassPanel size="xl" padded={false} class="post-panel">
+      <header class="post-head">
+        <h1 class="post-title">{data.title}</h1>
+        <p class="post-meta">
+          <time datetime={published}>{formatLong(data.date)}</time>
+          <span aria-hidden="true"> · </span>{data.minutes} min read
+        </p>
+        {data.originalUrl && (
+          <p class="post-meta post-origin">
+            Originally published on <a href={data.originalUrl} rel="noopener">{data.originalSite ?? "another site"}</a> on {formatLong(data.date)}.
+          </p>
+        )}
+      </header>
+
+      <div class="post-body">
+        <Content />
+      </div>
+
+      {data.tags.length > 0 && (
+        <footer class="post-foot">
+          <TagList tags={data.tags} />
+        </footer>
+      )}
+    </GlassPanel>
+  </article>
+
+  <nav class="post-pager" aria-label="More posts">
+    {older ? (
+      <a class="post-pager-link" href={older.data.url} rel="prev">
+        <span class="post-pager-label">Older post</span>
+        <span class="post-pager-title">{older.data.title}</span>
+      </a>
+    ) : <span />}
+    {newer && (
+      <a class="post-pager-link post-pager-link--newer" href={newer.data.url} rel="next">
+        <span class="post-pager-label">Newer post</span>
+        <span class="post-pager-title">{newer.data.title}</span>
+      </a>
+    )}
+  </nav>
+</BlogLayout>
+
+<style>
+  .post,
+  .post-pager {
+    max-width: var(--content-width-md);
+    margin-inline: auto;
+  }
+
+  .post {
+    margin-bottom: var(--space-2xl);
+  }
+
+  :global(.post-panel) {
+    padding: var(--space-3xl);
+  }
+
+  .post-head {
+    margin-bottom: var(--space-2xl);
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .post-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(var(--text-2xl), 2.2vw + 1.2rem, var(--text-4xl));
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-fg-primary);
+    margin: 0 0 var(--space-md) 0;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .post-meta {
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    color: var(--color-fg-muted);
+    margin: 0;
+  }
+
+  .post-origin {
+    margin-top: var(--space-2xs);
+  }
+
+  .post-foot {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--glass-border);
+  }
+
+  /* Older on the left, newer on the right: the same cards as "More recent projects". */
+  .post-pager {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+    margin-bottom: var(--space-4xl);
+  }
+
+  .post-pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    min-width: 0;
+    padding: var(--space-lg) var(--space-xl);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    color: inherit;
+    text-decoration: none;
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 -2px 1px var(--highlight-bottom),
+      0 4px 12px oklch(0 0 0 / 0.25);
+    transition:
+      transform var(--duration-slow) var(--easing-out),
+      background var(--duration-slow) var(--easing-out);
+  }
+
+  .post-pager-link:hover {
+    transform: translateY(-3px);
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border);
+    color: inherit;
+  }
+
+  .post-pager-link:focus-visible {
+    outline: 2px solid var(--accent-royal-bright);
+    outline-offset: 3px;
+  }
+
+  .post-pager-link--newer {
+    grid-column: 2;
+    text-align: right;
+  }
+
+  .post-pager-label {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--color-fg-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-widest);
+  }
+
+  .post-pager-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-lg);
+    line-height: 1.15;
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-fg-primary);
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 768px) {
+    :global(.post-panel) {
+      padding: var(--space-xl);
+    }
+  }
+
+  @media (max-width: 600px) {
+    :global(.post-panel) {
+      padding: var(--space-lg);
+    }
+
+    .post-head {
+      margin-bottom: var(--space-xl);
+      padding-bottom: var(--space-lg);
+    }
+
+    .post-pager {
+      grid-template-columns: 1fr;
+    }
+
+    .post-pager-link--newer {
+      grid-column: 1;
+      text-align: left;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-pager-link,
+    .post-pager-link:hover {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>

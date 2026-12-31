@@ -1,0 +1,135 @@
+---
+/**
+ * BlogSubnav: the blog's own row of links, under the site navigation.
+ *
+ * Latest, Archive and Tags on the left, the RSS feed on the right. The same
+ * glass pill treatment as the main Nav at a smaller scale, so it reads as a
+ * second tier of the same navigation. On a post page no section is current
+ * and "Latest" is the way back to the index.
+ */
+
+import { BLOG } from "../../lib/blog/posts";
+
+interface Props {
+  current?: "latest" | "archive" | "tags";
+}
+
+const { current } = Astro.props;
+
+const links = [
+  { id: "latest", label: "Latest", href: "/blog/" },
+  { id: "archive", label: "Archive", href: "/blog/archive/" },
+  { id: "tags", label: "Tags", href: "/blog/tags/" },
+] as const;
+---
+
+<nav class="blog-subnav" aria-label="Blog sections">
+  <ul class="blog-subnav-list">
+    {links.map((link) => (
+      <li>
+        <a
+          href={link.href}
+          class:list={["blog-subnav-item", current === link.id && "blog-subnav-item--active"]}
+          aria-current={current === link.id ? "page" : undefined}>
+          {link.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <a href={BLOG.feedPath} class="blog-subnav-item blog-subnav-feed">RSS feed</a>
+</nav>
+
+<style>
+  .blog-subnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    padding: 5px;
+    margin-bottom: var(--space-2xl);
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 -2px 1px var(--highlight-bottom),
+      0 4px 12px oklch(0 0 0 / 0.25);
+  }
+
+  .blog-subnav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .blog-subnav-item {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 22px;
+    border-radius: var(--radius-full);
+    border: 1px solid transparent;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-fg-secondary);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background var(--duration-base) var(--easing-out),
+      color var(--duration-base) var(--easing-out);
+  }
+
+  .blog-subnav-item:hover {
+    background: var(--glass-bg-hover);
+    color: var(--color-fg-primary);
+    border-color: transparent;
+  }
+
+  /* Current section: the lit pill used for the current page in the main Nav. */
+  .blog-subnav-item--active,
+  .blog-subnav-item--active:hover {
+    background: linear-gradient(
+      180deg,
+      var(--accent-royal-bright) 0%,
+      var(--accent-royal) 50%,
+      var(--accent-royal-deep) 100%
+    );
+    border-color: var(--accent-royal-bright);
+    color: white;
+    text-shadow: var(--text-halo);
+    box-shadow:
+      inset 0 1px 1px var(--highlight-top),
+      inset 0 -1px 1px oklch(0 0 0 / 0.15),
+      0 2px 8px var(--accent-royal-deep);
+  }
+
+  .blog-subnav-feed {
+    color: var(--color-fg-tertiary);
+  }
+
+  .blog-subnav-item:focus-visible {
+    outline: 2px solid var(--accent-royal-bright);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 480px) {
+    .blog-subnav {
+      border-radius: var(--radius-lg);
+    }
+    .blog-subnav-item {
+      padding: 5px 14px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blog-subnav-item {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+/**
+ * /blog/tags/: posts grouped by tag. Each tag is a section with its own
+ * anchor (/blog/tags/#<tag>), which is where the tag pills on cards and
+ * posts point.
+ */
+
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import PostList from "../../components/blog/PostList.astro";
+import TagList from "../../components/blog/TagList.astro";
+import { getPosts, groupByTag } from "../../lib/blog/posts";
+
+const tags = groupByTag(await getPosts());
+---
+
+<BlogLayout
+  title="Tags | Blog | P. R. Manjee"
+  description="Posts on the blog, grouped by topic."
+  current="tags"
+  header={{ pageTitle: "Tags", meta: "Posts grouped by topic." }}>
+  <div class="blog-lists">
+    {tags.length > 0 ? (
+      <>
+        <div class="tag-index">
+          <TagList
+            tags={tags.map((t) => ({ name: t.name, count: t.posts.length }))}
+            label="All tags"
+            local />
+        </div>
+        {tags.map((tag) => <PostList heading={tag.name} id={tag.id} posts={tag.posts} />)}
+      </>
+    ) : (
+      <p class="blog-lists-empty">No tags yet.</p>
+    )}
+  </div>
+</BlogLayout>
+
+<style>
+  .blog-lists {
+    max-width: var(--content-width-md);
+    margin-bottom: var(--space-4xl);
+  }
+
+  .tag-index {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .blog-lists-empty {
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    color: var(--color-fg-tertiary);
+  }
+</style>

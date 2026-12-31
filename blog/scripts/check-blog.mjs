@@ -2,10 +2,11 @@
 /**
  * check-blog.mjs: checks a built site (dist/ with the blog in dist/blog/).
  *
- *   1. The Astro site built: dist/index.html exists and its nav links to /blog/.
+ *   1. The site built: dist/index.html exists and its nav links to /blog/.
  *   2. Every post in blog/_posts produced a page, and the feed lists it.
+ *      Posts marked draft or dated in the future are expected to be absent.
  *   3. Every local href, src, poster and srcset in every blog page resolves to
- *      a file in dist/ (posts, media, assets, and links back into the Astro site).
+ *      a file in dist/ (posts, media, and links into the rest of the site).
  *   4. Every file copied by the drop converter is present in dist/blog/media.
  *
  * Run through `npm run blog:check`, which builds first. Run alone with
@@ -36,7 +37,12 @@ function frontMatter(text) {
   return data;
 }
 
-/** The URL Jekyll gives a post under permalink /:year/:month/:title/. */
+/**
+ * A post's address: /blog/<year>/<month>/<slug>/. The year and month come
+ * from the date as written; the site reads the date in the blog's time zone,
+ * so findPostPage also accepts the month before or after for a post written
+ * within hours of a month boundary in another zone.
+ */
 export function postUrl(file, text) {
   const base = path.basename(file).replace(/\.[^.]+$/, "");
   const m = base.match(/^(\d{4})-(\d{2})-(\d{2})-(.+)$/);
@@ -45,6 +51,33 @@ export function postUrl(file, text) {
   const [y, mo] = fm.date ? fm.date.slice(0, 7).split("-") : [m[1], m[2]];
   const slug = fm.slug || m[4];
   return `/blog/${y}/${mo}/${slug}/`;
+}
+
+/** Why a post is meant to be missing from the build, or null if it should be there. */
+export function skipReason(text, now = new Date()) {
+  const fm = frontMatter(text);
+  if (fm.draft === "true" || fm.published === "false") return "draft";
+  const d = fm.date && fm.date.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ]+(\d{2}):(\d{2})(?::(\d{2}))?)?\s*(Z|[+-]\d{2}:?\d{2})?/);
+  if (d) {
+    const iso = `${d[1]}-${d[2]}-${d[3]}T${d[4] || "00"}:${d[5] || "00"}:${d[6] || "00"}` +
+      (d[7] ? (d[7] === "Z" ? "Z" : d[7].replace(/^([+-]\d{2}):?(\d{2})$/, "$1:$2")) : "");
+    const when = new Date(iso);
+    // A day of slack covers dates written with no offset.
+    if (!Number.isNaN(when.getTime()) && when.getTime() - 86400000 > now.getTime()) return "future";
+  }
+  return null;
+}
+
+function findPostPage(dist, url) {
+  if (resolves(dist, url)) return url;
+  const m = url.match(/^\/blog\/(\d{4})\/(\d{2})\/(.+)\/$/);
+  if (!m) return null;
+  const index = Number(m[1]) * 12 + Number(m[2]) - 1;
+  for (const i of [index - 1, index + 1]) {
+    const alt = `/blog/${Math.floor(i / 12)}/${String((i % 12) + 1).padStart(2, "0")}/${m[3]}/`;
+    if (resolves(dist, alt)) return alt;
+  }
+  return null;
 }
 
 function resolves(dist, urlPath) {
@@ -58,7 +91,7 @@ function resolves(dist, urlPath) {
   return false;
 }
 
-const ATTR = /\s(?:href|src|poster|data-react|data-react-dom|data-bundle)\s*=\s*"([^"]*)"/gi;
+const ATTR = /\s(?:href|src|poster)\s*=\s*"([^"]*)"/gi;
 const SRCSET = /\ssrcset\s*=\s*"([^"]*)"/gi;
 
 export function checkSite({ dist, blog, quiet = false } = {}) {
@@ -66,29 +99,34 @@ export function checkSite({ dist, blog, quiet = false } = {}) {
   const say = (...a) => { if (!quiet) console.log("[blog:check]", ...a); };
   const blogOut = path.join(dist, "blog");
 
-  // 1. Astro output.
+  // 1. The site itself.
   const home = path.join(dist, "index.html");
-  if (!existsSync(home)) errors.push("dist/index.html is missing: the Astro site did not build.");
-  else if (!/href="\/blog\/?"/.test(readFileSync(home, "utf8"))) errors.push("The Astro home page has no link to /blog/ in its navigation.");
+  if (!existsSync(home)) errors.push("dist/index.html is missing: the site did not build.");
+  else if (!/href="\/blog\/?"/.test(readFileSync(home, "utf8"))) errors.push("The home page has no link to /blog/ in its navigation.");
   if (!existsSync(path.join(dist, "CNAME"))) errors.push("dist/CNAME is missing.");
 
   if (!existsSync(path.join(blogOut, "index.html"))) {
-    errors.push("dist/blog/index.html is missing: Jekyll did not build.");
+    errors.push("dist/blog/index.html is missing: the blog did not build.");
     errors.forEach((e) => console.error("[blog:check] FAIL", e));
     return false;
   }
 
   // 2. Every post has a page and a feed entry.
   const postsDir = path.join(blog, "_posts");
-  const posts = existsSync(postsDir) ? readdirSync(postsDir).filter((f) => /\.(md|markdown|html)$/.test(f)) : [];
+  const posts = existsSync(postsDir) ? readdirSync(postsDir).filter((f) => /\.(md|markdown|mdown|html|htm)$/i.test(f)) : [];
   const feedPath = path.join(blogOut, "feed.xml");
   const feed = existsSync(feedPath) ? readFileSync(feedPath, "utf8") : "";
   if (!feed) errors.push("dist/blog/feed.xml is missing.");
+  let skipped = 0;
   for (const f of posts) {
-    const url = postUrl(f, readFileSync(path.join(postsDir, f), "utf8"));
+    const text = readFileSync(path.join(postsDir, f), "utf8");
+    const url = postUrl(f, text);
     if (!url) { errors.push(`_posts/${f}: name is not YYYY-MM-DD-slug`); continue; }
-    if (!resolves(dist, url)) errors.push(`_posts/${f}: no page at ${url}`);
-    else if (feed && posts.length <= 30 && !feed.includes(`https://princerehman.com${url}`)) errors.push(`feed.xml does not list ${url}`);
+    const reason = skipReason(text);
+    if (reason) { skipped++; say(`_posts/${f}: ${reason}, not published`); continue; }
+    const page = findPostPage(dist, url);
+    if (!page) errors.push(`_posts/${f}: no page at ${url}`);
+    else if (feed && posts.length - skipped <= 30 && !feed.includes(`https://princerehman.com${page}`)) errors.push(`feed.xml does not list ${page}`);
   }
 
   // 3. Local links in every blog page.

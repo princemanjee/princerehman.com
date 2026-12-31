@@ -1,0 +1,53 @@
+---
+/**
+ * /blog/: the latest posts as cards, newest first.
+ */
+
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import PostCard from "../../components/blog/PostCard.astro";
+import { BLOG, getPosts } from "../../lib/blog/posts";
+
+const posts = await getPosts();
+---
+
+<BlogLayout
+  title="Blog | P. R. Manjee"
+  description={BLOG.description}
+  current="latest"
+  header={{ pageTitle: BLOG.title, meta: BLOG.description }}>
+  {posts.length > 0 ? (
+    <div class="post-grid">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>
+  ) : (
+    <p class="post-grid-empty">No posts yet.</p>
+  )}
+</BlogLayout>
+
+<style>
+  .post-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+    margin-bottom: var(--space-4xl);
+  }
+
+  .post-grid-empty {
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    color: var(--color-fg-tertiary);
+    margin-bottom: var(--space-4xl);
+  }
+
+  @media (max-width: 1100px) {
+    .post-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .post-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -10,7 +10,7 @@ For each saved public article page (the HTML of linkedin.com/pulse/...), it:
     emphasis, links, quotes, code, figures, tables and embedded iframes.
     LinkedIn's wrappers, classes and tracking are dropped, and LinkedIn
     redirect links are unwrapped to the real destination;
-  * downloads the cover and inline images into blog/media/<slug>/ so the post
+  * downloads the cover and inline images into public/blog/media/<slug>/ so the post
     does not depend on LinkedIn's CDN (--no-images links them instead);
   * writes blog/_posts/<date>-<slug>.html with `original_url` set, so the post
     shows "Originally published on LinkedIn" and points search engines at it.
@@ -33,7 +33,7 @@ from html.parser import HTMLParser
 
 BLOG = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS = os.path.join(BLOG, "_posts")
-MEDIA = os.path.join(BLOG, "media")
+MEDIA = os.path.join(os.path.dirname(BLOG), "public", "blog", "media")
 
 KEEP = {"p", "h2", "h3", "h4", "strong", "b", "em", "i", "u", "a", "ul", "ol", "li", "blockquote",
         "pre", "code", "br", "figure", "img", "figcaption", "iframe", "table", "thead", "tbody",

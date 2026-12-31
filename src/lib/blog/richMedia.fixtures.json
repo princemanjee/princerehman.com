@@ -1,0 +1,189 @@
+[
+  {
+    "input": "https://www.youtube.com/watch?v=aqz-KE-bpKQ\n",
+    "output": "\n<figure class=\"media-embed\"><iframe src=\"https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ\" title=\"YouTube video\" loading=\"lazy\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe></figure>\n\n",
+    "first": null,
+    "kinds": [
+      "video"
+    ]
+  },
+  {
+    "input": "https://youtu.be/aqz-KE-bpKQ?t=90 | A talk, from 1:30\n",
+    "output": "\n<figure class=\"media-embed\"><iframe src=\"https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?start=90\" title=\"A talk, from 1:30\" loading=\"lazy\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe><figcaption>A talk, from 1:30</figcaption></figure>\n\n",
+    "first": null,
+    "kinds": [
+      "video"
+    ]
+  },
+  {
+    "input": "https://www.youtube.com/watch?feature=x&v=aqz-KE-bpKQ&t=45s\n",
+    "output": "\n<figure class=\"media-embed\"><iframe src=\"https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?start=45\" title=\"YouTube video\" loading=\"lazy\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe></figure>\n\n",
+    "first": null,
+    "kinds": [
+      "video"
+    ]
+  },
+  {
+    "input": "https://www.youtube.com/shorts/abcDEF12345 | Short one\n",
+    "output": "\n<figure class=\"media-embed media-embed--vertical\"><iframe src=\"https://www.youtube-nocookie.com/embed/abcDEF12345\" title=\"Short one\" loading=\"lazy\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe><figcaption>Short one</figcaption></figure>\n\n",
+    "first": null,
+    "kinds": [
+      "video"
+    ]
+  },
+  {
+    "input": "https://www.youtube.com/embed/aqz-KE-bpKQ\nhttps://www.youtube.com/live/aqz-KE-bpKQ\n",
+    "output": "\n<figure class=\"media-embed\"><iframe src=\"https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ\" title=\"YouTube video\" loading=\"lazy\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe></figure>\n\n\n<figure class=\"media-embed\"><iframe src=\"https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ\" title=\"YouTube video\" loading=\"lazy\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe></figure>\n\n",
+    "first": null,
+    "kinds": [
+      "video"
+    ]
+  },
+  {
+    "input": "https://vimeo.com/1084537\nhttps://player.vimeo.com/video/1084537 | Vimeo \"quoted\" <cap>\n",
+    "output": "\n<figure class=\"media-embed\"><iframe src=\"https://player.vimeo.com/video/1084537?dnt=1\" title=\"Vimeo video\" loading=\"lazy\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe></figure>\n\n\n<figure class=\"media-embed\"><iframe src=\"https://player.vimeo.com/video/1084537?dnt=1\" title=\"Vimeo &quot;quoted&quot; &lt;cap&gt;\" loading=\"lazy\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe><figcaption>Vimeo &quot;quoted&quot; &lt;cap&gt;</figcaption></figure>\n\n",
+    "first": null,
+    "kinds": [
+      "video"
+    ]
+  },
+  {
+    "input": "photo.jpg\nmy_photo-1.PNG | A & B\npics/one two.jpg\n./a/b.webp?v=2 | q\n",
+    "output": "\n<figure class=\"media-image\"><img src=\"photo.jpg\" alt=\"photo\" loading=\"lazy\" decoding=\"async\"></figure>\n\n\n<figure class=\"media-image\"><img src=\"my_photo-1.PNG\" alt=\"A &amp; B\" loading=\"lazy\" decoding=\"async\"><figcaption>A &amp; B</figcaption></figure>\n\npics/one two.jpg\n\n<figure class=\"media-image\"><img src=\"./a/b.webp?v=2\" alt=\"q\" loading=\"lazy\" decoding=\"async\"><figcaption>q</figcaption></figure>\n\n",
+    "first": "photo.jpg",
+    "kinds": []
+  },
+  {
+    "input": "clip.mp4 | First flight\nclip.mov\nclip.ogv\nclip.xyz\n",
+    "output": "\n<figure class=\"media-video\"><video controls preload=\"metadata\" playsinline><source src=\"clip.mp4\" type=\"video/mp4\"><a href=\"clip.mp4\">Download the video</a></video><figcaption>First flight</figcaption></figure>\n\n\n<figure class=\"media-video\"><video controls preload=\"metadata\" playsinline><source src=\"clip.mov\" type=\"video/quicktime\"><a href=\"clip.mov\">Download the video</a></video></figure>\n\n\n<figure class=\"media-video\"><video controls preload=\"metadata\" playsinline><source src=\"clip.ogv\" type=\"video/ogg\"><a href=\"clip.ogv\">Download the video</a></video></figure>\n\nclip.xyz\n",
+    "first": null,
+    "kinds": [
+      "video"
+    ]
+  },
+  {
+    "input": "song.mp3 | Demo, take 2\nsong.flac\n",
+    "output": "\n<figure class=\"media-audio\"><figcaption>Demo, take 2</figcaption><audio controls preload=\"metadata\" src=\"song.mp3\"><a href=\"song.mp3\">Download the audio</a></audio></figure>\n\n\n<figure class=\"media-audio\"><audio controls preload=\"metadata\" src=\"song.flac\"><a href=\"song.flac\">Download the audio</a></audio></figure>\n\n",
+    "first": null,
+    "kinds": [
+      "audio"
+    ]
+  },
+  {
+    "input": "https://example.com/page\n<https://example.com/x> | Example site\nhttp://a.b | one | two | three\n",
+    "output": "\n<p class=\"media-link\"><a href=\"https://example.com/page\">https://example.com/page</a></p>\n\n\n<p class=\"media-link\"><a href=\"https://example.com/x\">Example site</a></p>\n\n\n<p class=\"media-link\"><a href=\"http://a.b\">one | two | three</a></p>\n\n",
+    "first": null,
+    "kinds": []
+  },
+  {
+    "input": "Some text with photo.jpg inside\nnot/a/media.txt\nreadme.md\nfile.pdf\n",
+    "output": "Some text with photo.jpg inside\nnot/a/media.txt\nreadme.md\nfile.pdf\n",
+    "first": null,
+    "kinds": []
+  },
+  {
+    "input": "::: gallery\npics/one.jpg | First caption\npics/two.jpg | Second\nnot an image line\nhttps://example.com/x.png\nclip.mp4\n:::\nafter\n",
+    "output": "\n<div class=\"media-gallery\" role=\"group\" aria-label=\"Gallery\"><figure class=\"media-image\"><a href=\"pics/one.jpg\"><img src=\"pics/one.jpg\" alt=\"First caption\" loading=\"lazy\" decoding=\"async\"></a><figcaption>First caption</figcaption></figure><figure class=\"media-image\"><a href=\"pics/two.jpg\"><img src=\"pics/two.jpg\" alt=\"Second\" loading=\"lazy\" decoding=\"async\"></a><figcaption>Second</figcaption></figure><figure class=\"media-image\"><a href=\"https://example.com/x.png\"><img src=\"https://example.com/x.png\" alt=\"x\" loading=\"lazy\" decoding=\"async\"></a></figure></div>\n\nafter\n",
+    "first": "pics/one.jpg",
+    "kinds": [
+      "video",
+      "gallery"
+    ]
+  },
+  {
+    "input": ":::gallery\na.jpg\n",
+    "output": "\n<div class=\"media-gallery\" role=\"group\" aria-label=\"Gallery\"><figure class=\"media-image\"><a href=\"a.jpg\"><img src=\"a.jpg\" alt=\"a\" loading=\"lazy\" decoding=\"async\"></a></figure></div>\n\n",
+    "first": "a.jpg",
+    "kinds": [
+      "gallery"
+    ]
+  },
+  {
+    "input": "```\nphoto.jpg\nhttps://youtu.be/aqz-KE-bpKQ\n```\nphoto.jpg\n",
+    "output": "```\nphoto.jpg\nhttps://youtu.be/aqz-KE-bpKQ\n```\n\n<figure class=\"media-image\"><img src=\"photo.jpg\" alt=\"photo\" loading=\"lazy\" decoding=\"async\"></figure>\n\n",
+    "first": "photo.jpg",
+    "kinds": [
+      "video"
+    ]
+  },
+  {
+    "input": "~~~~text\nphoto.jpg\n~~~\nstill.jpg\n~~~~\nout.jpg\n",
+    "output": "~~~~text\nphoto.jpg\n~~~\nstill.jpg\n~~~~\n\n<figure class=\"media-image\"><img src=\"out.jpg\" alt=\"out\" loading=\"lazy\" decoding=\"async\"></figure>\n\n",
+    "first": "photo.jpg",
+    "kinds": []
+  },
+  {
+    "input": "<div>\nphoto.jpg\n</div>\n\nphoto.jpg\n",
+    "output": "<div>\nphoto.jpg\n</div>\n\n\n<figure class=\"media-image\"><img src=\"photo.jpg\" alt=\"photo\" loading=\"lazy\" decoding=\"async\"></figure>\n\n",
+    "first": "photo.jpg",
+    "kinds": []
+  },
+  {
+    "input": "<iframe src=\"x\"></iframe>\nphoto.jpg\n\nphoto.jpg\n",
+    "output": "<iframe src=\"x\"></iframe>\nphoto.jpg\n\n\n<figure class=\"media-image\"><img src=\"photo.jpg\" alt=\"photo\" loading=\"lazy\" decoding=\"async\"></figure>\n\n",
+    "first": "photo.jpg",
+    "kinds": [
+      "embed"
+    ]
+  },
+  {
+    "input": "    indented.jpg\n\tindented2.jpg\n  two-space.jpg\n",
+    "output": "    indented.jpg\n\tindented2.jpg\n\n<figure class=\"media-image\"><img src=\"two-space.jpg\" alt=\"two space\" loading=\"lazy\" decoding=\"async\"></figure>\n\n",
+    "first": "indented.jpg",
+    "kinds": []
+  },
+  {
+    "input": "para one\n\n  https://vimeo.com/1084537  \n\npara two\r\nphoto.jpg | crlf\r\n",
+    "output": "para one\n\n\n<figure class=\"media-embed\"><iframe src=\"https://player.vimeo.com/video/1084537?dnt=1\" title=\"Vimeo video\" loading=\"lazy\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe></figure>\n\n\npara two\n\n<figure class=\"media-image\"><img src=\"photo.jpg\" alt=\"crlf\" loading=\"lazy\" decoding=\"async\"><figcaption>crlf</figcaption></figure>\n\n",
+    "first": "photo.jpg",
+    "kinds": [
+      "video"
+    ]
+  },
+  {
+    "input": "![alt text](one.png) and more\n<img class=\"x\" src=\"two.png\">\n",
+    "output": "![alt text](one.png) and more\n<img class=\"x\" src=\"two.png\">\n",
+    "first": "one.png",
+    "kinds": []
+  },
+  {
+    "input": "text\n<img alt=\"a\" src=\"/blog/media/x/y.jpg\">\n![a](z.png)\n",
+    "output": "text\n<img alt=\"a\" src=\"/blog/media/x/y.jpg\">\n![a](z.png)\n",
+    "first": "/blog/media/x/y.jpg",
+    "kinds": []
+  },
+  {
+    "input": "no media here\njust words.\n",
+    "output": "no media here\njust words.\n",
+    "first": null,
+    "kinds": []
+  },
+  {
+    "input": "x.mp3\n::: gallery\na.jpg\n:::\n<iframe></iframe>\n",
+    "output": "\n<figure class=\"media-audio\"><audio controls preload=\"metadata\" src=\"x.mp3\"><a href=\"x.mp3\">Download the audio</a></audio></figure>\n\n\n<div class=\"media-gallery\" role=\"group\" aria-label=\"Gallery\"><figure class=\"media-image\"><a href=\"a.jpg\"><img src=\"a.jpg\" alt=\"a\" loading=\"lazy\" decoding=\"async\"></a></figure></div>\n\n<iframe></iframe>\n",
+    "first": "a.jpg",
+    "kinds": [
+      "audio",
+      "gallery",
+      "embed"
+    ]
+  },
+  {
+    "input": "/blog/media/apexnull/architecture.svg | One deterministic core: the scenes draw it\n",
+    "output": "\n<figure class=\"media-image\"><img src=\"/blog/media/apexnull/architecture.svg\" alt=\"One deterministic core: the scenes draw it\" loading=\"lazy\" decoding=\"async\"><figcaption>One deterministic core: the scenes draw it</figcaption></figure>\n\n",
+    "first": "/blog/media/apexnull/architecture.svg",
+    "kinds": []
+  },
+  {
+    "input": "",
+    "output": "\n",
+    "first": null,
+    "kinds": []
+  },
+  {
+    "input": "photo.jpg |\nphoto.jpg | \n | photo.jpg\n",
+    "output": "photo.jpg |\nphoto.jpg | \n | photo.jpg\n",
+    "first": null,
+    "kinds": []
+  }
+]

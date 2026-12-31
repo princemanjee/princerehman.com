@@ -1,13 +1,14 @@
 # Blog
 
-The blog at **princerehman.com/blog** is a Jekyll site in this folder. It sits beside the Astro site: Astro builds `dist/`, Jekyll builds `dist/blog/`, and both are published together to the `gh-pages` branch. Nothing runs in GitHub Actions; everything builds on your machine.
+The blog at **princerehman.com/blog** is part of the main Astro site. The posts live in this folder, the pages that show them live in `src/pages/blog/`, and one `astro build` builds the site and the blog together into `dist/`. It uses the main site's layout, navigation, footer, themes and Prism panel, so it always matches the rest of the site. Nothing runs in GitHub Actions; everything builds on your machine.
+
+The blog was a separate Jekyll site with its own look ("Hyperreal") until December 2026. That version is kept in [`archive/blog-hyperreal/`](../archive/blog-hyperreal/README.md) and on the git branch `blog-hyperreal-jekyll`.
 
 - [Writing a post: the drop folder](#writing-a-post-the-drop-folder)
 - [Rich media](#rich-media)
 - [Publishing](#publishing)
 - [Commands](#commands)
-- [The theme](#the-theme)
-- [Setup (once)](#setup-once)
+- [The look](#the-look)
 - [How it fits together](#how-it-fits-together)
 
 ## Writing a post: the drop folder
@@ -43,13 +44,15 @@ draft: true
 ---
 ```
 
-`draft: true` (or `published: false`) keeps the file in the drop folder without publishing it.
+`draft: true` (or `published: false`) keeps the file in the drop folder without publishing it. The same two keys work on a post in `_posts/`: the file stays, and the post is left out of the site.
 
 **Converted posts stay put.** `blog/_data/drop-manifest.json` remembers each drop's slug, date and post file. Running the converter again skips files that haven't changed. If you edit a dropped file, the same post is rewritten in place, so its address never changes, even if you change the title. If you delete a dropped file, its post stays published. `npm run blog:convert -- --prune` removes posts whose drop file is gone.
 
 Names starting with `_` or `.` are ignored, so `drop/_README.txt` and drafts called `_idea.md` stay out of the blog.
 
-You can also write a post directly in `blog/_posts/` as `YYYY-MM-DD-slug.md` with front matter, the usual Jekyll way. The FleetCommand, ApexNull Racing, Gambit Fighters, papers and gentleman posts are written that way. Don't date a post in the future: Jekyll skips it until that time.
+You can also write a post directly in `blog/_posts/` as `YYYY-MM-DD-slug.md` with front matter. The FleetCommand, ApexNull Racing, Gambit Fighters, papers and gentleman posts are written that way. The slug in the file name is the last part of the post's address. A post dated in the future is left out until a build runs after that time.
+
+A date with no time zone, such as `date: 2026-12-01`, means that day in Chicago (the blog's time zone, set in `src/lib/blog/dates.ts`). A date can also carry its own offset: `date: 2026-12-14 10:05:00 -0600`.
 
 ### Republishing articles from LinkedIn
 
@@ -59,7 +62,7 @@ Save the public article page (or several) as HTML, then:
 python3 blog/scripts/import-linkedin.py saved/*.html
 ```
 
-Each becomes `_posts/<original date>-<slug>.html` with the author's text and formatting kept as published. LinkedIn's wrappers and tracking are removed, redirect links are unwrapped, and images are downloaded into `blog/media/<slug>/`. The post page says "Originally published on LinkedIn on <date>" with a link to the original (`original_url` in front matter). LinkedIn's link-preview cards only display on linkedin.com, so they become plain links.
+Each becomes `_posts/<original date>-<slug>.html` with the author's text and formatting kept as published. LinkedIn's wrappers and tracking are removed, redirect links are unwrapped, and images are downloaded into `public/blog/media/<slug>/`. The post page says "Originally published on LinkedIn on <date>" with a link to the original (`original_url` in front matter). LinkedIn's link-preview cards only display on linkedin.com, so they become plain links.
 
 Anything added later goes in a marked box, so readers can tell it from the original:
 
@@ -106,14 +109,14 @@ pics/three.jpg
 
 Use `style="--ratio: 4 / 3"` on the figure for another shape. Standard Markdown images, `![alt text](photo.jpg)`, and HTML `<video>` and `<audio>` tags also work.
 
-Media paths are relative to the dropped file. Files in the drop are copied to `blog/media/<slug>/`, and their links are rewritten to `/blog/media/<slug>/...`. In a post written straight into `_posts/`, put files in `blog/media/<slug>/` yourself and link `/blog/media/<slug>/file.jpg`. Images from the main site, such as `/images/projects/...`, can be linked directly.
+Media paths are relative to the dropped file. Files in the drop are copied to `public/blog/media/<slug>/`, and their links are rewritten to `/blog/media/<slug>/...`. In a post written straight into `_posts/`, put files in `public/blog/media/<slug>/` yourself and link `/blog/media/<slug>/file.jpg`. Images from the main site, such as `/images/projects/...`, can be linked directly.
 
 The first picture in a post becomes its card picture on the index and its social-sharing image, unless you set `image:` in front matter.
 
 Two sample posts show every kind:
 
-- `drop/2026-12-14-a-tour-of-rich-media/`: a folder drop with a single picture, an inline Markdown picture, a gallery, local video, audio, a map iframe and a wrapped player.
-- `drop/Writing a post from a plain text file.txt`: a plain text drop with YouTube, Vimeo, a picture beside it and a plain link.
+- `drop/2000-01-02-a-tour-of-rich-media/`: a folder drop with a single picture, an inline Markdown picture, a gallery, local video, audio, a map iframe and a wrapped player.
+- `drop/2000-01-01 Writing a post from a plain text file.txt`: a plain text drop with YouTube, Vimeo, a picture beside it and a plain link.
 
 ## Publishing
 
@@ -125,73 +128,69 @@ npm run blog:publish -- --dry-run   # everything except the push to gh-pages
 `blog:publish` does this, and stops at the first failure:
 
 1. Converts the drop folder.
-2. Commits anything new under `blog/` ("Blog: convert dropped posts"). `--no-commit` skips this and publishes from a dirty tree instead.
-3. Builds the Astro site into `dist/`.
-4. Builds the blog into `dist/blog/`.
-5. Runs the check (below).
-6. Publishes `dist/` to `gh-pages` with `scripts/deploy-pages.mjs`. That script replaces the branch's contents with the fresh build of the whole site, so the Astro pages, `CNAME` and `.nojekyll` are always published together with the blog. Nothing else on the site is touched.
+2. Commits anything new under `blog/` and `public/blog/` ("Blog: convert dropped posts"). `--no-commit` skips this and publishes from a dirty tree instead.
+3. Builds the site, blog included, into `dist/`.
+4. Runs the check (below).
+5. Publishes `dist/` to `gh-pages` with `scripts/deploy-pages.mjs`. That script replaces the branch's contents with the fresh build of the whole site, so the main pages, `CNAME`, `.nojekyll` and the blog are always published together.
 
-Run it from `main`, so each deploy maps to a commit there.
+Run it from `main`, so each deploy maps to a commit there. A plain `npm run deploy` publishes the blog too, since it is part of the same build; `blog:publish` adds the drop conversion and the check.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
 | `npm run blog:convert` | drop folder to posts (`-- --prune` also removes posts whose drop file is gone) |
-| `npm run blog:build` | Astro into `dist/`, then the blog into `dist/blog/` |
+| `npm run blog:build` | builds the whole site into `dist/`; the blog is `dist/blog/` |
 | `npm run blog:check` | build, then check (see below) |
-| `npm run blog:serve` | preview the blog alone at http://localhost:4000/blog/ with live reload (links into the main site don't resolve here; for those, `blog:build` then `python3 -m http.server -d dist`) |
+| `npm run blog:serve` | converts the drop folder, then starts the dev server; the blog is at http://localhost:4321/blog/ and reloads as you edit posts |
 | `npm run blog:publish` | everything, then publish |
-| `npm run blog:vendor` | refresh the vendored Hyperreal 3D files from the Design-Systems repo |
 | `npm run test:blog` | the converter's tests (also part of `npm test`) |
+| `npm run test:unit` | includes the blog's own tests: rich media, dates and post parsing (`src/lib/blog/*.test.ts`) |
 
 The **check** (`blog/scripts/check-blog.mjs`) fails the build if:
 
-- the Astro site didn't build, its navigation has no Blog link, or `CNAME` is missing;
-- any post in `_posts/` has no page, or the feed doesn't list it;
-- any local link, picture, video, audio or script in any blog page doesn't resolve to a file in the build (links back into the Astro site are checked too);
+- the site didn't build, its navigation has no Blog link, or `CNAME` is missing;
+- any post in `_posts/` has no page, or the feed doesn't list it (drafts and future-dated posts are expected to be absent);
+- any local link, picture, video, audio or script in any blog page doesn't resolve to a file in the build (links into the rest of the site are checked too);
 - any media file the converter copied is missing from the build.
 
 External links (YouTube, Vimeo, other sites) aren't fetched.
 
-## The theme
+## The look
 
-The theme ("Hyperreal") is this folder's `_layouts/`, `_includes/` and `assets/`, styled with the **Hyperreal 3D** design system:
+The blog has no theme of its own. Every page under `/blog/` is wrapped in `src/layouts/BlogLayout.astro`, which wraps the main site's `BaseLayout.astro`. A change to the site's navigation, footer, fonts, tokens or themes reaches the blog with no extra work.
 
-- `assets/hyperreal-3d/tokens.css` and `bundle.css` are the design system's tokens and component CSS, copied unchanged. The pages use its classes directly: `hyp-nav` for the navigation bar, `hyp-card` for post cards, `hyp-panel` with a floating `hyp-titlebar` for the post page, `hyp-section` and `hyp-row` for the archive and tags, `hyp-btn` for buttons, `hyp-badge` for tags and `hyp-tablist` for the Latest / Archive / Tags switch. Every object is a slab, made of the system's `hyp-m-*` materials.
-- `assets/css/blog.css` only lays things out and sets long-form type and media. Every colour in it is a token.
-- The **Prism control panel** (the round button bottom left) is on every page, as the system requires. `engine.js`, the colour engine alone, restores the reader's saved mode and hue in `<head>` before the page paints. React and the panel load only when the button is first pressed, so a normal page view costs about 70 KB of CSS and JS before compression and no framework.
-- Layouts: `home` (index cards), `post`, `page` (archive, tags), `default`. Includes: `head`, `nav`, `footer`, `post-card`.
-- Accessible: a skip link, landmarks, `aria-current` on the current section, visible focus rings, captions and alt text from captions, reduced-motion support, and colour contrast fitted by the design system at AA (AAA from the panel).
-- RSS: `/blog/feed.xml` (jekyll-feed). SEO and social tags: jekyll-seo-tag.
-- The main site's navigation links to `/blog/`; the blog's navigation links back to Home, About, Work, CV and Contact. Those links live in `_config.yml` under `main_nav`.
-
-To refresh the design system after it changes upstream, run `npm run blog:vendor`. It looks for a Design-Systems checkout beside this repository; set `HYPERREAL_DIR` to point elsewhere.
-
-## Setup (once)
-
-Jekyll needs Ruby 3.1 or newer. macOS ships Ruby 2.6, which is too old, so install Homebrew's:
-
-```sh
-brew install ruby
-```
-
-The build scripts find Homebrew's Ruby by themselves (or rbenv's, or the folder in `RUBY_BIN`), and on the first build they install the gems into `blog/vendor/bundle/`, which git ignores. You don't need to change your PATH. Node dependencies come from `npm install` as usual.
+- **Pages** (`src/pages/blog/`): `index.astro` (the latest posts as cards), `archive.astro` (every post by year), `tags.astro` (posts by tag), `[year]/[month]/[slug].astro` (one post) and `feed.xml.ts` (the feed).
+- **Components** (`src/components/blog/`): `BlogSubnav` (the Latest / Archive / Tags row), `PostCard`, `PostList` and `TagList`. They use the same glass card, pill and type styles as the Work pages.
+- **Post typography** (`src/styles/blog.css`): headings, lists, code, tables, quotes and all the rich media kinds inside a post. Every colour is a site token, so posts follow the theme and the Prism panel.
+- **Code blocks** are highlighted at build time. Their colours come from CSS variables in `blog.css`, so they change with the theme.
+- **Addresses** are unchanged from the earlier blog: `/blog/<year>/<month>/<slug>/` for posts, plus `/blog/`, `/blog/archive/`, `/blog/tags/` and `/blog/feed.xml`. Tag links point at `/blog/tags/#<tag>`.
+- **Feed**: `/blog/feed.xml` is an Atom feed of the thirty newest posts in full, with the same entry ids the earlier blog used, so subscribers see no duplicates.
+- **Search and sharing**: each post has its own title, description, canonical link, Open Graph and Twitter tags, and `BlogPosting` structured data. The first picture in a post is its sharing image.
 
 ## How it fits together
 
 ```text
 blog/
-  drop/                   you drop files here (the source of dropped posts)
-  _posts/                 posts: converted from drop/, or written by hand
-  media/                  pictures, video, audio (copied from drop/, or added by hand)
+  drop/                     you drop files here (the source of dropped posts)
+  _posts/                   posts: converted from drop/, or written by hand
   _data/drop-manifest.json  which drop file became which post
-  _layouts/ _includes/    the theme's templates
-  assets/                 Hyperreal 3D (vendored), blog.css, blog.js
-  _plugins/rich_media.rb  links on their own line -> players, galleries
-  scripts/                convert-drop.mjs, check-blog.mjs, vendor-hyperreal.mjs, import-linkedin.py,
-                          diagrams.py (the posts' diagrams), tests
-  _config.yml  Gemfile  Gemfile.lock
-scripts/blog.mjs          convert / build / check / serve / publish
-scripts/deploy-pages.mjs  publishes dist/ to gh-pages (shared with the Astro site)
+  scripts/                  convert-drop.mjs, check-blog.mjs, import-linkedin.py,
+                            diagrams.py (the posts' diagrams), tests
+public/blog/media/          pictures, video, audio (copied from drop/, or added by hand)
+src/content.config.ts       declares the "blog" collection
+src/lib/blog/
+  loader.ts                 a file in _posts/ -> a post (front matter, address, summary)
+  richMedia.ts              links on their own line -> players, galleries
+  dates.ts                  dates and addresses in the blog's time zone
+  posts.ts                  newest first, by year, by tag
+src/layouts/BlogLayout.astro
+src/pages/blog/             the pages and the feed
+src/components/blog/        the blog's own components
+src/styles/blog.css         type and media inside a post
+scripts/blog.mjs            convert / build / check / serve / publish
+scripts/deploy-pages.mjs    publishes dist/ to gh-pages
+archive/blog-hyperreal/     the earlier Jekyll blog and its theme, kept for reference
 ```
+
+How a post is built: `loader.ts` reads each file in `_posts/`. For Markdown it first expands lone media lines and galleries (`richMedia.ts`), then hands the text to Astro's Markdown renderer. An `.html` post is used as written. The post's year and month come from its date and its slug from its file name, which together give its address.
