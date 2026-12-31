@@ -117,18 +117,19 @@ const GTM_SNIPPET = `
     </script>
 
     {/*
-      Google Fonts:
+      Fonts are served from this site (public/fonts/, declared in
+      src/styles/fonts.css), not from Google Fonts, so a device that blocks
+      third-party requests still gets the real typefaces:
         Cormorant Garamond — display, brand name, section headings
         Inter — body text
         Geist — UI labels and button text
         JetBrains Mono — code and technical text
+      The three Latin files every page needs are preloaded so text does not
+      flash in a fallback font first.
     */}
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300..900&family=Geist:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap"
-    />
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- Structured data for search engines (Person schema) -->
     <script type="application/ld+json" is:inline set:html={JSON.stringify({

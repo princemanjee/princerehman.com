@@ -23,7 +23,7 @@ Output goes to `dist/`. Preview with `npm run preview`.
 
 ## Deploy
 
-Built locally and published to the `gh-pages` branch with `npm run deploy` (no GitHub Actions). Details in [docs/deploy.md](docs/deploy.md).
+Built locally and published to the `gh-pages` branch (no GitHub Actions). `npm run ship` does the whole thing in one command: pull, install, build, check, publish and push. Details in [docs/deploy.md](docs/deploy.md).
 
 ## Blog
 

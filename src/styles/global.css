@@ -3,6 +3,7 @@
  * Component-specific styles live inside .astro files via scoped CSS.
  */
 
+@import url("./fonts.css");
 @import url("./tokens.css");
 @import url("./typography.css");
 

@@ -2,6 +2,16 @@
 
 The site is built locally and the output is pushed to the `gh-pages` branch, which GitHub Pages serves at `princerehman.com`. Nothing builds on GitHub: there is no Actions workflow, by choice.
 
+## The one command
+
+```bash
+npm run ship
+```
+
+`scripts/ship.mjs` does a whole publish from any machine that can push to GitHub: it checks you are on `main`, pulls (without ever opening an editor), installs new dependencies, converts the blog's drop folder, builds, runs the blog check, publishes to `gh-pages`, and pushes `main`. It stops with a plain message at the first step that fails. Local edits to files that are not part of the site, such as fleet state, do not block it. `npm run ship -- --dry-run` does everything except the two pushes.
+
+The sections below describe the steps it runs.
+
 ## Publishing
 
 From a clean working tree on the commit you want live (normally `main`):

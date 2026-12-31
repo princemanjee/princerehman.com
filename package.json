@@ -22,6 +22,7 @@
     "build:archive": "node scripts/build-archive.mjs",
     "resume:pdf": "node scripts/make-resume-pdf.mjs",
     "deploy": "node scripts/deploy-pages.mjs",
+    "ship": "node scripts/ship.mjs",
     "blog:convert": "node scripts/blog.mjs convert",
     "blog:build": "node scripts/blog.mjs build",
     "blog:check": "node scripts/blog.mjs check",

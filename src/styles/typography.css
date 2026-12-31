@@ -7,7 +7,8 @@
  * UI:       Geist — button labels, controls, technical chrome.
  * Mono:     JetBrains Mono — code, technical contexts.
  *
- * All loaded in BaseLayout.astro from Google Fonts.
+ * All four are served from this site: the files are in public/fonts/ and
+ * declared in fonts.css. Nothing is loaded from Google Fonts.
  */
 
 :root {
