@@ -3,7 +3,7 @@
  *
  * Recent projects come from projects.ts, so a new project there appears
  * in the menu without editing this file. Each project links to its page
- * on this site when it has one, otherwise to its own homepage. Libraries
+ * on this site when it has one, otherwise to its own homepage. Libraries,
  * research and writing are listed here because they are not project cards.
  *
  * Case studies are not included: both navs read them from caseStudies.ts.
