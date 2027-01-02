@@ -4,7 +4,7 @@
  * Recent projects come from projects.ts, so a new project there appears
  * in the menu without editing this file. Each project links to its page
  * on this site when it has one, otherwise to its own homepage. Libraries
- * and papers are listed here because they are not project cards.
+ * research and writing are listed here because they are not project cards.
  *
  * Case studies are not included: both navs read them from caseStudies.ts.
  */
@@ -57,7 +57,7 @@ export const workMenuGroups: WorkMenuGroup[] = [
     ],
   },
   {
-    heading: "Papers",
+    heading: "Research",
     links: [
       {
         label: "Photonic Computing",
@@ -77,10 +77,21 @@ export const workMenuGroups: WorkMenuGroup[] = [
         href: "https://cv.princerehman.com/EngineeredPromptLibrary/",
         external: true,
       },
+    ],
+  },
+  {
+    heading: "Writing",
+    links: [
       {
         label: "Substack",
         meta: "All research papers, published",
         href: "https://princerehman.substack.com",
+        external: true,
+      },
+      {
+        label: "Poetry",
+        meta: "Prince's Prose",
+        href: "https://cv.princerehman.com/Poetry/",
         external: true,
       },
     ],

@@ -19,6 +19,26 @@ describe("work menu", () => {
     for (const l of all) expect(l.external, l.label).toBe(/^https?:\/\//.test(l.href));
   });
 
+  const group = (heading: string) => workMenuGroups.find((g) => g.heading === heading)?.links;
+
+  it("lists the three papers under Research", () => {
+    expect(group("Research")?.map((l) => [l.label, l.href])).toEqual([
+      ["Photonic Computing", "https://cv.princerehman.com/PhotonicComputing/"],
+      ["The Panopticon Paradigm", "https://cv.princerehman.com/PanopticonParadigm/"],
+      ["Reasoning Strategies for AI Decision Making", "https://cv.princerehman.com/EngineeredPromptLibrary/"],
+    ]);
+  });
+
+  it("puts Writing, with Substack and Poetry, directly after Research", () => {
+    const headings = workMenuGroups.map((g) => g.heading);
+    expect(headings).not.toContain("Papers");
+    expect(headings.indexOf("Writing")).toBe(headings.indexOf("Research") + 1);
+    expect(group("Writing")?.map((l) => [l.label, l.href, l.meta])).toEqual([
+      ["Substack", "https://princerehman.substack.com", "All research papers, published"],
+      ["Poetry", "https://cv.princerehman.com/Poetry/", "Prince's Prose"],
+    ]);
+  });
+
   it("never links the private ApexNull Racing repository", () => {
     expect(JSON.stringify(workMenuGroups)).not.toMatch(/wipEout/i);
   });

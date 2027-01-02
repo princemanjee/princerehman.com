@@ -45,6 +45,10 @@ import BrandMark from "./BrandMark.astro";
 import BrandName from "./BrandName.astro";
 import { caseStudiesByOrder } from "../data/caseStudies";
 import { workMenuGroups } from "../data/workMenu";
+import { blogMenuLinks } from "../data/blogMenu";
+import { getPosts } from "../lib/blog/posts";
+
+const blogLinks = blogMenuLinks(await getPosts());
 
 const currentPath = Astro.url.pathname;
 
@@ -216,6 +220,24 @@ const styleguideChildren = [
             data-mobile-nav-link>
             Blog
           </a>
+
+          <div class="mobile-nav-sub-list" role="list" aria-label="Blog articles">
+            {blogLinks.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <a
+                  href={link.href}
+                  class:list={[
+                    "mobile-nav-sub-item",
+                    active && "mobile-nav-sub-item--active",
+                  ]}
+                  aria-current={active ? "page" : undefined}
+                  data-mobile-nav-link>
+                  {link.label}
+                </a>
+              );
+            })}
+          </div>
 
           <a
             href="/contact"

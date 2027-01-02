@@ -23,12 +23,17 @@
 
 import { caseStudiesByOrder } from "../data/caseStudies";
 import { workMenuGroups } from "../data/workMenu";
+import { blogMenuLinks } from "../data/blogMenu";
+import { getPosts } from "../lib/blog/posts";
 
-// Work menu in two columns: overview, case studies and papers on the
-// left; recent projects and libraries on the right.
+const blogLinks = blogMenuLinks(await getPosts());
+
+// Work menu in two columns: overview, case studies, research and writing
+// on the left; recent projects and libraries on the right.
+const leftHeadings = ["Research", "Writing"];
 const menuColumns = [
-  workMenuGroups.filter((g) => g.heading === "Papers"),
-  workMenuGroups.filter((g) => g.heading !== "Papers"),
+  workMenuGroups.filter((g) => leftHeadings.includes(g.heading)),
+  workMenuGroups.filter((g) => !leftHeadings.includes(g.heading)),
 ];
 
 const currentPath = Astro.url.pathname;
@@ -47,6 +52,7 @@ const isActiveSection = (prefix: string): boolean =>
   current === prefix || current.startsWith(prefix + "/");
 
 const workActive = isActiveSection("/work");
+const blogActive = isActiveSection("/blog");
 const styleActive = isActiveSection("/styleguide") || isActive("/layouts");
 
 const styleguideChildren = [
@@ -161,12 +167,41 @@ const styleguideChildren = [
       CV
     </a>
 
-    <a
-      href="/blog/"
-      class:list={["nav-item", isActiveSection("/blog") && "nav-item--active"]}
-      aria-current={isActive("/blog") ? "page" : undefined}>
-      Blog
-    </a>
+    <div class:list={["nav-dropdown", blogActive && "nav-dropdown--active"]}>
+      <a
+        href="/blog/"
+        class:list={["nav-item", "nav-dropdown-trigger", blogActive && "nav-item--active"]}
+        aria-current={isActive("/blog") ? "page" : undefined}
+        aria-haspopup="true">
+        Blog
+        <svg viewBox="0 0 12 8" class="nav-caret" aria-hidden="true">
+          <path
+            d="M1 1 L6 6 L11 1"
+            stroke="currentColor"
+            stroke-width="1.6"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </a>
+
+      <div class="nav-dropdown-menu nav-dropdown-menu--blog" role="menu">
+        <div class="nav-menu-scroll">
+          {blogLinks.map((link) => {
+            const active = isActive(link.href);
+            return (
+              <a
+                href={link.href}
+                class:list={["nav-sub-item", active && "nav-sub-item--active"]}
+                role="menuitem"
+                aria-current={active ? "page" : undefined}>
+                <span class="nav-sub-item-label">{link.label}</span>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </div>
 
     <a
       href="/contact"
@@ -450,6 +485,28 @@ const styleguideChildren = [
     align-items: flex-start;
     gap: 8px;
     min-width: 580px;
+  }
+
+  /*
+   * Blog menu: a fixed width, so a long article title wraps instead of
+   * widening the menu. In a short window the list scrolls; the scroll sits
+   * on an inner box so it does not clip the hover bridge above the menu.
+   */
+  .nav-dropdown-menu--blog {
+    width: min(360px, calc(100vw - 32px));
+  }
+
+  .nav-menu-scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .nav-menu-scroll > * {
+    flex-shrink: 0;
   }
 
   .nav-menu-col {
