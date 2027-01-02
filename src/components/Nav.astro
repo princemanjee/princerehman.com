@@ -489,14 +489,19 @@ const styleguideChildren = [
 
   /*
    * Blog menu: a fixed width, so a long article title wraps instead of
-   * widening the menu. In a short window the list scrolls; the scroll sits
-   * on an inner box so it does not clip the hover bridge above the menu.
+   * widening the menu.
    */
   .nav-dropdown-menu--blog {
     width: min(360px, calc(100vw - 32px));
   }
 
-  .nav-menu-scroll {
+  /*
+   * In a short window the Blog list and the Work columns scroll, so the
+   * last entries stay reachable under the sticky bar. The scroll sits on
+   * an inner box so it does not clip the hover bridge above the menu.
+   */
+  .nav-menu-scroll,
+  .nav-menu-col {
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -505,14 +510,12 @@ const styleguideChildren = [
     scrollbar-width: thin;
   }
 
-  .nav-menu-scroll > * {
+  .nav-menu-scroll > *,
+  .nav-menu-col > * {
     flex-shrink: 0;
   }
 
   .nav-menu-col {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
     flex: 1 1 0;
     min-width: 0;
   }
